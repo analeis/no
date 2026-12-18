@@ -41,3 +41,15 @@ The workspace is split into small crates:
 Linux, macOS and Windows. Process control uses process groups on Unix and job
 objects on Windows. On Windows, PowerShell is native and the POSIX shells are
 supported through Git Bash and MSYS.
+
+## Output
+
+The failed command output comes from the first source that has it:
+
+1. `NO_ERROR_MSG` from the shell.
+2. The terminal pane, read through tmux, screen or zellij.
+3. A rerun of the command with a timeout, skipped for blocking commands and
+   given a longer timeout for slow ones.
+
+The rerun uses the detected shell and kills the whole process group when the
+timeout expires.
