@@ -5,9 +5,23 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 use std::time::Duration;
 
-use clap::Parser;
+use clap::{Parser, ValueEnum};
 use no_core::{Command, Config, Context};
 use no_shells::{ARGUMENT_PLACEHOLDER, detect};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
+enum Mode {
+    /// Correct the previous command and ask before running
+    Suggest,
+    /// Correct the command in the current prompt buffer
+    Inline,
+    /// Print every correction, one per line
+    Echo,
+    /// Run the first correction without asking
+    NoConfirm,
+    /// Suggest from the command not found handler
+    CommandNotFound,
+}
 
 #[derive(Debug, Parser)]
 #[command(name = "no", version, about = "Correct your previous command.")]
@@ -27,6 +41,9 @@ struct Cli {
     /// Print debug details to stderr
     #[arg(short = 'd', long = "debug")]
     debug: bool,
+    /// Mode used by shell functions
+    #[arg(long = "mode", value_enum, default_value = "suggest", hide = true)]
+    mode: Mode,
     /// Fix this command instead of the previous one
     #[arg(long = "force-command", hide = true)]
     force_command: Option<String>,
@@ -84,8 +101,13 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
     let shell = detect();
 
     if let Some(name) = &cli.alias {
-        print!("{}", shell.app_alias(name));
+        print!("{}", shell.init_script("no", name));
         return Ok(ExitCode::SUCCESS);
+    }
+
+    if cli.mode == Mode::CommandNotFound {
+        eprintln!("no: command not found mode is not supported yet");
+        return Ok(ExitCode::from(2));
     }
 
     let config = Config::load(config_path().as_deref())?;
@@ -99,8 +121,12 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
     }
 
     let parts = shell.split(&script);
-    let timeout = Duration::from_secs(config.general.wait_command);
-    let output = capture_output(&script, timeout);
+    let output = if cli.mode == Mode::Inline {
+        None
+    } else {
+        let timeout = Duration::from_secs(config.general.wait_command);
+        capture_output(&script, timeout)
+    };
 
     if cli.debug {
         eprintln!("no: output {:?}", output.as_deref().unwrap_or("<none>"));
@@ -118,21 +144,43 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
     let corrections = no_core::pipeline::correct(&command, no_rules::rules(), &context);
 
     if corrections.is_empty() {
-        eprintln!("no: no corrections found");
-        return Ok(ExitCode::from(1));
+        if cli.mode != Mode::Inline {
+            eprintln!("no: no corrections found");
+        }
+        return Ok(if cli.mode == Mode::Inline {
+            ExitCode::SUCCESS
+        } else {
+            ExitCode::from(1)
+        });
     }
 
-    let index =
-        if cli.yes || !config.general.require_confirmation || !std::io::stdin().is_terminal() {
-            0
-        } else {
-            match selector::choose(&corrections)? {
-                Some(index) => index,
-                None => return Ok(ExitCode::from(1)),
+    match cli.mode {
+        Mode::Echo => {
+            for correction in &corrections {
+                println!("{}", correction.script);
             }
-        };
+        }
+        Mode::Inline => {
+            println!("{}", corrections[0].script);
+        }
+        Mode::Suggest | Mode::NoConfirm => {
+            let confirm = cli.mode == Mode::Suggest
+                && !cli.yes
+                && config.general.require_confirmation
+                && std::io::stdin().is_terminal();
+            let index = if confirm {
+                match selector::choose(&corrections)? {
+                    Some(index) => index,
+                    None => return Ok(ExitCode::from(1)),
+                }
+            } else {
+                0
+            };
+            println!("{}", corrections[index].script);
+        }
+        Mode::CommandNotFound => unreachable!("handled before the pipeline"),
+    }
 
-    println!("{}", corrections[index].script);
     Ok(ExitCode::SUCCESS)
 }
 

@@ -64,7 +64,7 @@ mod tests {
             format!("{left} && {right}")
         }
 
-        fn app_alias(&self, _name: &str) -> String {
+        fn init_script(&self, _binary: &str, _alias: &str) -> String {
             String::new()
         }
     }

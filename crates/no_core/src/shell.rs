@@ -17,7 +17,9 @@ pub trait Shell: Send + Sync {
     fn split(&self, script: &str) -> Vec<String>;
     fn quote(&self, value: &str) -> String;
     fn and(&self, left: &str, right: &str) -> String;
-    fn app_alias(&self, name: &str) -> String;
+
+    /// The shell function that runs `no` and evaluates its output.
+    fn init_script(&self, binary: &str, alias: &str) -> String;
 
     /// Commands the shell resolves without an executable on the path.
     fn builtins(&self) -> &'static [&'static str] {
