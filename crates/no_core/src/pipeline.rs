@@ -1,25 +1,25 @@
 use std::collections::HashSet;
 
-use crate::{Command, Config, Correction, RuleDef};
+use crate::{Command, Context, Correction, RuleDef};
 
 /// Runs every enabled rule and returns the corrections in priority order,
 /// without duplicates.
 #[must_use]
-pub fn correct(command: &Command, rules: &[RuleDef], config: &Config) -> Vec<Correction> {
+pub fn correct(command: &Command, rules: &[RuleDef], context: &Context) -> Vec<Correction> {
     let mut corrections = Vec::new();
 
     for rule in rules {
-        if !config.is_rule_enabled(rule) {
+        if !context.config.is_rule_enabled(rule) {
             continue;
         }
         if rule.requires_output && !command.has_output() {
             continue;
         }
-        if !(rule.matches)(command) {
+        if !(rule.matches)(command, context) {
             continue;
         }
-        let priority = config.priority(rule);
-        for (index, script) in (rule.corrections)(command).into_iter().enumerate() {
+        let priority = context.config.priority(rule);
+        for (index, script) in (rule.corrections)(command, context).into_iter().enumerate() {
             if script.trim().is_empty() {
                 continue;
             }
@@ -38,7 +38,31 @@ pub fn correct(command: &Command, rules: &[RuleDef], config: &Config) -> Vec<Cor
 #[cfg(test)]
 mod tests {
     use super::correct;
-    use crate::{Command, Config, RuleDef};
+    use crate::{Command, Config, Context, RuleDef, Shell};
+
+    struct TestShell;
+
+    impl Shell for TestShell {
+        fn name(&self) -> &'static str {
+            "test"
+        }
+
+        fn split(&self, script: &str) -> Vec<String> {
+            script.split_whitespace().map(String::from).collect()
+        }
+
+        fn quote(&self, value: &str) -> String {
+            value.to_string()
+        }
+
+        fn and(&self, left: &str, right: &str) -> String {
+            format!("{left} && {right}")
+        }
+
+        fn app_alias(&self, _name: &str) -> String {
+            String::new()
+        }
+    }
 
     fn command(script: &str, output: Option<&str>) -> Command {
         Command::new(
@@ -52,20 +76,28 @@ mod tests {
         name: &'static str,
         priority: i32,
         requires_output: bool,
-        corrections: fn(&Command) -> Vec<String>,
+        corrections: fn(&Command, &Context) -> Vec<String>,
     ) -> RuleDef {
-        fn matches(_: &Command) -> bool {
+        fn matches(_: &Command, _: &Context) -> bool {
             true
         }
         RuleDef::new(name, priority, true, requires_output, matches, corrections)
     }
 
-    fn first(_: &Command) -> Vec<String> {
+    fn first(_: &Command, _: &Context) -> Vec<String> {
         vec![String::from("a"), String::from("b")]
     }
 
-    fn second(_: &Command) -> Vec<String> {
+    fn second(_: &Command, _: &Context) -> Vec<String> {
         vec![String::from("b"), String::from("c")]
+    }
+
+    fn with_context<R>(config: &Config, f: impl FnOnce(&Context) -> R) -> R {
+        let shell = TestShell;
+        f(&Context {
+            shell: &shell,
+            config,
+        })
     }
 
     #[test]
@@ -74,7 +106,10 @@ mod tests {
             rule("first", 1000, false, first),
             rule("second", 900, false, second),
         ];
-        let corrections = correct(&command("x", None), &rules, &Config::default());
+        let config = Config::default();
+        let corrections = with_context(&config, |context| {
+            correct(&command("x", None), &rules, context)
+        });
         let scripts: Vec<&str> = corrections.iter().map(|c| c.script.as_str()).collect();
         assert_eq!(scripts, vec!["b", "a", "c"]);
     }
@@ -82,14 +117,14 @@ mod tests {
     #[test]
     fn skips_rules_that_need_output() {
         let rules = [rule("needs", 1000, true, first)];
-        assert_eq!(
-            correct(&command("x", None), &rules, &Config::default()),
-            Vec::new()
-        );
-        assert_eq!(
-            correct(&command("x", Some("out")), &rules, &Config::default()).len(),
-            2
-        );
+        let config = Config::default();
+        with_context(&config, |context| {
+            assert_eq!(correct(&command("x", None), &rules, context), Vec::new());
+            assert_eq!(
+                correct(&command("x", Some("out")), &rules, context).len(),
+                2
+            );
+        });
     }
 
     #[test]
@@ -97,6 +132,8 @@ mod tests {
         let mut config = Config::default();
         config.rules.excluded = vec![String::from("first")];
         let rules = [rule("first", 1000, false, first)];
-        assert_eq!(correct(&command("x", None), &rules, &config), Vec::new());
+        with_context(&config, |context| {
+            assert_eq!(correct(&command("x", None), &rules, context), Vec::new());
+        });
     }
 }

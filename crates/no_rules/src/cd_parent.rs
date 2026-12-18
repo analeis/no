@@ -1,37 +1,36 @@
-use no_core::{Command, RuleDef};
+use no_core::{Command, Context, RuleDef};
 
 pub const RULE: RuleDef = RuleDef::new("cd_parent", 1000, true, true, matches, corrections);
 
-fn matches(command: &Command) -> bool {
+fn matches(command: &Command, _: &Context) -> bool {
     command.script == "cd.."
 }
 
-fn corrections(_: &Command) -> Vec<String> {
+fn corrections(_: &Command, _: &Context) -> Vec<String> {
     vec![String::from("cd ..")]
 }
 
 #[cfg(test)]
 mod tests {
     use super::{corrections, matches};
-    use no_core::Command;
-
-    fn command(script: &str, output: &str) -> Command {
-        Command::new(
-            script,
-            Some(output.to_string()),
-            script.split_whitespace().map(String::from).collect(),
-        )
-    }
+    use crate::test_support::{command, with_context};
 
     #[test]
     fn matches_the_joined_form() {
-        assert!(matches(&command("cd..", "cd..: command not found")));
-        assert!(!matches(&command("", "")));
-        assert!(!matches(&command("cd ..", "")));
+        with_context(|context| {
+            assert!(matches(
+                &command("cd..", "cd..: command not found"),
+                context
+            ));
+            assert!(!matches(&command("", ""), context));
+            assert!(!matches(&command("cd ..", ""), context));
+        });
     }
 
     #[test]
     fn adds_the_missing_space() {
-        assert_eq!(corrections(&command("cd..", "")), vec!["cd .."]);
+        with_context(|context| {
+            assert_eq!(corrections(&command("cd..", ""), context), vec!["cd .."]);
+        });
     }
 }

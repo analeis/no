@@ -1,4 +1,4 @@
-use no_core::{Command, RuleDef};
+use no_core::{Command, Context, RuleDef};
 
 pub const RULE: RuleDef = RuleDef::new("sudo", 1000, true, true, matches, corrections);
 
@@ -33,7 +33,7 @@ const PATTERNS: &[&str] = &[
     "updatedb: can not open a temporary file",
 ];
 
-fn matches(command: &Command) -> bool {
+fn matches(command: &Command, _: &Context) -> bool {
     let starts_with_sudo = command.parts.first().is_some_and(|part| part == "sudo");
     let chained = command.parts.iter().any(|part| part == "&&");
     if starts_with_sudo && !chained {
@@ -47,7 +47,7 @@ fn matches(command: &Command) -> bool {
     PATTERNS.iter().any(|pattern| output.contains(pattern))
 }
 
-fn corrections(command: &Command) -> Vec<String> {
+fn corrections(command: &Command, _: &Context) -> Vec<String> {
     if command.script.contains("&&") {
         let parts: Vec<&str> = command
             .parts
@@ -69,60 +69,62 @@ fn corrections(command: &Command) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::{corrections, matches};
-    use no_core::Command;
-
-    fn command(script: &str, output: &str) -> Command {
-        Command::new(
-            script,
-            Some(output.to_string()),
-            script.split_whitespace().map(String::from).collect(),
-        )
-    }
+    use crate::test_support::{command, with_context};
 
     #[test]
     fn matches_permission_errors() {
-        for output in [
-            "Permission denied",
-            "permission denied",
-            "npm ERR! Error: EACCES, unlink",
-            "requested operation requires superuser privilege",
-            "need to be root",
-            "shutdown: NOT super-user",
-            "updatedb: can not open a temporary file for `/var/lib/mlocate/mlocate.db",
-            "You don't have access to the history DB.",
-        ] {
-            assert!(matches(&command("", output)), "{output}");
-        }
+        with_context(|context| {
+            for output in [
+                "Permission denied",
+                "permission denied",
+                "npm ERR! Error: EACCES, unlink",
+                "requested operation requires superuser privilege",
+                "need to be root",
+                "shutdown: NOT super-user",
+                "updatedb: can not open a temporary file for `/var/lib/mlocate/mlocate.db",
+                "You don't have access to the history DB.",
+            ] {
+                assert!(matches(&command("", output), context), "{output}");
+            }
+        });
     }
 
     #[test]
     fn does_not_match_without_an_error() {
-        assert!(!matches(&command("", "")));
-        assert!(!matches(&command("sudo ls", "Permission denied")));
+        with_context(|context| {
+            assert!(!matches(&command("", ""), context));
+            assert!(!matches(&command("sudo ls", "Permission denied"), context));
+        });
     }
 
     #[test]
     fn prefixes_sudo() {
-        assert_eq!(corrections(&command("ls", "")), vec!["sudo ls"]);
+        with_context(|context| {
+            assert_eq!(corrections(&command("ls", ""), context), vec!["sudo ls"]);
+        });
     }
 
     #[test]
     fn wraps_redirections() {
-        assert_eq!(
-            corrections(&command("echo a > b", "")),
-            vec!["sudo sh -c \"echo a > b\""]
-        );
-        assert_eq!(
-            corrections(&command("echo \"a\" >> b", "")),
-            vec!["sudo sh -c \"echo \\\"a\\\" >> b\""]
-        );
+        with_context(|context| {
+            assert_eq!(
+                corrections(&command("echo a > b", ""), context),
+                vec!["sudo sh -c \"echo a > b\""]
+            );
+            assert_eq!(
+                corrections(&command("echo \"a\" >> b", ""), context),
+                vec!["sudo sh -c \"echo \\\"a\\\" >> b\""]
+            );
+        });
     }
 
     #[test]
     fn wraps_chained_commands() {
-        assert_eq!(
-            corrections(&command("mkdir && touch a", "")),
-            vec!["sudo sh -c \"mkdir && touch a\""]
-        );
+        with_context(|context| {
+            assert_eq!(
+                corrections(&command("mkdir && touch a", ""), context),
+                vec!["sudo sh -c \"mkdir && touch a\""]
+            );
+        });
     }
 }
