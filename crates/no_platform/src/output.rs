@@ -187,6 +187,7 @@ mod tests {
         let request = OutputRequest {
             script: "echo hi",
             parts: &parts,
+            shell: "unknown",
             ..request()
         };
         assert!(
