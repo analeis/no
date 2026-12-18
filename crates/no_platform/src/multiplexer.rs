@@ -50,8 +50,8 @@ fn pane_text(multiplexer: Multiplexer) -> Option<String> {
                     .unwrap_or_default()
             ));
             let path_text = path.to_string_lossy().into_owned();
-            let text = run("screen", &["-X", "hardcopy", &path_text])
-                .or_else(|| std::fs::read_to_string(&path).ok());
+            let _ = run("screen", &["-X", "hardcopy", &path_text]);
+            let text = std::fs::read_to_string(&path).ok();
             let _ = std::fs::remove_file(&path);
             text
         }
@@ -71,16 +71,24 @@ fn run(program: &str, args: &[&str]) -> Option<String> {
 pub fn parse_pane(text: &str, script: &str, prefix: Option<&str>) -> Option<String> {
     let text = strip_ansi(text);
     let lines: Vec<&str> = text.lines().collect();
-    let marker = prefix.and_then(|prefix| prefix.chars().rev().find(|c| !c.is_whitespace()));
+    let prompt = prefix.map(|prefix| {
+        let prefix = strip_ansi(prefix);
+        prefix
+            .lines()
+            .last()
+            .unwrap_or_default()
+            .trim_end()
+            .to_string()
+    });
 
     let start = lines
         .iter()
-        .rposition(|line| line.contains(script) && is_prompt(line, marker))
+        .rposition(|line| line.contains(script) && is_prompt(line, prompt.as_deref()))
         .or_else(|| lines.iter().rposition(|line| line.contains(script)))?;
 
     let mut output: Vec<&str> = Vec::new();
     for line in &lines[start + 1..] {
-        if is_prompt(line, marker) {
+        if is_prompt(line, prompt.as_deref()) {
             break;
         }
         output.push(line);
@@ -93,8 +101,8 @@ pub fn parse_pane(text: &str, script: &str, prefix: Option<&str>) -> Option<Stri
     (!output.is_empty()).then_some(output)
 }
 
-fn is_prompt(line: &str, marker: Option<char>) -> bool {
-    marker.is_some_and(|marker| line.trim_start().starts_with(marker))
+fn is_prompt(line: &str, prompt: Option<&str>) -> bool {
+    prompt.is_some_and(|prompt| !prompt.is_empty() && line.trim_end().starts_with(prompt))
 }
 
 fn strip_ansi(text: &str) -> String {
@@ -140,7 +148,7 @@ fn strip_ansi(text: &str) -> String {
 mod tests {
     use std::collections::HashMap;
 
-    use super::{detect, parse_pane, strip_ansi, Multiplexer};
+    use super::{Multiplexer, detect, parse_pane, strip_ansi};
 
     fn env(values: &[(&str, &str)]) -> HashMap<String, String> {
         values
@@ -151,8 +159,14 @@ mod tests {
 
     #[test]
     fn detects_the_multiplexer() {
-        assert_eq!(detect(&env(&[("TMUX", "/tmp/tmux")])), Some(Multiplexer::Tmux));
-        assert_eq!(detect(&env(&[("STY", "1234.pts")])), Some(Multiplexer::Screen));
+        assert_eq!(
+            detect(&env(&[("TMUX", "/tmp/tmux")])),
+            Some(Multiplexer::Tmux)
+        );
+        assert_eq!(
+            detect(&env(&[("STY", "1234.pts")])),
+            Some(Multiplexer::Screen)
+        );
         assert_eq!(detect(&env(&[("ZELLIJ", "0")])), Some(Multiplexer::Zellij));
         assert_eq!(detect(&env(&[])), None);
     }

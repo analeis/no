@@ -132,8 +132,10 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
         // should still run. Output dependent rules simply see an empty string.
         Some(String::new())
     } else {
+        let prefix = std::env::var("NO_PREFIX").ok();
         let chain = no_platform::OutputChain::new(vec![
             Box::new(no_platform::Provided),
+            Box::new(no_platform::MultiplexerSource),
             Box::new(no_platform::Rerun),
         ]);
         let request = no_platform::OutputRequest {
@@ -144,6 +146,7 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
             slow_timeout: Duration::from_secs(config.general.wait_slow_command),
             slow_commands: config.general.slow_commands.as_slice(),
             blocking_commands: config.general.blocking_commands.as_slice(),
+            prefix: prefix.as_deref(),
         };
         chain.output(&request)
     };

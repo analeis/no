@@ -11,6 +11,7 @@ pub struct OutputRequest<'a> {
     pub slow_timeout: Duration,
     pub slow_commands: &'a [String],
     pub blocking_commands: &'a [String],
+    pub prefix: Option<&'a str>,
 }
 
 /// A way of obtaining the output of a command that failed.
@@ -126,7 +127,7 @@ mod tests {
     use std::time::Duration;
 
     use super::{
-        OutputChain, OutputRequest, OutputSource, invocation, is_blocking, is_slow, provided,
+        OutputChain, OutputRequest, OutputSource, Rerun, invocation, is_blocking, is_slow, provided,
     };
 
     struct Fixed(Option<&'static str>);
@@ -146,6 +147,7 @@ mod tests {
             slow_timeout: Duration::from_secs(2),
             slow_commands: &[],
             blocking_commands: &[],
+            prefix: None,
         }
     }
 
@@ -177,6 +179,31 @@ mod tests {
             &[String::from("my-editor")]
         ));
         assert!(!is_blocking(&[], &[]));
+    }
+
+    #[test]
+    fn rerun_captures_the_output() {
+        let parts = vec![String::from("echo")];
+        let request = OutputRequest {
+            script: "echo hi",
+            parts: &parts,
+            ..request()
+        };
+        assert!(Rerun.output(&request).is_some_and(|output| output.contains("hi")));
+    }
+
+    #[test]
+    fn rerun_skips_blocking_commands() {
+        let marker = std::env::temp_dir().join(format!("no_blocking_{}", std::process::id()));
+        let script = format!("touch {}", marker.display());
+        let parts = vec![String::from("vim")];
+        let request = OutputRequest {
+            script: &script,
+            parts: &parts,
+            ..request()
+        };
+        assert_eq!(Rerun.output(&request), None);
+        assert!(!marker.exists());
     }
 
     #[test]
