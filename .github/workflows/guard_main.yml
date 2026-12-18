@@ -1,36 +1,50 @@
 name: guard main
 
 on:
-  pull_request_target:
-    types: [opened, reopened, edited]
-    branches: [main]
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
 
 permissions:
   pull-requests: write
 
 jobs:
   retarget:
+    if: github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Retarget outsider pull requests to dev
         uses: actions/github-script@v9
         with:
           script: |
-            const pr = context.payload.pull_request;
-            const trusted = ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(pr.author_association);
-            const ours = pr.head.repo.full_name === `${context.repo.owner}/${context.repo.repo}`;
-            const isDev = ours && pr.head.ref === 'dev';
-            if (!trusted && !isDev) {
+            const run = context.payload.workflow_run;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+
+            let numbers = run.pull_requests.map(pr => pr.number);
+            if (numbers.length === 0) {
+              const head = `${run.head_repository.owner.login}:${run.head_branch}`;
+              const open = await github.paginate(github.rest.pulls.list, {
+                owner, repo, state: 'open', head
+              });
+              numbers = open.map(pr => pr.number);
+            }
+
+            for (const number of numbers) {
+              const { data: pr } = await github.rest.pulls.get({
+                owner, repo, pull_number: number
+              });
+              if (pr.base.ref !== 'main') continue;
+
+              const trusted = ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(pr.author_association);
+              const isDev = pr.head.repo.full_name === `${owner}/${repo}` && pr.head.ref === 'dev';
+              if (trusted || isDev) continue;
+
               await github.rest.pulls.update({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                pull_number: pr.number,
-                base: 'dev'
+                owner, repo, pull_number: number, base: 'dev'
               });
               await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: pr.number,
+                owner, repo, issue_number: number,
                 body: 'This repository integrates changes through `dev`, so the base branch was changed to `dev`.'
               });
             }

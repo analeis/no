@@ -1,0 +1,46 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/no_cli",
+    "crates/no_core",
+    "crates/no_platform",
+    "crates/no_rules",
+    "crates/no_shells",
+]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+authors = ["analeis"]
+license = "MIT"
+repository = "https://github.com/analeis/no"
+rust-version = "1.85"
+
+[workspace.dependencies]
+assert_cmd = "2"
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.29"
+dirs = "7"
+nix = "0.32"
+predicates = "3"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+shell-words = "1"
+tempfile = "3"
+thiserror = "2"
+toml = "1"
+which = "8"
+
+no_core = { path = "crates/no_core" }
+no_platform = { path = "crates/no_platform" }
+no_rules = { path = "crates/no_rules" }
+no_shells = { path = "crates/no_shells" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace.lints.cargo]
+unused_workspace_dependencies = "allow"
