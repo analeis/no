@@ -107,9 +107,13 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
     }
 
     let command = Command::new(script, output, parts);
+    let executables = no_platform::executables();
+    let aliases = shell.parse_aliases(&std::env::var("NO_SHELL_ALIASES").unwrap_or_default());
     let context = Context {
         shell: shell.as_ref(),
         config: &config,
+        executables: &executables,
+        aliases: &aliases,
     };
     let corrections = no_core::pipeline::correct(&command, no_rules::rules(), &context);
 

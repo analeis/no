@@ -32,6 +32,11 @@ pub fn correct(command: &Command, rules: &[RuleDef], context: &Context) -> Vec<C
 
     let mut seen = HashSet::new();
     corrections.retain(|correction| seen.insert(correction.script.clone()));
+
+    if context.config.general.validate {
+        corrections.retain(|correction| crate::validation::is_valid(&correction.script, context));
+    }
+
     corrections
 }
 
@@ -94,10 +99,20 @@ mod tests {
 
     fn with_context<R>(config: &Config, f: impl FnOnce(&Context) -> R) -> R {
         let shell = TestShell;
+        let executables = std::collections::HashSet::new();
+        let aliases = std::collections::HashMap::new();
         f(&Context {
             shell: &shell,
             config,
+            executables: &executables,
+            aliases: &aliases,
         })
+    }
+
+    fn unvalidated() -> Config {
+        let mut config = Config::default();
+        config.general.validate = false;
+        config
     }
 
     #[test]
@@ -106,7 +121,7 @@ mod tests {
             rule("first", 1000, false, first),
             rule("second", 900, false, second),
         ];
-        let config = Config::default();
+        let config = unvalidated();
         let corrections = with_context(&config, |context| {
             correct(&command("x", None), &rules, context)
         });
@@ -117,7 +132,7 @@ mod tests {
     #[test]
     fn skips_rules_that_need_output() {
         let rules = [rule("needs", 1000, true, first)];
-        let config = Config::default();
+        let config = unvalidated();
         with_context(&config, |context| {
             assert_eq!(correct(&command("x", None), &rules, context), Vec::new());
             assert_eq!(
@@ -129,11 +144,29 @@ mod tests {
 
     #[test]
     fn respects_excluded_rules() {
-        let mut config = Config::default();
+        let mut config = unvalidated();
         config.rules.excluded = vec![String::from("first")];
         let rules = [rule("first", 1000, false, first)];
         with_context(&config, |context| {
             assert_eq!(correct(&command("x", None), &rules, context), Vec::new());
         });
+    }
+
+    #[test]
+    fn drops_corrections_that_cannot_run() {
+        let shell = TestShell;
+        let config = Config::default();
+        let executables = std::collections::HashSet::from([String::from("a")]);
+        let aliases = std::collections::HashMap::new();
+        let context = Context {
+            shell: &shell,
+            config: &config,
+            executables: &executables,
+            aliases: &aliases,
+        };
+        let rules = [rule("first", 1000, false, first)];
+        let corrections = correct(&command("x", None), &rules, &context);
+        let scripts: Vec<&str> = corrections.iter().map(|c| c.script.as_str()).collect();
+        assert_eq!(scripts, vec!["a"]);
     }
 }
