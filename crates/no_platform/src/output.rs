@@ -10,6 +10,7 @@ pub struct OutputRequest<'a> {
     pub timeout: Duration,
     pub slow_timeout: Duration,
     pub slow_commands: &'a [String],
+    pub blocking_commands: &'a [String],
 }
 
 /// A way of obtaining the output of a command that failed.
@@ -55,11 +56,34 @@ pub struct Rerun;
 
 impl OutputSource for Rerun {
     fn output(&self, request: &OutputRequest) -> Option<String> {
-        let (program, flag) = default_invocation();
-        capture(program, &[flag, request.script], request.timeout)
+        if is_blocking(request.parts, request.blocking_commands) {
+            return None;
+        }
+
+        let (program, flag) = invocation(request.shell);
+        let timeout = if is_slow(request.parts, request.slow_commands) {
+            request.slow_timeout
+        } else {
+            request.timeout
+        };
+        capture(program, &[flag, request.script], timeout)
             .ok()
             .flatten()
     }
+}
+
+fn invocation(shell: &str) -> (&str, &'static str) {
+    match shell {
+        "bash" => ("bash", "-c"),
+        "zsh" => ("zsh", "-c"),
+        _ => default_invocation(),
+    }
+}
+
+fn is_slow(parts: &[String], slow_commands: &[String]) -> bool {
+    parts
+        .first()
+        .is_some_and(|part| slow_commands.iter().any(|command| command == part))
 }
 
 fn default_invocation() -> (&'static str, &'static str) {
@@ -77,7 +101,7 @@ fn default_invocation() -> (&'static str, &'static str) {
 mod tests {
     use std::time::Duration;
 
-    use super::{OutputChain, OutputRequest, OutputSource, provided};
+    use super::{OutputChain, OutputRequest, OutputSource, invocation, is_slow, provided};
 
     struct Fixed(Option<&'static str>);
 
@@ -93,7 +117,24 @@ mod tests {
             parts: &[],
             shell: "bash",
             timeout: Duration::from_secs(1),
+            slow_timeout: Duration::from_secs(2),
+            slow_commands: &[],
         }
+    }
+
+    #[test]
+    fn uses_the_user_shell_when_known() {
+        assert_eq!(invocation("bash"), ("bash", "-c"));
+        assert_eq!(invocation("zsh"), ("zsh", "-c"));
+    }
+
+    #[test]
+    fn detects_slow_commands() {
+        let slow = vec![String::from("gradle")];
+        let parts = vec![String::from("gradle"), String::from("build")];
+        assert!(is_slow(&parts, &slow));
+        assert!(!is_slow(&[String::from("ls")], &slow));
+        assert!(!is_slow(&[], &slow));
     }
 
     #[test]
