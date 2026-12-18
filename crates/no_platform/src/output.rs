@@ -189,7 +189,11 @@ mod tests {
             parts: &parts,
             ..request()
         };
-        assert!(Rerun.output(&request).is_some_and(|output| output.contains("hi")));
+        assert!(
+            Rerun
+                .output(&request)
+                .is_some_and(|output| output.contains("hi"))
+        );
     }
 
     #[test]
