@@ -28,6 +28,7 @@ pub struct General {
     pub history_limit: Option<usize>,
     pub alter_history: bool,
     pub validate: bool,
+    pub num_close_matches: usize,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -56,6 +57,7 @@ impl Default for General {
             history_limit: None,
             alter_history: true,
             validate: true,
+            num_close_matches: 3,
         }
     }
 }
@@ -108,6 +110,11 @@ impl Config {
                 "NO_VALIDATE" => {
                     if let Ok(flag) = value.parse() {
                         self.general.validate = flag;
+                    }
+                }
+                "NO_NUM_CLOSE_MATCHES" => {
+                    if let Ok(limit) = value.parse() {
+                        self.general.num_close_matches = limit;
                     }
                 }
                 _ => {}
