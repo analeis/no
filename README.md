@@ -18,7 +18,8 @@ catalog of rules, and suggests a corrected command you can run right away.
 ## Status
 
 Early development. Nothing is released yet. The plan runs from v0.1, with
-bash and zsh on Linux, to v0.6, with every shell and every rule.
+bash and zsh on Linux, to v0.6, with every shell and every rule. Rule coverage
+is tracked in [docs/RULES.md](docs/RULES.md).
 
 ## Roadmap
 
