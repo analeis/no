@@ -25,6 +25,8 @@ pub struct Rules {
 pub struct General {
     pub require_confirmation: bool,
     pub wait_command: u64,
+    pub wait_slow_command: u64,
+    pub slow_commands: Vec<String>,
     pub history_limit: Option<usize>,
     pub alter_history: bool,
     pub validate: bool,
@@ -54,6 +56,14 @@ impl Default for General {
         Self {
             require_confirmation: true,
             wait_command: 3,
+            wait_slow_command: 15,
+            slow_commands: vec![
+                String::from("lein"),
+                String::from("react-native"),
+                String::from("gradle"),
+                String::from("./gradlew"),
+                String::from("vagrant"),
+            ],
             history_limit: None,
             alter_history: true,
             validate: true,
@@ -107,6 +117,12 @@ impl Config {
                         self.general.wait_command = seconds;
                     }
                 }
+                "NO_WAIT_SLOW_COMMAND" => {
+                    if let Ok(seconds) = value.parse() {
+                        self.general.wait_slow_command = seconds;
+                    }
+                }
+                "NO_SLOW_COMMANDS" => self.general.slow_commands = split_list(&value),
                 "NO_VALIDATE" => {
                     if let Ok(flag) = value.parse() {
                         self.general.validate = flag;
@@ -170,6 +186,8 @@ mod tests {
         let config = Config::default();
         assert!(config.general.require_confirmation);
         assert_eq!(config.general.wait_command, 3);
+        assert_eq!(config.general.wait_slow_command, 15);
+        assert_eq!(config.general.slow_commands[0], "lein");
         assert!(config.general.alter_history);
         assert!(config.general.validate);
         assert_eq!(config.rules.enabled, vec!["*"]);
@@ -202,12 +220,16 @@ mod tests {
             ("NO_EXCLUDE_RULES".into(), "dry".into()),
             ("NO_REQUIRE_CONFIRMATION".into(), "false".into()),
             ("NO_WAIT_COMMAND".into(), "9".into()),
+            ("NO_WAIT_SLOW_COMMAND".into(), "21".into()),
+            ("NO_SLOW_COMMANDS".into(), "gradle:cargo".into()),
             ("NO_VALIDATE".into(), "false".into()),
         ]);
         assert_eq!(config.rules.enabled, vec!["sudo", "dry"]);
         assert_eq!(config.rules.excluded, vec!["dry"]);
         assert!(!config.general.require_confirmation);
         assert_eq!(config.general.wait_command, 9);
+        assert_eq!(config.general.wait_slow_command, 21);
+        assert_eq!(config.general.slow_commands, vec!["gradle", "cargo"]);
         assert!(!config.general.validate);
     }
 
