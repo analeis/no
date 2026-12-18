@@ -73,20 +73,20 @@ pub fn get_close_matches(
     limit: usize,
     cutoff: f64,
 ) -> Vec<String> {
-    let mut scored: Vec<(f64, usize)> = possibilities
+    let mut scored: Vec<(f64, &str)> = possibilities
         .iter()
-        .enumerate()
-        .filter_map(|(index, possibility)| {
+        .filter_map(|possibility| {
             let score = ratio(possibility, word);
-            (score >= cutoff).then_some((score, index))
+            (score >= cutoff).then_some((score, possibility.as_str()))
         })
         .collect();
 
-    scored.sort_by(|left, right| right.0.total_cmp(&left.0));
+    // The reference breaks ties by the possibility itself, descending.
+    scored.sort_by(|left, right| right.0.total_cmp(&left.0).then_with(|| right.1.cmp(left.1)));
     scored
         .into_iter()
         .take(limit)
-        .map(|(_, index)| possibilities[index].clone())
+        .map(|(_, possibility)| possibility.to_string())
         .collect()
 }
 
@@ -106,6 +106,20 @@ pub fn get_closest(
         None if fallback_to_first => possibilities.first().cloned(),
         None => None,
     }
+}
+
+/// Replaces an argument with the closest suggestions for it.
+#[must_use]
+pub fn replace_command(
+    script: &str,
+    broken: &str,
+    matched: &[String],
+    limit: usize,
+) -> Vec<String> {
+    get_close_matches(broken, matched, limit, 0.1)
+        .into_iter()
+        .map(|new_command| replace_argument(script, broken, new_command.trim()))
+        .collect()
 }
 
 /// Ratio used by the reference `difflib.SequenceMatcher`, without its
@@ -239,6 +253,15 @@ mod tests {
                 0.6
             ),
             vec!["master", "origin/master"]
+        );
+        assert_eq!(
+            get_close_matches(
+                "st",
+                &possibilities(&["status", "reset", "stage", "stash", "stats"]),
+                3,
+                0.1
+            ),
+            vec!["stats", "stash", "stage"]
         );
     }
 
