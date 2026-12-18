@@ -86,6 +86,30 @@ fn is_slow(parts: &[String], slow_commands: &[String]) -> bool {
         .is_some_and(|part| slow_commands.iter().any(|command| command == part))
 }
 
+const ALWAYS_BLOCKING: &[&str] = &[
+    "vim", "nvim", "nano", "emacs", "less", "more", "top", "htop", "btop", "watch", "fzf", "tmux",
+    "screen", "zellij", "ssh", "telnet", "su", "passwd", "visudo", "man",
+];
+
+const INTERACTIVE_WITHOUT_ARGS: &[&str] = &[
+    "python", "python3", "node", "ruby", "irb", "lua", "sqlite3", "psql", "mysql", "bash", "zsh",
+    "fish", "sh",
+];
+
+fn is_blocking(parts: &[String], blocking_commands: &[String]) -> bool {
+    let Some(executable) = parts.first().map(String::as_str) else {
+        return false;
+    };
+    if blocking_commands
+        .iter()
+        .any(|command| command == executable)
+    {
+        return true;
+    }
+    ALWAYS_BLOCKING.contains(&executable)
+        || (parts.len() == 1 && INTERACTIVE_WITHOUT_ARGS.contains(&executable))
+}
+
 fn default_invocation() -> (&'static str, &'static str) {
     #[cfg(windows)]
     {
@@ -101,7 +125,9 @@ fn default_invocation() -> (&'static str, &'static str) {
 mod tests {
     use std::time::Duration;
 
-    use super::{OutputChain, OutputRequest, OutputSource, invocation, is_slow, provided};
+    use super::{
+        OutputChain, OutputRequest, OutputSource, invocation, is_blocking, is_slow, provided,
+    };
 
     struct Fixed(Option<&'static str>);
 
@@ -119,6 +145,7 @@ mod tests {
             timeout: Duration::from_secs(1),
             slow_timeout: Duration::from_secs(2),
             slow_commands: &[],
+            blocking_commands: &[],
         }
     }
 
@@ -135,6 +162,21 @@ mod tests {
         assert!(is_slow(&parts, &slow));
         assert!(!is_slow(&[String::from("ls")], &slow));
         assert!(!is_slow(&[], &slow));
+    }
+
+    #[test]
+    fn detects_blocking_commands() {
+        assert!(is_blocking(&[String::from("vim")], &[]));
+        assert!(is_blocking(&[String::from("python")], &[]));
+        assert!(!is_blocking(
+            &[String::from("python"), String::from("script.py")],
+            &[]
+        ));
+        assert!(is_blocking(
+            &[String::from("my-editor")],
+            &[String::from("my-editor")]
+        ));
+        assert!(!is_blocking(&[], &[]));
     }
 
     #[test]
