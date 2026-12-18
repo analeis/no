@@ -38,6 +38,33 @@ bash, zsh, fish, nushell, PowerShell and pwsh, tcsh, csh.
 Linux, macOS and Windows. On Windows, PowerShell is native and the POSIX
 shells are supported through Git Bash and MSYS.
 
+## Usage
+
+Add the shell function to your startup file:
+
+```bash
+eval "$(no --alias)"
+```
+
+Then make a mistake and type `no`:
+
+```bash
+$ cd..
+cd..: command not found
+$ no
+cd ..
+```
+
+Use `no -y` to accept the first suggestion without confirmation, and
+`no <command>` to correct an explicit command.
+
+## Development
+
+```bash
+cargo build
+cargo test
+```
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

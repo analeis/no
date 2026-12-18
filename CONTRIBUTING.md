@@ -40,5 +40,6 @@ The CI runs on Linux, macOS and Windows:
 
 ## Commits
 
-Write short imperative subjects. Explain the reason in the body when the change
-is not obvious.
+Use a conventional prefix and a colon: `feat:`, `fix:`, `docs:`, `test:`,
+`refactor:`, `build:`, `ci:` or `chore:`. Write the subject in the imperative
+and explain the reason in the body when the change is not obvious.
