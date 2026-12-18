@@ -1,6 +1,6 @@
 no () {
     local no_cmd
-    NO_SHELL=bash NO_ALIAS={{alias}} NO_HISTORY="$(fc -ln -10)" NO_SHELL_ALIASES="$(alias)" \
+    NO_PREFIX="${PS1@P}" NO_SHELL=bash NO_ALIAS={{alias}} NO_HISTORY="$(fc -ln -10)" NO_SHELL_ALIASES="$(alias)" \
         no_cmd=$(command {{binary}} {{placeholder}} "$@")
     if [ -n "$no_cmd" ]; then
         eval "$no_cmd"
