@@ -22,6 +22,61 @@ fn prints_the_bash_alias() {
         .stdout(predicate::str::contains("command no"));
 }
 
+#[test]
+fn prints_the_inline_binding_with_the_alias() {
+    Command::cargo_bin("no")
+        .unwrap()
+        .env("NO_SHELL", "bash")
+        .args(["--alias", "--inline"])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("bind -x"));
+}
+
+#[test]
+fn echo_mode_prints_every_correction() {
+    Command::cargo_bin("no")
+        .unwrap()
+        .env("NO_SHELL", "bash")
+        .args(["--mode", "echo", "--", "cd cd foo"])
+        .assert()
+        .success()
+        .stdout(predicate::str::starts_with("cd foo\n"));
+}
+
+#[test]
+fn inline_mode_does_not_need_output() {
+    Command::cargo_bin("no")
+        .unwrap()
+        .env("NO_SHELL", "bash")
+        .args(["--mode", "inline", "--", "cd.."])
+        .assert()
+        .success()
+        .stdout("cd ..\n");
+}
+
+#[test]
+fn no_confirm_mode_picks_the_first_correction() {
+    Command::cargo_bin("no")
+        .unwrap()
+        .env("NO_SHELL", "bash")
+        .args(["--mode", "no-confirm", "--", "cd cd foo"])
+        .assert()
+        .success()
+        .stdout(predicate::str::starts_with("cd foo\n"));
+}
+
+#[test]
+fn command_not_found_mode_reports_that_it_is_unsupported() {
+    Command::cargo_bin("no")
+        .unwrap()
+        .env("NO_SHELL", "bash")
+        .args(["--mode", "command-not-found", "--", "missing"])
+        .assert()
+        .code(2)
+        .stderr(predicate::str::contains("not supported"));
+}
+
 #[cfg(unix)]
 #[test]
 fn corrects_a_repeated_word() {
