@@ -1,4 +1,7 @@
 use crate::shell::Shell;
+use crate::template::render;
+
+const INIT: &str = include_str!("../templates/zsh/init.sh");
 
 pub struct Zsh;
 
@@ -26,18 +29,14 @@ impl Shell for Zsh {
         format!("{left} && {right}")
     }
 
-    fn app_alias(&self, name: &str) -> String {
-        format!(
-            r#"no () {{
-    local no_cmd
-    NO_SHELL=zsh NO_ALIAS={name} NO_HISTORY="$(fc -ln -10)" NO_SHELL_ALIASES="$(alias)" \
-        no_cmd=$(command no NO_ARGUMENT_PLACEHOLDER "$@")
-    if [ -n "$no_cmd" ]; then
-        eval "$no_cmd"
-        print -s "$no_cmd"
-    fi
-}}
-"#
+    fn init_script(&self, binary: &str, alias: &str) -> String {
+        render(
+            INIT,
+            &[
+                ("binary", binary),
+                ("alias", alias),
+                ("placeholder", crate::ARGUMENT_PLACEHOLDER),
+            ],
         )
     }
 }
@@ -67,9 +66,10 @@ mod tests {
     }
 
     #[test]
-    fn alias_uses_print_for_history() {
-        let alias = shell().app_alias("no");
-        assert!(alias.contains("command no"));
-        assert!(alias.contains("print -s"));
+    fn init_script_updates_history_with_print() {
+        let script = shell().init_script("no", "f");
+        assert!(script.contains("command no"));
+        assert!(script.contains("NO_ALIAS=f"));
+        assert!(script.contains("print -s"));
     }
 }

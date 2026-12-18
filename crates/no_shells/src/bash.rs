@@ -1,4 +1,7 @@
 use crate::shell::Shell;
+use crate::template::render;
+
+const INIT: &str = include_str!("../templates/bash/init.sh");
 
 pub struct Bash;
 
@@ -26,18 +29,14 @@ impl Shell for Bash {
         format!("{left} && {right}")
     }
 
-    fn app_alias(&self, name: &str) -> String {
-        format!(
-            r#"no () {{
-    local no_cmd
-    NO_SHELL=bash NO_ALIAS={name} NO_HISTORY="$(fc -ln -10)" NO_SHELL_ALIASES="$(alias)" \
-        no_cmd=$(command no NO_ARGUMENT_PLACEHOLDER "$@")
-    if [ -n "$no_cmd" ]; then
-        eval "$no_cmd"
-        history -s "$no_cmd"
-    fi
-}}
-"#
+    fn init_script(&self, binary: &str, alias: &str) -> String {
+        render(
+            INIT,
+            &[
+                ("binary", binary),
+                ("alias", alias),
+                ("placeholder", crate::ARGUMENT_PLACEHOLDER),
+            ],
         )
     }
 }
@@ -72,7 +71,10 @@ mod tests {
     }
 
     #[test]
-    fn alias_calls_the_binary_not_the_function() {
-        assert!(shell().app_alias("no").contains("command no"));
+    fn init_script_calls_the_binary_and_sets_the_alias() {
+        let script = shell().init_script("no", "f");
+        assert!(script.contains("command no"));
+        assert!(script.contains("NO_ALIAS=f"));
+        assert!(script.contains("NO_ARGUMENT_PLACEHOLDER"));
     }
 }

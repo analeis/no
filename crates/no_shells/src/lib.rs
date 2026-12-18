@@ -1,6 +1,7 @@
 pub mod bash;
 pub mod generic;
 pub mod shell;
+pub mod template;
 pub mod zsh;
 
 pub use shell::{Shell, detect, get};
