@@ -132,8 +132,17 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
         // should still run. Output dependent rules simply see an empty string.
         Some(String::new())
     } else {
-        let timeout = Duration::from_secs(config.general.wait_command);
-        capture_output(&script, timeout)
+        let chain = no_platform::OutputChain::new(vec![
+            Box::new(no_platform::Provided),
+            Box::new(no_platform::Rerun),
+        ]);
+        let request = no_platform::OutputRequest {
+            script: &script,
+            parts: &parts,
+            shell: shell.name(),
+            timeout: Duration::from_secs(config.general.wait_command),
+        };
+        chain.output(&request)
     };
 
     if cli.debug {
@@ -212,20 +221,6 @@ fn raw_command(cli: &Cli) -> Option<String> {
         .map(str::trim)
         .find(|line| !line.is_empty() && *line != alias && !line.starts_with(&format!("{alias} ")))
         .map(String::from)
-}
-
-#[cfg(unix)]
-fn capture_output(script: &str, timeout: Duration) -> Option<String> {
-    no_platform::capture("sh", &["-c", script], timeout)
-        .ok()
-        .flatten()
-}
-
-#[cfg(windows)]
-fn capture_output(script: &str, timeout: Duration) -> Option<String> {
-    no_platform::capture("cmd", &["/C", script], timeout)
-        .ok()
-        .flatten()
 }
 
 #[cfg(test)]
