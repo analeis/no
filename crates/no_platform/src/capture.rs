@@ -34,9 +34,19 @@ pub fn capture_with_env(
             env.iter()
                 .map(|(key, value)| (key.as_str(), value.as_str())),
         )
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped());
+        .stdin(Stdio::null());
+
+    #[cfg(unix)]
+    let read_end = {
+        let (read_end, write_end) = nix::unistd::pipe()?;
+        let write_clone = write_end.try_clone()?;
+        command.stdout(Stdio::from(write_end));
+        command.stderr(Stdio::from(write_clone));
+        read_end
+    };
+
+    #[cfg(not(unix))]
+    command.stdout(Stdio::piped()).stderr(Stdio::piped());
 
     #[cfg(unix)]
     {
@@ -45,16 +55,29 @@ pub fn capture_with_env(
     }
 
     let mut child = command.spawn()?;
-    let stdout = child
-        .stdout
-        .take()
-        .ok_or_else(|| std::io::Error::other("stdout is not piped"))?;
-    let stderr = child
-        .stderr
-        .take()
-        .ok_or_else(|| std::io::Error::other("stderr is not piped"))?;
-    let read_stdout = thread::spawn(move || read_all(stdout));
-    let read_stderr = thread::spawn(move || read_all(stderr));
+    drop(command);
+
+    #[cfg(unix)]
+    let read = {
+        let read_end = std::fs::File::from(read_end);
+        thread::spawn(move || read_all(read_end))
+    };
+
+    #[cfg(not(unix))]
+    let (read_stdout, read_stderr) = {
+        let stdout = child
+            .stdout
+            .take()
+            .ok_or_else(|| std::io::Error::other("stdout is not piped"))?;
+        let stderr = child
+            .stderr
+            .take()
+            .ok_or_else(|| std::io::Error::other("stderr is not piped"))?;
+        (
+            thread::spawn(move || read_all(stdout)),
+            thread::spawn(move || read_all(stderr)),
+        )
+    };
 
     let deadline = Instant::now() + timeout;
     let finished = loop {
@@ -72,7 +95,11 @@ pub fn capture_with_env(
     }
     let _ = child.wait();
 
+    #[cfg(unix)]
+    let output = join(read);
+    #[cfg(not(unix))]
     let output = format!("{}{}", join(read_stdout), join(read_stderr));
+
     Ok(finished.then_some(output))
 }
 
@@ -118,6 +145,19 @@ mod tests {
         .unwrap();
         assert!(output.contains("out"));
         assert!(output.contains("err"));
+    }
+
+    #[test]
+    fn keeps_the_stream_order() {
+        let output = capture(
+            "sh",
+            &["-c", "echo out; echo err 1>&2; echo out2"],
+            Duration::from_secs(5),
+        )
+        .unwrap()
+        .unwrap();
+        let lines: Vec<&str> = output.lines().collect();
+        assert_eq!(lines, vec!["out", "err", "out2"]);
     }
 
     #[test]
