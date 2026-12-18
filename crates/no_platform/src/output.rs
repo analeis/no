@@ -199,6 +199,21 @@ mod tests {
         );
     }
 
+    #[cfg(unix)]
+    #[test]
+    fn rerun_passes_the_environment() {
+        let env = vec![(String::from("NO_TEST_VALUE"), String::from("seen"))];
+        let parts = vec![String::from("printf")];
+        let request = OutputRequest {
+            script: "printf %s \"$NO_TEST_VALUE\"",
+            parts: &parts,
+            shell: "unknown",
+            env: &env,
+            ..request()
+        };
+        assert_eq!(Rerun.output(&request).as_deref(), Some("seen"));
+    }
+
     #[test]
     fn rerun_skips_blocking_commands() {
         let marker = std::env::temp_dir().join(format!("no_blocking_{}", std::process::id()));
