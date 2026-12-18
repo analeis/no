@@ -423,6 +423,7 @@ name = "no_platform"
 version = "0.0.0"
 dependencies = [
  "nix",
+ "tempfile",
 ]
 
 [[package]]

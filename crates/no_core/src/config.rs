@@ -27,6 +27,7 @@ pub struct General {
     pub wait_command: u64,
     pub history_limit: Option<usize>,
     pub alter_history: bool,
+    pub validate: bool,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -54,6 +55,7 @@ impl Default for General {
             wait_command: 3,
             history_limit: None,
             alter_history: true,
+            validate: true,
         }
     }
 }
@@ -101,6 +103,11 @@ impl Config {
                 "NO_WAIT_COMMAND" => {
                     if let Ok(seconds) = value.parse() {
                         self.general.wait_command = seconds;
+                    }
+                }
+                "NO_VALIDATE" => {
+                    if let Ok(flag) = value.parse() {
+                        self.general.validate = flag;
                     }
                 }
                 _ => {}
@@ -157,6 +164,7 @@ mod tests {
         assert!(config.general.require_confirmation);
         assert_eq!(config.general.wait_command, 3);
         assert!(config.general.alter_history);
+        assert!(config.general.validate);
         assert_eq!(config.rules.enabled, vec!["*"]);
         assert_eq!(config.rules.excluded, Vec::<String>::new());
     }
@@ -187,11 +195,13 @@ mod tests {
             ("NO_EXCLUDE_RULES".into(), "dry".into()),
             ("NO_REQUIRE_CONFIRMATION".into(), "false".into()),
             ("NO_WAIT_COMMAND".into(), "9".into()),
+            ("NO_VALIDATE".into(), "false".into()),
         ]);
         assert_eq!(config.rules.enabled, vec!["sudo", "dry"]);
         assert_eq!(config.rules.excluded, vec!["dry"]);
         assert!(!config.general.require_confirmation);
         assert_eq!(config.general.wait_command, 9);
+        assert!(!config.general.validate);
     }
 
     #[test]

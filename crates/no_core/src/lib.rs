@@ -5,6 +5,7 @@ pub mod correction;
 pub mod pipeline;
 pub mod rule;
 pub mod shell;
+pub mod validation;
 
 pub use command::Command;
 pub use config::Config;
