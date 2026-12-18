@@ -61,6 +61,18 @@ mod tests {
         std::fs::write(dir.path().join("other.exe"), "").unwrap();
         std::fs::create_dir(dir.path().join("subdir")).unwrap();
 
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            for name in ["mytool", "other.exe"] {
+                std::fs::set_permissions(
+                    dir.path().join(name),
+                    std::fs::Permissions::from_mode(0o755),
+                )
+                .unwrap();
+            }
+        }
+
         let found = executables_in([dir.path().to_path_buf()]);
         assert!(found.contains("mytool"));
         assert!(found.contains("other"));
