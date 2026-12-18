@@ -2,6 +2,7 @@ use crate::shell::Shell;
 use crate::template::render;
 
 const INIT: &str = include_str!("../templates/bash/init.sh");
+const INLINE: &str = include_str!("../templates/bash/inline.sh");
 
 pub struct Bash;
 
@@ -38,6 +39,10 @@ impl Shell for Bash {
                 ("placeholder", crate::ARGUMENT_PLACEHOLDER),
             ],
         )
+    }
+
+    fn inline_script(&self, binary: &str) -> String {
+        render(INLINE, &[("binary", binary)])
     }
 }
 
@@ -76,5 +81,13 @@ mod tests {
         assert!(script.contains("command no"));
         assert!(script.contains("NO_ALIAS=f"));
         assert!(script.contains("NO_ARGUMENT_PLACEHOLDER"));
+    }
+
+    #[test]
+    fn inline_script_binds_the_key() {
+        let script = shell().inline_script("no");
+        assert!(script.contains("--mode inline"));
+        assert!(script.contains("bind -x"));
+        assert!(script.contains("READLINE_LINE"));
     }
 }

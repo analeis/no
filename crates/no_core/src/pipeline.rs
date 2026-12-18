@@ -67,6 +67,10 @@ mod tests {
         fn init_script(&self, _binary: &str, _alias: &str) -> String {
             String::new()
         }
+
+        fn inline_script(&self, _binary: &str) -> String {
+            String::new()
+        }
     }
 
     fn command(script: &str, output: Option<&str>) -> Command {

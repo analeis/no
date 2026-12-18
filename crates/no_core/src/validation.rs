@@ -80,6 +80,10 @@ mod tests {
         fn init_script(&self, _binary: &str, _alias: &str) -> String {
             String::new()
         }
+
+        fn inline_script(&self, _binary: &str) -> String {
+            String::new()
+        }
     }
 
     fn check(correction: &str, executables: &[&str], aliases: &[&str]) -> bool {

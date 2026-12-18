@@ -2,6 +2,7 @@ use crate::shell::Shell;
 use crate::template::render;
 
 const INIT: &str = include_str!("../templates/zsh/init.sh");
+const INLINE: &str = include_str!("../templates/zsh/inline.sh");
 
 pub struct Zsh;
 
@@ -39,6 +40,10 @@ impl Shell for Zsh {
             ],
         )
     }
+
+    fn inline_script(&self, binary: &str) -> String {
+        render(INLINE, &[("binary", binary)])
+    }
 }
 
 #[cfg(test)]
@@ -71,5 +76,14 @@ mod tests {
         assert!(script.contains("command no"));
         assert!(script.contains("NO_ALIAS=f"));
         assert!(script.contains("print -s"));
+    }
+
+    #[test]
+    fn inline_script_binds_the_widget() {
+        let script = shell().inline_script("no");
+        assert!(script.contains("--mode inline"));
+        assert!(script.contains("zle -N"));
+        assert!(script.contains("bindkey"));
+        assert!(script.contains("BUFFER"));
     }
 }

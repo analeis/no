@@ -21,6 +21,9 @@ pub trait Shell: Send + Sync {
     /// The shell function that runs `no` and evaluates its output.
     fn init_script(&self, binary: &str, alias: &str) -> String;
 
+    /// The binding that corrects the command in the prompt buffer.
+    fn inline_script(&self, binary: &str) -> String;
+
     /// Commands the shell resolves without an executable on the path.
     fn builtins(&self) -> &'static [&'static str] {
         POSIX_BUILTINS

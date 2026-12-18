@@ -38,6 +38,9 @@ struct Cli {
     /// Run the first correction without confirmation
     #[arg(short = 'y', long = "yes", alias = "yeah")]
     yes: bool,
+    /// Include the inline correction binding with the alias
+    #[arg(long = "inline")]
+    inline: bool,
     /// Print debug details to stderr
     #[arg(short = 'd', long = "debug")]
     debug: bool,
@@ -102,6 +105,9 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
 
     if let Some(name) = &cli.alias {
         print!("{}", shell.init_script("no", name));
+        if cli.inline {
+            print!("{}", shell.inline_script("no"));
+        }
         return Ok(ExitCode::SUCCESS);
     }
 
@@ -122,7 +128,9 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
 
     let parts = shell.split(&script);
     let output = if cli.mode == Mode::Inline {
-        None
+        // Inline mode has no output, but rules that only read the script
+        // should still run. Output dependent rules simply see an empty string.
+        Some(String::new())
     } else {
         let timeout = Duration::from_secs(config.general.wait_command);
         capture_output(&script, timeout)
