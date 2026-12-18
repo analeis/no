@@ -1,0 +1,36 @@
+name: guard main
+
+on:
+  pull_request_target:
+    types: [opened, reopened, edited]
+    branches: [main]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  retarget:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Retarget outsider pull requests to dev
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const trusted = ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(pr.author_association);
+            const ours = pr.head.repo.full_name === `${context.repo.owner}/${context.repo.repo}`;
+            const isDev = ours && pr.head.ref === 'dev';
+            if (!trusted && !isDev) {
+              await github.rest.pulls.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: pr.number,
+                base: 'dev'
+              });
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                body: 'This repository integrates changes through `dev`, so the base branch was changed to `dev`.'
+              });
+            }

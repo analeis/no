@@ -1,0 +1,44 @@
+# Contributing
+
+## Branches
+
+`dev` is the integration branch. Open pull requests against `dev`, not `main`.
+`main` only receives reviewed integration pull requests from `dev`.
+
+A workflow retargets pull requests opened against `main` from outside the
+project to `dev`. If yours is retargeted, continue the review there.
+
+## Access
+
+Anyone can open an issue or a pull request. Merging requires write access and
+one approval.
+
+* read: open issues and pull requests
+* triage: manage issues and pull requests
+* write: push branches and merge
+* maintain: manage the repository without access to sensitive settings
+* admin: full control
+
+Ask for write access only when you need to merge. Read access is enough to
+contribute a pull request.
+
+## Patches
+
+* One topic per pull request.
+* Add tests for behavior changes.
+* Update `docs/PARITY.md` when a rule changes.
+* Keep prose in the README and docs free of hyphens.
+* Run the checks below before opening the pull request.
+
+## Checks
+
+The CI runs on Linux, macOS and Windows:
+
+* `cargo fmt --all -- --check`
+* `cargo clippy --all-targets --all-features -- -D warnings`
+* `cargo test --all-features`
+
+## Commits
+
+Write short imperative subjects. Explain the reason in the body when the change
+is not obvious.
