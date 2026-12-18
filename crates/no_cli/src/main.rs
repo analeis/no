@@ -133,6 +133,12 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
         Some(String::new())
     } else {
         let prefix = std::env::var("NO_PREFIX").ok();
+        let env: Vec<(String, String)> = config
+            .general
+            .env
+            .iter()
+            .map(|(key, value)| (key.clone(), value.clone()))
+            .collect();
         let chain = no_platform::OutputChain::new(vec![
             Box::new(no_platform::Provided),
             Box::new(no_platform::MultiplexerSource),
@@ -147,6 +153,7 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
             slow_commands: config.general.slow_commands.as_slice(),
             blocking_commands: config.general.blocking_commands.as_slice(),
             prefix: prefix.as_deref(),
+            env: &env,
         };
         chain.output(&request)
     };

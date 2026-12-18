@@ -11,9 +11,29 @@ use std::time::{Duration, Instant};
 /// Returns an error when the program cannot be spawned or the child cannot be
 /// waited on.
 pub fn capture(program: &str, args: &[&str], timeout: Duration) -> std::io::Result<Option<String>> {
+    capture_with_env(program, args, timeout, &[])
+}
+
+/// Runs `program` with `args` and `env` and returns the combined output, or
+/// `None` when the command exceeded `timeout` and was killed.
+///
+/// # Errors
+///
+/// Returns an error when the program cannot be spawned or the child cannot be
+/// waited on.
+pub fn capture_with_env(
+    program: &str,
+    args: &[&str],
+    timeout: Duration,
+    env: &[(String, String)],
+) -> std::io::Result<Option<String>> {
     let mut command = Command::new(program);
     command
         .args(args)
+        .envs(
+            env.iter()
+                .map(|(key, value)| (key.as_str(), value.as_str())),
+        )
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());

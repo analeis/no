@@ -32,6 +32,7 @@ pub struct General {
     pub alter_history: bool,
     pub validate: bool,
     pub num_close_matches: usize,
+    pub env: BTreeMap<String, String>,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -70,6 +71,11 @@ impl Default for General {
             alter_history: true,
             validate: true,
             num_close_matches: 3,
+            env: BTreeMap::from([
+                (String::from("LC_ALL"), String::from("C")),
+                (String::from("LANG"), String::from("C")),
+                (String::from("GIT_TRACE"), String::from("1")),
+            ]),
         }
     }
 }
@@ -94,7 +100,11 @@ impl Config {
     ///
     /// Returns an error when the TOML is invalid.
     pub fn from_toml(text: &str) -> Result<Self, ConfigError> {
-        Ok(toml::from_str(text)?)
+        let mut config: Self = toml::from_str(text)?;
+        for (key, value) in General::default().env {
+            config.general.env.entry(key).or_insert(value);
+        }
+        Ok(config)
     }
 
     pub fn apply_env(&mut self) {
@@ -192,6 +202,14 @@ mod tests {
         assert_eq!(config.general.wait_slow_command, 15);
         assert_eq!(config.general.slow_commands[0], "lein");
         assert_eq!(config.general.blocking_commands, Vec::<String>::new());
+        assert_eq!(
+            config.general.env.get("LC_ALL").map(String::as_str),
+            Some("C")
+        );
+        assert_eq!(
+            config.general.env.get("GIT_TRACE").map(String::as_str),
+            Some("1")
+        );
         assert!(config.general.alter_history);
         assert!(config.general.validate);
         assert_eq!(config.rules.enabled, vec!["*"]);
@@ -208,12 +226,23 @@ mod tests {
 
             [general]
             wait_command = 7
+
+            [general.env]
+            LC_ALL = "en_US.UTF-8"
             "#,
         )
         .unwrap();
         assert_eq!(config.rules.enabled, vec!["sudo", "dry"]);
         assert_eq!(config.general.wait_command, 7);
         assert!(config.general.require_confirmation);
+        assert_eq!(
+            config.general.env.get("LC_ALL").map(String::as_str),
+            Some("en_US.UTF-8")
+        );
+        assert_eq!(
+            config.general.env.get("GIT_TRACE").map(String::as_str),
+            Some("1")
+        );
     }
 
     #[test]
