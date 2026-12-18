@@ -143,6 +143,7 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
             timeout: Duration::from_secs(config.general.wait_command),
             slow_timeout: Duration::from_secs(config.general.wait_slow_command),
             slow_commands: config.general.slow_commands.as_slice(),
+            blocking_commands: config.general.blocking_commands.as_slice(),
         };
         chain.output(&request)
     };
