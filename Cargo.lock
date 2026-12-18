@@ -430,12 +430,15 @@ name = "no_rules"
 version = "0.0.0"
 dependencies = [
  "no_core",
+ "no_shells",
+ "regex",
 ]
 
 [[package]]
 name = "no_shells"
 version = "0.0.0"
 dependencies = [
+ "no_core",
  "shell-words",
 ]
 

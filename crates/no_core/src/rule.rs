@@ -1,9 +1,9 @@
-use crate::Command;
+use crate::{Command, Context};
 
 pub const DEFAULT_PRIORITY: i32 = 1000;
 
-pub type Matcher = fn(&Command) -> bool;
-pub type Corrections = fn(&Command) -> Vec<String>;
+pub type Matcher = fn(&Command, &Context) -> bool;
+pub type Corrections = fn(&Command, &Context) -> Vec<String>;
 
 /// A compiled in rule.
 #[derive(Debug, Clone, Copy)]

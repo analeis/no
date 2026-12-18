@@ -1,19 +1,15 @@
+pub use no_core::Shell;
+
 use crate::bash::Bash;
 use crate::generic::Generic;
-
-pub trait Shell: Send + Sync {
-    fn name(&self) -> &'static str;
-    fn split(&self, script: &str) -> Vec<String>;
-    fn quote(&self, value: &str) -> String;
-    fn and(&self, left: &str, right: &str) -> String;
-    fn app_alias(&self, name: &str) -> String;
-}
+use crate::zsh::Zsh;
 
 /// Returns the shell for `name`, when it is supported.
 #[must_use]
 pub fn get(name: &str) -> Option<Box<dyn Shell>> {
     match name {
         "bash" => Some(Box::new(Bash)),
+        "zsh" => Some(Box::new(Zsh)),
         _ => None,
     }
 }

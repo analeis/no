@@ -1,36 +1,32 @@
-use no_core::{Command, RuleDef};
+use no_core::{Command, Context, RuleDef};
 
 pub const RULE: RuleDef = RuleDef::new("sl_ls", 1000, true, true, matches, corrections);
 
-fn matches(command: &Command) -> bool {
+fn matches(command: &Command, _: &Context) -> bool {
     command.script == "sl"
 }
 
-fn corrections(_: &Command) -> Vec<String> {
+fn corrections(_: &Command, _: &Context) -> Vec<String> {
     vec![String::from("ls")]
 }
 
 #[cfg(test)]
 mod tests {
     use super::{corrections, matches};
-    use no_core::Command;
-
-    fn command(script: &str) -> Command {
-        Command::new(
-            script,
-            Some(String::new()),
-            script.split_whitespace().map(String::from).collect(),
-        )
-    }
+    use crate::test_support::{command, with_context};
 
     #[test]
     fn matches_the_mistyped_listing() {
-        assert!(matches(&command("sl")));
-        assert!(!matches(&command("ls")));
+        with_context(|context| {
+            assert!(matches(&command("sl", ""), context));
+            assert!(!matches(&command("ls", ""), context));
+        });
     }
 
     #[test]
     fn swaps_to_ls() {
-        assert_eq!(corrections(&command("sl")), vec!["ls"]);
+        with_context(|context| {
+            assert_eq!(corrections(&command("sl", ""), context), vec!["ls"]);
+        });
     }
 }

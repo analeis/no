@@ -6,7 +6,7 @@ use std::process::ExitCode;
 use std::time::Duration;
 
 use clap::Parser;
-use no_core::{Command, Config};
+use no_core::{Command, Config, Context};
 use no_shells::{ARGUMENT_PLACEHOLDER, detect};
 
 #[derive(Debug, Parser)]
@@ -107,7 +107,11 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
     }
 
     let command = Command::new(script, output, parts);
-    let corrections = config.correct(&command, no_rules::rules());
+    let context = Context {
+        shell: shell.as_ref(),
+        config: &config,
+    };
+    let corrections = no_core::pipeline::correct(&command, no_rules::rules(), &context);
 
     if corrections.is_empty() {
         eprintln!("no: no corrections found");

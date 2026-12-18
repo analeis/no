@@ -3,7 +3,7 @@ use std::path::Path;
 
 use serde::Deserialize;
 
-use crate::{Command, Correction, RuleDef};
+use crate::RuleDef;
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
 #[serde(default)]
@@ -126,11 +126,6 @@ impl Config {
             .copied()
             .unwrap_or(rule.priority)
     }
-
-    #[must_use]
-    pub fn correct(&self, command: &Command, rules: &[RuleDef]) -> Vec<Correction> {
-        crate::pipeline::correct(command, rules, self)
-    }
 }
 
 fn split_list(value: &str) -> Vec<String> {
@@ -147,10 +142,10 @@ mod tests {
     use crate::RuleDef;
 
     fn rule(name: &'static str) -> RuleDef {
-        fn matches(_: &crate::Command) -> bool {
+        fn matches(_: &crate::Command, _: &crate::Context) -> bool {
             true
         }
-        fn corrections(_: &crate::Command) -> Vec<String> {
+        fn corrections(_: &crate::Command, _: &crate::Context) -> Vec<String> {
             Vec::new()
         }
         RuleDef::new(name, 1000, true, true, matches, corrections)
