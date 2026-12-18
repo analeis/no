@@ -28,4 +28,8 @@ impl Shell for Generic {
              no: supported shells are bash and zsh\n",
         )
     }
+
+    fn inline_script(&self, _binary: &str) -> String {
+        String::new()
+    }
 }
