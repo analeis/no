@@ -76,6 +76,7 @@ mod tests {
         assert!(script.contains("command no"));
         assert!(script.contains("NO_ALIAS=f"));
         assert!(script.contains("print -s"));
+        assert!(script.contains("unset NO_ERROR_MSG"));
     }
 
     #[test]
