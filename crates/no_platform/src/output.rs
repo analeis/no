@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use crate::capture;
+use crate::capture_with_env;
 
 /// Everything an output source may read.
 pub struct OutputRequest<'a> {
@@ -12,6 +12,7 @@ pub struct OutputRequest<'a> {
     pub slow_commands: &'a [String],
     pub blocking_commands: &'a [String],
     pub prefix: Option<&'a str>,
+    pub env: &'a [(String, String)],
 }
 
 /// A way of obtaining the output of a command that failed.
@@ -67,7 +68,7 @@ impl OutputSource for Rerun {
         } else {
             request.timeout
         };
-        capture(program, &[flag, request.script], timeout)
+        capture_with_env(program, &[flag, request.script], timeout, request.env)
             .ok()
             .flatten()
     }
@@ -148,6 +149,7 @@ mod tests {
             slow_commands: &[],
             blocking_commands: &[],
             prefix: None,
+            env: &[],
         }
     }
 

@@ -20,11 +20,18 @@ pub fn executables_in(paths: impl IntoIterator<Item = PathBuf>) -> HashSet<Strin
             continue;
         };
         for entry in entries.flatten() {
-            let Ok(file_type) = entry.file_type() else {
+            let Ok(metadata) = entry.metadata() else {
                 continue;
             };
-            if file_type.is_dir() {
+            if metadata.is_dir() {
                 continue;
+            }
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                if metadata.permissions().mode() & 0o111 == 0 {
+                    continue;
+                }
             }
             let name = entry.file_name().to_string_lossy().into_owned();
             if let Some(stem) = executable_stem(&name) {
@@ -59,5 +66,23 @@ mod tests {
         assert!(found.contains("other"));
         assert!(found.contains("other.exe"));
         assert!(!found.contains("subdir"));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn skips_files_that_are_not_executable() {
+        use std::os::unix::fs::PermissionsExt;
+
+        let dir = tempfile::tempdir().unwrap();
+        let runnable = dir.path().join("runnable");
+        std::fs::write(&runnable, "").unwrap();
+        std::fs::set_permissions(&runnable, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let plain = dir.path().join("plain");
+        std::fs::write(&plain, "").unwrap();
+        std::fs::set_permissions(&plain, std::fs::Permissions::from_mode(0o644)).unwrap();
+
+        let found = executables_in([dir.path().to_path_buf()]);
+        assert!(found.contains("runnable"));
+        assert!(!found.contains("plain"));
     }
 }
