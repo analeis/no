@@ -3,6 +3,7 @@ pub mod cd_mkdir;
 pub mod cd_parent;
 pub mod dry;
 pub mod fix_alt_space;
+pub mod git;
 pub mod has_exists_script;
 pub mod ls_lah;
 pub mod man_no_space;
