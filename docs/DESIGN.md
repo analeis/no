@@ -32,7 +32,7 @@ The workspace is split into small crates:
 * `no_core`: command model, rule registry, pipeline, configuration, probes
 * `no_platform`: process control, pseudo terminals, paths, key input
 * `no_shells`: shell integration for bash, zsh, fish, nushell, PowerShell,
-  tcsh and csh
+  tcsh and csh, rendered from templates
 * `no_rules`: the rule catalog, grouped by domain
 * `no_cli`: the `no` binary, argument parsing and the selector
 

@@ -59,6 +59,15 @@ cd ..
 Use `no -y` to accept the first suggestion without confirmation, and
 `no <command>` to correct an explicit command.
 
+For inline correction of the command you are typing, add the binding too:
+
+```bash
+eval "$(no --alias --inline)"
+```
+
+In bash and zsh, the binding corrects the current prompt buffer without
+running it.
+
 ## Development
 
 ```bash
