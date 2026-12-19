@@ -1,4 +1,4 @@
-use crate::Shell;
+use crate::{Resolver, Shell};
 
 pub struct TestShell;
 
@@ -25,5 +25,13 @@ impl Shell for TestShell {
 
     fn inline_script(&self, _binary: &str) -> String {
         String::new()
+    }
+}
+
+pub struct TestResolver(pub Vec<&'static str>);
+
+impl Resolver for TestResolver {
+    fn resolves(&self, command: &str) -> bool {
+        self.0.contains(&command)
     }
 }

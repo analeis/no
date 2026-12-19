@@ -43,7 +43,7 @@ pub fn correct(command: &Command, rules: &[RuleDef], context: &Context) -> Vec<C
 #[cfg(test)]
 mod tests {
     use super::correct;
-    use crate::test_support::TestShell;
+    use crate::test_support::{TestResolver, TestShell};
     use crate::{Command, Config, Context, RuleDef};
 
     fn command(script: &str, output: Option<&str>) -> Command {
@@ -76,12 +76,12 @@ mod tests {
 
     fn with_context<R>(config: &Config, f: impl FnOnce(&Context) -> R) -> R {
         let shell = TestShell;
-        let executables = std::collections::HashSet::new();
+        let resolver = TestResolver(Vec::new());
         let aliases = std::collections::HashMap::new();
         f(&Context {
             shell: &shell,
             config,
-            executables: &executables,
+            resolver: &resolver,
             aliases: &aliases,
         })
     }
@@ -133,12 +133,12 @@ mod tests {
     fn drops_corrections_that_cannot_run() {
         let shell = TestShell;
         let config = Config::default();
-        let executables = std::collections::HashSet::from([String::from("a")]);
+        let resolver = TestResolver(vec!["a"]);
         let aliases = std::collections::HashMap::new();
         let context = Context {
             shell: &shell,
             config: &config,
-            executables: &executables,
+            resolver: &resolver,
             aliases: &aliases,
         };
         let rules = [rule("first", 1000, false, first)];

@@ -9,7 +9,7 @@ pub mod validation;
 
 pub use command::Command;
 pub use config::Config;
-pub use context::Context;
+pub use context::{Context, Resolver};
 pub use correction::Correction;
 pub use rule::RuleDef;
 pub use shell::Shell;

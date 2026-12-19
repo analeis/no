@@ -407,6 +407,7 @@ dependencies = [
  "no_shells",
  "predicates",
  "tempfile",
+ "which",
 ]
 
 [[package]]
@@ -423,7 +424,6 @@ name = "no_platform"
 version = "0.0.0"
 dependencies = [
  "nix",
- "tempfile",
  "windows-sys 0.101.0",
 ]
 
@@ -856,6 +856,15 @@ name = "wasi"
 version = "0.11.1+wasi-snapshot-preview1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
+
+[[package]]
+name = "which"
+version = "8.0.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "02dcfab1bfc27ac683a5d3575510a6790986484b7ff56ccfc0aece0ec490f7db"
+dependencies = [
+ "libc",
+]
 
 [[package]]
 name = "winapi"
