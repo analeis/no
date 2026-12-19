@@ -23,7 +23,7 @@ crossterm = "0.29"
 dirs = "7"
 nix = "0.32"
 predicates = "3"
-regex = "1"
+regex-lite = "0.1"
 serde = { version = "1", features = ["derive"] }
 shell-words = "1"
 tempfile = "3"

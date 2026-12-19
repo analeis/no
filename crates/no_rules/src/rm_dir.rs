@@ -1,7 +1,7 @@
 use std::sync::LazyLock;
 
 use no_core::{Command, Context, RuleDef};
-use regex::Regex;
+use regex_lite::Regex;
 
 use crate::support::{restore_sudo, strip_sudo};
 
