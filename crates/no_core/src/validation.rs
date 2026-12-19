@@ -16,7 +16,7 @@ pub fn is_valid(correction: &str, context: &Context) -> bool {
     };
 
     if executable.contains('/') || executable.contains('\\') {
-        return Path::new(executable).exists();
+        return context.files.exists(Path::new(executable));
     }
 
     context.resolver.resolves(executable)
@@ -58,7 +58,7 @@ mod tests {
     use std::collections::HashMap;
 
     use super::is_valid;
-    use crate::test_support::{TestHistory, TestResolver, TestShell};
+    use crate::test_support::{TestFiles, TestHistory, TestResolver, TestShell};
     use crate::{Config, Context};
 
     fn check(correction: &str, executables: &[&'static str], aliases: &[&str]) -> bool {
@@ -66,6 +66,9 @@ mod tests {
         let config = Config::default();
         let resolver = TestResolver(executables.to_vec());
         let history = TestHistory;
+        let files = TestFiles {
+            existing: vec!["./Cargo.toml"],
+        };
         let aliases: HashMap<String, String> = aliases
             .iter()
             .map(|value| ((*value).to_string(), String::new()))
@@ -76,6 +79,7 @@ mod tests {
             resolver: &resolver,
             aliases: &aliases,
             history: &history,
+            files: &files,
         };
         is_valid(correction, &context)
     }

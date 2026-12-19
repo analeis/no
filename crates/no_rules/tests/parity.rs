@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 
-use no_core::{Command, Config, Context, History, Resolver, RuleDef, Shell};
+use no_core::{Command, Config, Context, Files, History, Resolver, RuleDef, Shell};
 use no_shells::bash::Bash;
 use serde::Deserialize;
 use serde_json::Value;
@@ -35,6 +35,26 @@ struct EmptyHistory;
 impl History for EmptyHistory {
     fn lines(&self) -> &[String] {
         &[]
+    }
+}
+
+struct EmptyFiles;
+
+impl Files for EmptyFiles {
+    fn exists(&self, _: &std::path::Path) -> bool {
+        false
+    }
+
+    fn is_dir(&self, _: &std::path::Path) -> bool {
+        false
+    }
+
+    fn read_dir(&self, _: &std::path::Path) -> Vec<String> {
+        Vec::new()
+    }
+
+    fn current_dir(&self) -> std::path::PathBuf {
+        std::path::PathBuf::from("/")
     }
 }
 
@@ -86,12 +106,14 @@ fn replays_the_reference_fixtures() {
     let resolver = AcceptAll;
     let aliases = HashMap::new();
     let history = EmptyHistory;
+    let files = EmptyFiles;
     let context = Context {
         shell: &shell,
         config: &config,
         resolver: &resolver,
         aliases: &aliases,
         history: &history,
+        files: &files,
     };
 
     let mut checked = 0;
