@@ -1,6 +1,7 @@
 pub use no_core::Shell;
 
 use crate::bash::Bash;
+use crate::fish::Fish;
 use crate::generic::Generic;
 use crate::zsh::Zsh;
 
@@ -10,6 +11,7 @@ pub fn get(name: &str) -> Option<Box<dyn Shell>> {
     match name {
         "bash" => Some(Box::new(Bash)),
         "zsh" => Some(Box::new(Zsh)),
+        "fish" => Some(Box::new(Fish)),
         _ => None,
     }
 }

@@ -1,4 +1,5 @@
 pub mod bash;
+pub mod fish;
 pub mod generic;
 pub mod posix;
 pub mod shell;
