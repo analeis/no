@@ -8,10 +8,7 @@ impl Shell for Generic {
     }
 
     fn split(&self, script: &str) -> Vec<String> {
-        match shell_words::split(script) {
-            Ok(parts) => parts,
-            Err(_) => script.split_whitespace().map(String::from).collect(),
-        }
+        crate::posix::split(script)
     }
 
     fn quote(&self, value: &str) -> String {
