@@ -2,15 +2,27 @@ use std::time::Duration;
 
 use crate::capture_with_env;
 
+/// How long a command may run before it is killed.
+#[derive(Debug, Clone, Copy)]
+pub struct Timeouts {
+    pub command: Duration,
+    pub slow_command: Duration,
+}
+
+/// Which commands get special treatment.
+#[derive(Debug, Clone, Copy)]
+pub struct CommandPolicy<'a> {
+    pub slow_commands: &'a [String],
+    pub blocking_commands: &'a [String],
+}
+
 /// Everything an output source may read.
 pub struct OutputRequest<'a> {
     pub script: &'a str,
     pub parts: &'a [String],
     pub shell: &'a str,
-    pub timeout: Duration,
-    pub slow_timeout: Duration,
-    pub slow_commands: &'a [String],
-    pub blocking_commands: &'a [String],
+    pub timeouts: Timeouts,
+    pub policy: CommandPolicy<'a>,
     pub prefix: Option<&'a str>,
     pub env: &'a [(String, String)],
 }
@@ -58,15 +70,15 @@ pub struct Rerun;
 
 impl OutputSource for Rerun {
     fn output(&self, request: &OutputRequest) -> Option<String> {
-        if is_blocking(request.parts, request.blocking_commands) {
+        if is_blocking(request.parts, request.policy.blocking_commands) {
             return None;
         }
 
         let (program, flag) = invocation(request.shell);
-        let timeout = if is_slow(request.parts, request.slow_commands) {
-            request.slow_timeout
+        let timeout = if is_slow(request.parts, request.policy.slow_commands) {
+            request.timeouts.slow_command
         } else {
-            request.timeout
+            request.timeouts.command
         };
         capture_with_env(program, &[flag, request.script], timeout, request.env)
             .ok()
@@ -128,7 +140,8 @@ mod tests {
     use std::time::Duration;
 
     use super::{
-        OutputChain, OutputRequest, OutputSource, Rerun, invocation, is_blocking, is_slow, provided,
+        CommandPolicy, OutputChain, OutputRequest, OutputSource, Rerun, Timeouts, invocation,
+        is_blocking, is_slow, provided,
     };
 
     struct Fixed(Option<&'static str>);
@@ -144,10 +157,14 @@ mod tests {
             script: "git psuh",
             parts: &[],
             shell: "bash",
-            timeout: Duration::from_secs(1),
-            slow_timeout: Duration::from_secs(2),
-            slow_commands: &[],
-            blocking_commands: &[],
+            timeouts: Timeouts {
+                command: Duration::from_secs(1),
+                slow_command: Duration::from_secs(2),
+            },
+            policy: CommandPolicy {
+                slow_commands: &[],
+                blocking_commands: &[],
+            },
             prefix: None,
             env: &[],
         }

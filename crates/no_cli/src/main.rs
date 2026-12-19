@@ -7,7 +7,7 @@ use std::process::ExitCode;
 use std::time::Duration;
 
 use clap::Parser;
-use no_core::{Command, Config, Context};
+use no_core::{Command, Config, Context, Correction, Shell};
 use no_shells::detect;
 
 use crate::args::{Cli, Mode, command_line};
@@ -45,57 +45,7 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
         return Ok(ExitCode::from(1));
     };
 
-    if cli.debug {
-        eprintln!("no: fixing {script:?}");
-    }
-
-    let parts = shell.split(&script);
-    let output = if cli.mode == Mode::Inline {
-        // Inline mode has no output, but rules that only read the script
-        // should still run. Output dependent rules simply see an empty string.
-        Some(String::new())
-    } else {
-        let prefix = std::env::var("NO_PREFIX").ok();
-        let env: Vec<(String, String)> = config
-            .general
-            .env
-            .iter()
-            .map(|(key, value)| (key.clone(), value.clone()))
-            .collect();
-        let chain = no_platform::OutputChain::new(vec![
-            Box::new(no_platform::Provided),
-            Box::new(no_platform::MultiplexerSource),
-            Box::new(no_platform::Rerun),
-        ]);
-        let request = no_platform::OutputRequest {
-            script: &script,
-            parts: &parts,
-            shell: shell.name(),
-            timeout: Duration::from_secs(config.general.wait_command),
-            slow_timeout: Duration::from_secs(config.general.wait_slow_command),
-            slow_commands: config.general.slow_commands.as_slice(),
-            blocking_commands: config.general.blocking_commands.as_slice(),
-            prefix: prefix.as_deref(),
-            env: &env,
-        };
-        chain.output(&request)
-    };
-
-    if cli.debug {
-        eprintln!("no: output {:?}", output.as_deref().unwrap_or("<none>"));
-    }
-
-    let command = Command::new(script, output, parts);
-    let executables = no_platform::executables();
-    let aliases = shell.parse_aliases(&std::env::var("NO_SHELL_ALIASES").unwrap_or_default());
-    let context = Context {
-        shell: shell.as_ref(),
-        config: &config,
-        executables: &executables,
-        aliases: &aliases,
-    };
-    let corrections = no_core::pipeline::correct(&command, no_rules::rules(), &context);
-
+    let corrections = collect_corrections(cli, &config, shell.as_ref(), &script);
     if corrections.is_empty() {
         if cli.mode != Mode::Inline {
             eprintln!("no: no corrections found");
@@ -112,28 +62,107 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
             for correction in &corrections {
                 println!("{}", correction.script);
             }
+            Ok(ExitCode::SUCCESS)
         }
         Mode::Inline => {
             println!("{}", corrections[0].script);
+            Ok(ExitCode::SUCCESS)
         }
-        Mode::Suggest | Mode::NoConfirm => {
-            let confirm = cli.mode == Mode::Suggest
-                && !cli.yes
-                && config.general.require_confirmation
-                && std::io::stdin().is_terminal();
-            let index = if confirm {
-                match selector::choose(&corrections)? {
-                    Some(index) => index,
-                    None => return Ok(ExitCode::from(1)),
-                }
-            } else {
-                0
-            };
-            println!("{}", corrections[index].script);
-        }
+        Mode::Suggest | Mode::NoConfirm => choose(cli, &config, &corrections),
         Mode::CommandNotFound => unreachable!("handled before the pipeline"),
     }
+}
 
+fn collect_corrections(
+    cli: &Cli,
+    config: &Config,
+    shell: &dyn Shell,
+    script: &str,
+) -> Vec<Correction> {
+    if cli.debug {
+        eprintln!("no: fixing {script:?}");
+    }
+
+    let parts = shell.split(script);
+    let output = if cli.mode == Mode::Inline {
+        // Inline mode has no output, but rules that only read the script
+        // should still run. Output dependent rules simply see an empty string.
+        Some(String::new())
+    } else {
+        output_for(config, shell, script, &parts)
+    };
+
+    if cli.debug {
+        eprintln!("no: output {:?}", output.as_deref().unwrap_or("<none>"));
+    }
+
+    let command = Command::new(script, output, parts);
+    let executables = no_platform::executables();
+    let aliases = shell.parse_aliases(&std::env::var("NO_SHELL_ALIASES").unwrap_or_default());
+    let context = Context {
+        shell,
+        config,
+        executables: &executables,
+        aliases: &aliases,
+    };
+    no_core::pipeline::correct(&command, no_rules::rules(), &context)
+}
+
+fn output_for(
+    config: &Config,
+    shell: &dyn Shell,
+    script: &str,
+    parts: &[String],
+) -> Option<String> {
+    let prefix = std::env::var("NO_PREFIX").ok();
+    let env: Vec<(String, String)> = config
+        .general
+        .env
+        .iter()
+        .map(|(key, value)| (key.clone(), value.clone()))
+        .collect();
+    let chain = no_platform::OutputChain::new(vec![
+        Box::new(no_platform::Provided),
+        Box::new(no_platform::MultiplexerSource),
+        Box::new(no_platform::Rerun),
+    ]);
+    let request = no_platform::OutputRequest {
+        script,
+        parts,
+        shell: shell.name(),
+        timeouts: no_platform::Timeouts {
+            command: Duration::from_secs(config.general.wait_command),
+            slow_command: Duration::from_secs(config.general.wait_slow_command),
+        },
+        policy: no_platform::CommandPolicy {
+            slow_commands: config.general.slow_commands.as_slice(),
+            blocking_commands: config.general.blocking_commands.as_slice(),
+        },
+        prefix: prefix.as_deref(),
+        env: &env,
+    };
+    chain.output(&request)
+}
+
+fn choose(
+    cli: &Cli,
+    config: &Config,
+    corrections: &[Correction],
+) -> Result<ExitCode, Box<dyn std::error::Error>> {
+    let confirm = cli.mode == Mode::Suggest
+        && !cli.yes
+        && config.general.require_confirmation
+        && std::io::stdin().is_terminal();
+    let index = if confirm {
+        match selector::choose(corrections)? {
+            Some(index) => index,
+            None => return Ok(ExitCode::from(1)),
+        }
+    } else {
+        0
+    };
+
+    println!("{}", corrections[index].script);
     Ok(ExitCode::SUCCESS)
 }
 
