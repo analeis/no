@@ -100,7 +100,11 @@ fn collect_corrections(
     }
 
     let command = Command::new(script, output, parts);
-    let executables = no_platform::executables();
+    let executables = if config.general.validate {
+        no_platform::executables()
+    } else {
+        std::collections::HashSet::new()
+    };
     let aliases = shell.parse_aliases(&std::env::var("NO_SHELL_ALIASES").unwrap_or_default());
     let context = Context {
         shell,
