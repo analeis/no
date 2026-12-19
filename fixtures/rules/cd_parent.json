@@ -1,0 +1,26 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "cd ..",
+      "script": "cd..",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "cd..: command not found",
+      "result": true,
+      "script": "cd..",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "cd_parent"
+}

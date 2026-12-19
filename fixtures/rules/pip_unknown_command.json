@@ -1,0 +1,32 @@
+{
+  "get_new_command": [
+    {
+      "output": "ERROR: unknown command \"un+install\" - maybe you meant \"uninstall\"",
+      "result": "pip uninstall thefuck",
+      "script": "pip un+install thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "ERROR: unknown command \"instatl\" - maybe you meant \"install\"",
+      "result": "pip install",
+      "script": "pip instatl",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "ERROR: unknown command \"instatl\" - maybe you meant \"install\"",
+      "result": true,
+      "script": "pip instatl",
+      "shell": "Generic"
+    },
+    {
+      "output": "ERROR: unknown command \"i\"",
+      "result": false,
+      "script": "pip i",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "pip_unknown_command"
+}

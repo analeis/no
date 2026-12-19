@@ -1,0 +1,26 @@
+{
+  "get_new_command": [
+    {
+      "output": "The following paths are ignored by one of your .gitignore files:\ndist/app.js\ndist/background.js\ndist/options.js\nUse -f if you really want to add them.\n",
+      "result": "git add --force dist/*.js",
+      "script": "git add dist/*.js",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "The following paths are ignored by one of your .gitignore files:\ndist/app.js\ndist/background.js\ndist/options.js\nUse -f if you really want to add them.\n",
+      "result": true,
+      "script": "git add dist/*.js",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git add dist/*.js",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_add_force"
+}

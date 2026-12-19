@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "fatal: not removing 'foo' recursively without -r",
+      "result": "git rm -r foo",
+      "script": "git rm foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: not removing 'foo bar' recursively without -r",
+      "result": "git rm -r foo bar",
+      "script": "git rm foo bar",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "fatal: not removing 'foo' recursively without -r",
+      "result": true,
+      "script": "git rm foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: not removing 'foo bar' recursively without -r",
+      "result": true,
+      "script": "git rm foo bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git rm foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git rm foo bar",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_rm_recursive"
+}

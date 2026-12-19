@@ -1,0 +1,56 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "unzip caf\u00e9 -d 'caf\u00e9'",
+      "script": "unzip caf\u00e9",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "unzip foo -d foo",
+      "script": "unzip foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "unzip 'foo bar.zip' -d 'foo bar'",
+      "script": "unzip 'foo bar.zip'",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "unzip foo.zip -d foo",
+      "script": "unzip foo.zip",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "unzip caf\u00e9",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "unzip caf\u00e9.zip",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "unzip foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "unzip foo.zip",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "dirty_unzip"
+}

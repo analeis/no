@@ -1,0 +1,38 @@
+{
+  "get_new_command": [
+    {
+      "output": "\nMigrations are pending. To resolve this issue, run:\n\n        rails db:migrate RAILS_ENV=development\n",
+      "result": "rails db:migrate RAILS_ENV=development && bin/rspec",
+      "script": "bin/rspec",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nMigrations are pending. To resolve this issue, run:\n\n        bin/rails db:migrate RAILS_ENV=test\n",
+      "result": "bin/rails db:migrate RAILS_ENV=test && bin/rspec",
+      "script": "bin/rspec",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "\nMigrations are pending. To resolve this issue, run:\n\n        rails db:migrate RAILS_ENV=development\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nMigrations are pending. To resolve this issue, run:\n\n        bin/rails db:migrate RAILS_ENV=test\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "Environment data not found in the schema. To resolve this issue, run: \n\n",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "rails_migrations_pending"
+}

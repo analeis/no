@@ -1,0 +1,410 @@
+{
+  "get_new_command": [
+    {
+      "output": "\na.c: In function 'main':\na.c:3:1: error: expected expression before '}' token\n }\n  ^\n",
+      "result": "dummy_editor a.c +3:1 && gcc a.c",
+      "script": "gcc a.c",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.c:3:1: error: expected expression\n}\n^\n",
+      "result": "dummy_editor a.c +3:1 && clang a.c",
+      "script": "clang a.c",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nsyntax error at a.pl line 3, at EOF\nExecution of a.pl aborted due to compilation errors.\n",
+      "result": "dummy_editor a.pl +3 && perl a.pl",
+      "script": "perl a.pl",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nSearch pattern not terminated at a.pl line 2.\n",
+      "result": "dummy_editor a.pl +2 && perl a.pl",
+      "script": "perl a.pl",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.sh: line 2: foo: command not found\n",
+      "result": "dummy_editor a.sh +2 && sh a.sh",
+      "script": "sh a.sh",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.sh:2: command not found: foo\n",
+      "result": "dummy_editor a.sh +2 && zsh a.sh",
+      "script": "zsh a.sh",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.sh: line 2: foo: command not found\n",
+      "result": "dummy_editor a.sh +2 && bash a.sh",
+      "script": "bash a.sh",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.rs:2:5: 2:6 error: unexpected token: `+`\na.rs:2     +\n           ^\n",
+      "result": "dummy_editor a.rs +2:5 && rustc a.rs",
+      "script": "rustc a.rs",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n   Compiling test v0.1.0 (file:///tmp/fix-error/test)\n   src/lib.rs:3:5: 3:6 error: unexpected token: `+`\n   src/lib.rs:3     +\n                    ^\nCould not compile `test`.\n\nTo learn more, run the command again with --verbose.\n",
+      "result": "dummy_editor src/lib.rs +3:5 && cargo build",
+      "script": "cargo build",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n  File \"a.py\", line 2\n      +\n          ^\nSyntaxError: invalid syntax\n",
+      "result": "dummy_editor a.py +2 && python a.py",
+      "script": "python a.py",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nTraceback (most recent call last):\n  File \"a.py\", line 8, in <module>\n    match(\"foo\")\n  File \"a.py\", line 5, in match\n    m = re.search(None, command)\n  File \"/usr/lib/python3.4/re.py\", line 170, in search\n    return _compile(pattern, flags).search(string)\n  File \"/usr/lib/python3.4/re.py\", line 293, in _compile\n    raise TypeError(\"first argument must be string or compiled pattern\")\nTypeError: first argument must be string or compiled pattern\n",
+      "result": "dummy_editor a.py +8 && python a.py",
+      "script": "python a.py",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nTraceback (most recent call last):\n  File \"caf\u00e9.py\", line 8, in <module>\n    match(\"foo\")\n  File \"caf\u00e9.py\", line 5, in match\n    m = re.search(None, command)\n  File \"/usr/lib/python3.4/re.py\", line 170, in search\n    return _compile(pattern, flags).search(string)\n  File \"/usr/lib/python3.4/re.py\", line 293, in _compile\n    raise TypeError(\"first argument must be string or compiled pattern\")\nTypeError: first argument must be string or compiled pattern\n",
+      "result": "dummy_editor caf\u00e9.py +8 && python caf\u00e9.py",
+      "script": "python caf\u00e9.py",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.rb:3: syntax error, unexpected keyword_end\n",
+      "result": "dummy_editor a.rb +3 && ruby a.rb",
+      "script": "ruby a.rb",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nlua: a.lua:2: unexpected symbol near '+'\n",
+      "result": "dummy_editor a.lua +2 && lua a.lua",
+      "script": "lua a.lua",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nfish: Unknown command 'foo'\n/tmp/fix-error/a.sh (line 2): foo\n                              ^\n",
+      "result": "dummy_editor /tmp/fix-error/a.sh +2 && fish a.sh",
+      "script": "fish a.sh",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nawk: ./a:2: BEGIN { print \"Hello, world!\" + }\nawk: ./a:2:                                 ^ syntax error\n",
+      "result": "dummy_editor ./a +2 && ./a",
+      "script": "./a",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nllc: a.ll:1:2: error: expected top-level entity\n+\n^\n",
+      "result": "dummy_editor a.ll +1:2 && llc a.ll",
+      "script": "llc a.ll",
+      "shell": "Generic"
+    },
+    {
+      "output": "\ncan't load package:\na.go:1:2: expected 'package', found '+'\n",
+      "result": "dummy_editor a.go +1:2 && go build a.go",
+      "script": "go build a.go",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nbidule\nmake: bidule: Command not found\nMakefile:2: recipe for target 'target' failed\nmake: *** [target] Error 127\n",
+      "result": "dummy_editor Makefile +2 && make",
+      "script": "make",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nfatal: bad config file line 1 in /home/martin/.config/git/config\n",
+      "result": "dummy_editor /home/martin/.config/git/config +1 && git st",
+      "script": "git st",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n/Users/pablo/Workspace/barebones/fuck.js:2\nconole.log(arg);  // this should read console.log(arg);\n^\nReferenceError: conole is not defined\n    at /Users/pablo/Workspace/barebones/fuck.js:2:5\n    at Array.forEach (native)\n    at Object.<anonymous> (/Users/pablo/Workspace/barebones/fuck.js:1:85)\n    at Module._compile (module.js:460:26)\n    at Object.Module._extensions..js (module.js:478:10)\n    at Module.load (module.js:355:32)\n    at Function.Module._load (module.js:310:12)\n    at Function.Module.runMain (module.js:501:10)\n    at startup (node.js:129:16)\n    at node.js:814:3\n",
+      "result": "dummy_editor /Users/pablo/Workspace/barebones/fuck.js +2:5 && node fuck.js asdf qwer",
+      "script": "node fuck.js asdf qwer",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n./tests/rules/test_systemctl.py:17:80: E501 line too long (93 > 79 characters)\n./tests/rules/test_systemctl.py:18:80: E501 line too long (103 > 79 characters)\n./tests/rules/test_whois.py:20:80: E501 line too long (89 > 79 characters)\n./tests/rules/test_whois.py:22:80: E501 line too long (83 > 79 characters)\n",
+      "result": "dummy_editor ./tests/rules/test_systemctl.py +17:80 && pep8",
+      "script": "pep8",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nmonkeypatch = <_pytest.monkeypatch.monkeypatch object at 0x7fdb76a25b38>\ntest = ('fish a.sh', '/tmp/fix-error/a.sh', 2, None, '', \"\\nfish: Unknown command 'foo'\\n/tmp/fix-error/a.sh (line 2): foo\\n                              ^\\n\")\n\n    @pytest.mark.parametrize('test', tests)\n    @pytest.mark.usefixtures('no_memoize')\n    def test_get_new_command(monkeypatch, test):\n>       mocker.patch('os.path.isfile', return_value=True)\nE       NameError: name 'mocker' is not defined\n\n/home/thefuck/tests/rules/test_fix_file.py:218: NameError\n",
+      "result": "dummy_editor /home/thefuck/tests/rules/test_fix_file.py +218 && pytest",
+      "script": "pytest",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "\na.c: In function 'main':\na.c:3:1: error: expected expression before '}' token\n }\n  ^\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.c:3:1: error: expected expression\n}\n^\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nsyntax error at a.pl line 3, at EOF\nExecution of a.pl aborted due to compilation errors.\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nSearch pattern not terminated at a.pl line 2.\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.sh: line 2: foo: command not found\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.sh:2: command not found: foo\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.rs:2:5: 2:6 error: unexpected token: `+`\na.rs:2     +\n           ^\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n   Compiling test v0.1.0 (file:///tmp/fix-error/test)\n   src/lib.rs:3:5: 3:6 error: unexpected token: `+`\n   src/lib.rs:3     +\n                    ^\nCould not compile `test`.\n\nTo learn more, run the command again with --verbose.\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n  File \"a.py\", line 2\n      +\n          ^\nSyntaxError: invalid syntax\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nTraceback (most recent call last):\n  File \"a.py\", line 8, in <module>\n    match(\"foo\")\n  File \"a.py\", line 5, in match\n    m = re.search(None, command)\n  File \"/usr/lib/python3.4/re.py\", line 170, in search\n    return _compile(pattern, flags).search(string)\n  File \"/usr/lib/python3.4/re.py\", line 293, in _compile\n    raise TypeError(\"first argument must be string or compiled pattern\")\nTypeError: first argument must be string or compiled pattern\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nTraceback (most recent call last):\n  File \"caf\u00e9.py\", line 8, in <module>\n    match(\"foo\")\n  File \"caf\u00e9.py\", line 5, in match\n    m = re.search(None, command)\n  File \"/usr/lib/python3.4/re.py\", line 170, in search\n    return _compile(pattern, flags).search(string)\n  File \"/usr/lib/python3.4/re.py\", line 293, in _compile\n    raise TypeError(\"first argument must be string or compiled pattern\")\nTypeError: first argument must be string or compiled pattern\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.rb:3: syntax error, unexpected keyword_end\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nlua: a.lua:2: unexpected symbol near '+'\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nfish: Unknown command 'foo'\n/tmp/fix-error/a.sh (line 2): foo\n                              ^\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nawk: ./a:2: BEGIN { print \"Hello, world!\" + }\nawk: ./a:2:                                 ^ syntax error\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nllc: a.ll:1:2: error: expected top-level entity\n+\n^\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\ncan't load package:\na.go:1:2: expected 'package', found '+'\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nbidule\nmake: bidule: Command not found\nMakefile:2: recipe for target 'target' failed\nmake: *** [target] Error 127\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nfatal: bad config file line 1 in /home/martin/.config/git/config\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n/Users/pablo/Workspace/barebones/fuck.js:2\nconole.log(arg);  // this should read console.log(arg);\n^\nReferenceError: conole is not defined\n    at /Users/pablo/Workspace/barebones/fuck.js:2:5\n    at Array.forEach (native)\n    at Object.<anonymous> (/Users/pablo/Workspace/barebones/fuck.js:1:85)\n    at Module._compile (module.js:460:26)\n    at Object.Module._extensions..js (module.js:478:10)\n    at Module.load (module.js:355:32)\n    at Function.Module._load (module.js:310:12)\n    at Function.Module.runMain (module.js:501:10)\n    at startup (node.js:129:16)\n    at node.js:814:3\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n./tests/rules/test_systemctl.py:17:80: E501 line too long (93 > 79 characters)\n./tests/rules/test_systemctl.py:18:80: E501 line too long (103 > 79 characters)\n./tests/rules/test_whois.py:20:80: E501 line too long (89 > 79 characters)\n./tests/rules/test_whois.py:22:80: E501 line too long (83 > 79 characters)\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nmonkeypatch = <_pytest.monkeypatch.monkeypatch object at 0x7fdb76a25b38>\ntest = ('fish a.sh', '/tmp/fix-error/a.sh', 2, None, '', \"\\nfish: Unknown command 'foo'\\n/tmp/fix-error/a.sh (line 2): foo\\n                              ^\\n\")\n\n    @pytest.mark.parametrize('test', tests)\n    @pytest.mark.usefixtures('no_memoize')\n    def test_get_new_command(monkeypatch, test):\n>       mocker.patch('os.path.isfile', return_value=True)\nE       NameError: name 'mocker' is not defined\n\n/home/thefuck/tests/rules/test_fix_file.py:218: NameError\n",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.c: In function 'main':\na.c:3:1: error: expected expression before '}' token\n }\n  ^\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.c:3:1: error: expected expression\n}\n^\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nsyntax error at a.pl line 3, at EOF\nExecution of a.pl aborted due to compilation errors.\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nSearch pattern not terminated at a.pl line 2.\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.sh: line 2: foo: command not found\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.sh:2: command not found: foo\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.rs:2:5: 2:6 error: unexpected token: `+`\na.rs:2     +\n           ^\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n   Compiling test v0.1.0 (file:///tmp/fix-error/test)\n   src/lib.rs:3:5: 3:6 error: unexpected token: `+`\n   src/lib.rs:3     +\n                    ^\nCould not compile `test`.\n\nTo learn more, run the command again with --verbose.\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n  File \"a.py\", line 2\n      +\n          ^\nSyntaxError: invalid syntax\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nTraceback (most recent call last):\n  File \"a.py\", line 8, in <module>\n    match(\"foo\")\n  File \"a.py\", line 5, in match\n    m = re.search(None, command)\n  File \"/usr/lib/python3.4/re.py\", line 170, in search\n    return _compile(pattern, flags).search(string)\n  File \"/usr/lib/python3.4/re.py\", line 293, in _compile\n    raise TypeError(\"first argument must be string or compiled pattern\")\nTypeError: first argument must be string or compiled pattern\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nTraceback (most recent call last):\n  File \"caf\u00e9.py\", line 8, in <module>\n    match(\"foo\")\n  File \"caf\u00e9.py\", line 5, in match\n    m = re.search(None, command)\n  File \"/usr/lib/python3.4/re.py\", line 170, in search\n    return _compile(pattern, flags).search(string)\n  File \"/usr/lib/python3.4/re.py\", line 293, in _compile\n    raise TypeError(\"first argument must be string or compiled pattern\")\nTypeError: first argument must be string or compiled pattern\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\na.rb:3: syntax error, unexpected keyword_end\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nlua: a.lua:2: unexpected symbol near '+'\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nfish: Unknown command 'foo'\n/tmp/fix-error/a.sh (line 2): foo\n                              ^\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nawk: ./a:2: BEGIN { print \"Hello, world!\" + }\nawk: ./a:2:                                 ^ syntax error\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nllc: a.ll:1:2: error: expected top-level entity\n+\n^\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\ncan't load package:\na.go:1:2: expected 'package', found '+'\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nbidule\nmake: bidule: Command not found\nMakefile:2: recipe for target 'target' failed\nmake: *** [target] Error 127\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nfatal: bad config file line 1 in /home/martin/.config/git/config\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n/Users/pablo/Workspace/barebones/fuck.js:2\nconole.log(arg);  // this should read console.log(arg);\n^\nReferenceError: conole is not defined\n    at /Users/pablo/Workspace/barebones/fuck.js:2:5\n    at Array.forEach (native)\n    at Object.<anonymous> (/Users/pablo/Workspace/barebones/fuck.js:1:85)\n    at Module._compile (module.js:460:26)\n    at Object.Module._extensions..js (module.js:478:10)\n    at Module.load (module.js:355:32)\n    at Function.Module._load (module.js:310:12)\n    at Function.Module.runMain (module.js:501:10)\n    at startup (node.js:129:16)\n    at node.js:814:3\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n./tests/rules/test_systemctl.py:17:80: E501 line too long (93 > 79 characters)\n./tests/rules/test_systemctl.py:18:80: E501 line too long (103 > 79 characters)\n./tests/rules/test_whois.py:20:80: E501 line too long (89 > 79 characters)\n./tests/rules/test_whois.py:22:80: E501 line too long (83 > 79 characters)\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nmonkeypatch = <_pytest.monkeypatch.monkeypatch object at 0x7fdb76a25b38>\ntest = ('fish a.sh', '/tmp/fix-error/a.sh', 2, None, '', \"\\nfish: Unknown command 'foo'\\n/tmp/fix-error/a.sh (line 2): foo\\n                              ^\\n\")\n\n    @pytest.mark.parametrize('test', tests)\n    @pytest.mark.usefixtures('no_memoize')\n    def test_get_new_command(monkeypatch, test):\n>       mocker.patch('os.path.isfile', return_value=True)\nE       NameError: name 'mocker' is not defined\n\n/home/thefuck/tests/rules/test_fix_file.py:218: NameError\n",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "fix_file"
+}

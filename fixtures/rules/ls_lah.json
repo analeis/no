@@ -1,0 +1,56 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "ls -lah file.py",
+      "script": "ls file.py",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "ls -lah",
+      "script": "ls",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "ls",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "ls file.py",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "ls /opt",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "ls -lah /opt",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "pacman -S binutils",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "lsof",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "ls_lah"
+}

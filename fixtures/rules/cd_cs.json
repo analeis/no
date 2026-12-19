@@ -1,0 +1,26 @@
+{
+  "get_new_command": [
+    {
+      "output": "cs: command not found",
+      "result": "cd /etc/",
+      "script": "cs /etc/",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "cs: command not found",
+      "result": true,
+      "script": "cs",
+      "shell": "Generic"
+    },
+    {
+      "output": "cs: command not found",
+      "result": true,
+      "script": "cs /etc/",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "cd_cs"
+}

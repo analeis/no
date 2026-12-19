@@ -1,0 +1,24 @@
+{
+  "get_new_command": [
+    {
+      "output": "ambiguous command: list, could be: list-buffers, list-clients, list-commands, list-keys, list-panes, list-sessions, list-windows",
+      "result": [
+        "tmux list-keys",
+        "tmux list-panes",
+        "tmux list-windows"
+      ],
+      "script": "tmux list",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "ambiguous command: list, could be: list-buffers, list-clients, list-commands, list-keys, list-panes, list-sessions, list-windows",
+      "result": true,
+      "script": "tmux list",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "tmux"
+}

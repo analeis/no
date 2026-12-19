@@ -1,0 +1,38 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "pip install --user -r requirements.txt",
+      "script": "pip install -r requirements.txt",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "pip install --user bacon",
+      "script": "pip install bacon",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "sudo pip install -r requirements.txt",
+      "script": "pip install --user -r requirements.txt",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "\n    Could not install packages due to an EnvironmentError: [Errno 13] Permission denied: '/Library/Python/2.7/site-packages/entrypoints.pyc'\nConsider using the `--user` option or check the permissions.\n",
+      "result": true,
+      "script": "pip install -r requirements.txt",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nCollecting bacon\n  Downloading https://files.pythonhosted.org/packages/b2/81/19fb79139ee71c8bc4e5a444546f318e2b87253b8939ec8a7e10d63b7341/bacon-0.3.1.zip (11.0MB)\n    100% |\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 11.0MB 3.0MB/s\nInstalling collected packages: bacon\n  Running setup.py install for bacon ... done\nSuccessfully installed bacon-0.3.1\n",
+      "result": false,
+      "script": "pip install bacon",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "pip_install"
+}

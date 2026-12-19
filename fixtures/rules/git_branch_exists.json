@@ -1,0 +1,80 @@
+{
+  "get_new_command": [
+    {
+      "output": "fatal: A branch named 'foo' already exists.",
+      "result": [
+        "git branch -d foo && git branch foo",
+        "git branch -d foo && git checkout -b foo",
+        "git branch -D foo && git branch foo",
+        "git branch -D foo && git checkout -b foo",
+        "git checkout foo"
+      ],
+      "script": "git branch foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: A branch named 'bar' already exists.",
+      "result": [
+        "git branch -d bar && git branch bar",
+        "git branch -d bar && git checkout -b bar",
+        "git branch -D bar && git branch bar",
+        "git branch -D bar && git checkout -b bar",
+        "git checkout bar"
+      ],
+      "script": "git checkout bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: A branch named 'let's-push-this' already exists.",
+      "result": [
+        "git branch -d let\\'s-push-this && git branch let\\'s-push-this",
+        "git branch -d let\\'s-push-this && git checkout -b let\\'s-push-this",
+        "git branch -D let\\'s-push-this && git branch let\\'s-push-this",
+        "git branch -D let\\'s-push-this && git checkout -b let\\'s-push-this",
+        "git checkout let\\'s-push-this"
+      ],
+      "script": "git checkout -b \"let's-push-this\"",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "fatal: A branch named 'foo' already exists.",
+      "result": true,
+      "script": "git branch foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: A branch named 'bar' already exists.",
+      "result": true,
+      "script": "git checkout bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: A branch named '\"let's-push-this\"' already exists.",
+      "result": true,
+      "script": "git checkout -b \"let's-push-this\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git branch foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git checkout bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git checkout -b \"let's-push-this\"",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_branch_exists"
+}

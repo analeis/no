@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "ls",
+      "script": "sudo ls",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "pacaur -S helloworld",
+      "script": "sudo pacaur -S helloworld",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "you cannot perform this operation as root",
+      "result": true,
+      "script": "sudo ls",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "Permission denied",
+      "result": false,
+      "script": "sudo ls",
+      "shell": "Generic"
+    },
+    {
+      "output": "you cannot perform this operation as root",
+      "result": false,
+      "script": "ls",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "unsudo"
+}

@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "`git st' is aliased to `status'",
+      "result": "git help status",
+      "script": "git help st",
+      "shell": "Generic"
+    },
+    {
+      "output": "`git ds' is aliased to `diff --staged'",
+      "result": "git help diff",
+      "script": "git help ds",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "`git st' is aliased to `status'",
+      "result": true,
+      "script": "git help st",
+      "shell": "Generic"
+    },
+    {
+      "output": "`git ds' is aliased to `diff --staged'",
+      "result": true,
+      "script": "git help ds",
+      "shell": "Generic"
+    },
+    {
+      "output": "GIT-STATUS(1)...Git Manual...GIT-STATUS(1)",
+      "result": false,
+      "script": "git help status",
+      "shell": "Generic"
+    },
+    {
+      "output": "GIT-DIFF(1)...Git Manual...GIT-DIFF(1)",
+      "result": false,
+      "script": "git help diff",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_help_aliased"
+}

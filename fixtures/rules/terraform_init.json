@@ -1,0 +1,62 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "terraform init && terraform plan",
+      "script": "terraform plan",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "terraform init && terraform apply",
+      "script": "terraform apply",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Error: Initialization required. Please see the error message above.",
+      "result": true,
+      "script": "terraform plan",
+      "shell": "Generic"
+    },
+    {
+      "output": "This module is not yet installed. Run \"terraform init\" to install all modules required by this configuration.",
+      "result": true,
+      "script": "terraform plan",
+      "shell": "Generic"
+    },
+    {
+      "output": "Error: Initialization required. Please see the error message above.",
+      "result": true,
+      "script": "terraform apply",
+      "shell": "Generic"
+    },
+    {
+      "output": "This module is not yet installed. Run \"terraform init\" to install all modules required by this configuration.",
+      "result": true,
+      "script": "terraform apply",
+      "shell": "Generic"
+    },
+    {
+      "output": "Terraform v0.12.2",
+      "result": false,
+      "script": "terraform --version",
+      "shell": "Generic"
+    },
+    {
+      "output": "No changes. Infrastructure is up-to-date.",
+      "result": false,
+      "script": "terraform plan",
+      "shell": "Generic"
+    },
+    {
+      "output": "Apply complete! Resources: 0 added, 0 changed, 0 destroyed.",
+      "result": false,
+      "script": "terraform apply",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "terraform_init"
+}

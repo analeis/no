@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the RSA key sent by the remote host is\nb6:cb:07:34:c0:a0:94:d3:0d:69:83:31:f4:c5:20:9b.\nPlease contact your system administrator.\nAdd correct host key in /tmp/pytest-of-kamikuma/pytest-1/test_get_new_command0/known_hosts to get rid of this message.\nOffending RSA key in /tmp/pytest-of-kamikuma/pytest-1/test_get_new_command0/known_hosts:2\nRSA host key for 98.765.432.321 has changed and you have requested strict checking.\nHost key verification failed.",
+      "result": "ssh user@host",
+      "script": "ssh user@host",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the RSA key sent by the remote host is\nb6:cb:07:34:c0:a0:94:d3:0d:69:83:31:f4:c5:20:9b.\nPlease contact your system administrator.\nAdd correct host key in /tmp/pytest-of-kamikuma/pytest-1/test_match0/known_hosts to get rid of this message.\nOffending RSA key in /tmp/pytest-of-kamikuma/pytest-1/test_match0/known_hosts:2\nRSA host key for 98.765.432.321 has changed and you have requested strict checking.\nHost key verification failed.",
+      "result": true,
+      "script": "ssh",
+      "shell": "Generic"
+    },
+    {
+      "output": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the RSA key sent by the remote host is\nb6:cb:07:34:c0:a0:94:d3:0d:69:83:31:f4:c5:20:9b.\nPlease contact your system administrator.\nAdd correct host key in /tmp/pytest-of-kamikuma/pytest-1/test_match0/known_hosts to get rid of this message.\nOffending RSA key in /tmp/pytest-of-kamikuma/pytest-1/test_match0/known_hosts:2\nRSA host key for 98.765.432.321 has changed and you have requested strict checking.\nHost key verification failed.",
+      "result": true,
+      "script": "scp something something",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the RSA key sent by the remote host is\nb6:cb:07:34:c0:a0:94:d3:0d:69:83:31:f4:c5:20:9b.\nPlease contact your system administrator.\nAdd correct host key in /tmp/pytest-of-kamikuma/pytest-1/test_match0/known_hosts to get rid of this message.\nOffending RSA key in /tmp/pytest-of-kamikuma/pytest-1/test_match0/known_hosts:2\nRSA host key for 98.765.432.321 has changed and you have requested strict checking.\nHost key verification failed.",
+      "shell": "Generic"
+    },
+    {
+      "output": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the RSA key sent by the remote host is\nb6:cb:07:34:c0:a0:94:d3:0d:69:83:31:f4:c5:20:9b.\nPlease contact your system administrator.\nAdd correct host key in /tmp/pytest-of-kamikuma/pytest-1/test_match0/known_hosts to get rid of this message.\nOffending RSA key in /tmp/pytest-of-kamikuma/pytest-1/test_match0/known_hosts:2\nRSA host key for 98.765.432.321 has changed and you have requested strict checking.\nHost key verification failed.",
+      "result": false,
+      "script": "notssh",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "ssh",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "ssh_known_hosts"
+}

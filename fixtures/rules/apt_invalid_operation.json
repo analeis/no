@@ -1,0 +1,66 @@
+{
+  "get_new_command": [
+    {
+      "output": "E: Invalid operation isntall",
+      "result": [
+        "apt-get install vim",
+        "apt-get dist-upgrade vim",
+        "apt-get download vim"
+      ],
+      "script": "apt-get isntall vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "E: Invalid operation saerch",
+      "result": [
+        "apt search vim",
+        "apt show vim",
+        "apt update vim"
+      ],
+      "script": "apt saerch vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "E: Invalid operation uninstall",
+      "result": [
+        "apt remove vim"
+      ],
+      "script": "apt uninstall vim",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "E: Invalid operation saerch",
+      "result": true,
+      "script": "apt",
+      "shell": "Generic"
+    },
+    {
+      "output": "E: Invalid operation isntall",
+      "result": true,
+      "script": "apt-get",
+      "shell": "Generic"
+    },
+    {
+      "output": "E: Invalid operation rumove",
+      "result": true,
+      "script": "apt-cache",
+      "shell": "Generic"
+    },
+    {
+      "output": "E: Invalid operation vim",
+      "result": false,
+      "script": "vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "apt-get",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "apt_invalid_operation"
+}

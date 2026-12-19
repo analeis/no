@@ -1,0 +1,79 @@
+{
+  "get_new_command": [
+    {
+      "output": "The file foo.io does not exist.\n",
+      "result": [
+        "open http://foo.io"
+      ],
+      "script": "open foo.io",
+      "shell": "Generic"
+    },
+    {
+      "output": "The file foo.io does not exist.\n",
+      "result": [
+        "xdg-open http://foo.io"
+      ],
+      "script": "xdg-open foo.io",
+      "shell": "Generic"
+    },
+    {
+      "output": "The file foo.io does not exist.\n",
+      "result": [
+        "gnome-open http://foo.io"
+      ],
+      "script": "gnome-open foo.io",
+      "shell": "Generic"
+    },
+    {
+      "output": "The file foo.io does not exist.\n",
+      "result": [
+        "kde-open http://foo.io"
+      ],
+      "script": "kde-open foo.io",
+      "shell": "Generic"
+    },
+    {
+      "output": "The file nonest does not exist.\n",
+      "result": [
+        "touch nonest && open nonest",
+        "mkdir nonest && open nonest"
+      ],
+      "script": "open nonest",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "The file foo.com does not exist.\n",
+      "result": true,
+      "script": "open foo.com",
+      "shell": "Generic"
+    },
+    {
+      "output": "The file foo.com does not exist.\n",
+      "result": true,
+      "script": "xdg-open foo.com",
+      "shell": "Generic"
+    },
+    {
+      "output": "The file foo.com does not exist.\n",
+      "result": true,
+      "script": "gnome-open foo.com",
+      "shell": "Generic"
+    },
+    {
+      "output": "The file foo.com does not exist.\n",
+      "result": true,
+      "script": "kde-open foo.com",
+      "shell": "Generic"
+    },
+    {
+      "output": "The file nonest does not exist.\n",
+      "result": true,
+      "script": "open nonest",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "open"
+}

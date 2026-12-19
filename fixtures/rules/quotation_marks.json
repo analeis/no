@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "git commit -m \"My Message\"",
+      "script": "git commit -m 'My Message\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "git commit -am \"Mismatched Quotation Marks\"",
+      "script": "git commit -am \"Mismatched Quotation Marks'",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "echo \"hello\"",
+      "script": "echo \"hello'",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "git commit -m 'My Message\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "git commit -am \"Mismatched Quotation Marks'",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "echo \"hello'",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "quotation_marks"
+}

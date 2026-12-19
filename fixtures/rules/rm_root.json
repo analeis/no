@@ -1,0 +1,38 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "rm -rf / --no-preserve-root",
+      "script": "rm -rf /",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "add --no-preserve-root",
+      "result": true,
+      "script": "rm -rf /",
+      "shell": "Generic"
+    },
+    {
+      "output": "add --no-preserve-root",
+      "result": false,
+      "script": "ls",
+      "shell": "Generic"
+    },
+    {
+      "output": "add --no-preserve-root",
+      "result": false,
+      "script": "rm --no-preserve-root /",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "rm -rf /",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "rm_root"
+}

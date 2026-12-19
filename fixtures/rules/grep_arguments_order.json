@@ -1,0 +1,98 @@
+{
+  "get_new_command": [
+    {
+      "output": "grep: test: No such file or directory",
+      "result": "grep test test.py",
+      "script": "grep test.py test",
+      "shell": "Generic"
+    },
+    {
+      "output": "grep: test: No such file or directory",
+      "result": "grep -lir test .",
+      "script": "grep -lir . test",
+      "shell": "Generic"
+    },
+    {
+      "output": "grep: test: No such file or directory",
+      "result": "grep test -lir .",
+      "script": "grep . test -lir",
+      "shell": "Generic"
+    },
+    {
+      "output": "grep: test: No such file or directory",
+      "result": "egrep test test.py",
+      "script": "egrep test.py test",
+      "shell": "Generic"
+    },
+    {
+      "output": "grep: test: No such file or directory",
+      "result": "egrep -lir test .",
+      "script": "egrep -lir . test",
+      "shell": "Generic"
+    },
+    {
+      "output": "grep: test: No such file or directory",
+      "result": "egrep test -lir .",
+      "script": "egrep . test -lir",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "grep: test: No such file or directory",
+      "result": true,
+      "script": "grep test.py test",
+      "shell": "Generic"
+    },
+    {
+      "output": "grep: test: No such file or directory",
+      "result": true,
+      "script": "grep -lir . test",
+      "shell": "Generic"
+    },
+    {
+      "output": "grep: test: No such file or directory",
+      "result": true,
+      "script": "egrep test.py test",
+      "shell": "Generic"
+    },
+    {
+      "output": "grep: test: No such file or directory",
+      "result": true,
+      "script": "egrep -lir . test",
+      "shell": "Generic"
+    },
+    {
+      "output": "grep: test: No such file or directory",
+      "result": false,
+      "script": "cat test.py",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "grep test test.py",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "grep -lir test .",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "egrep test test.py",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "egrep -lir test .",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "grep_arguments_order"
+}

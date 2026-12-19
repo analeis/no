@@ -1,0 +1,56 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "systemctl start nginx",
+      "script": "systemctl nginx start",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "sudo systemctl start nginx",
+      "script": "sudo systemctl nginx start",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Unknown operation 'nginx'.",
+      "result": true,
+      "script": "systemctl nginx start",
+      "shell": "Generic"
+    },
+    {
+      "output": "Unknown operation 'nginx'.",
+      "result": true,
+      "script": "sudo systemctl nginx start",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "systemctl start nginx",
+      "shell": "Generic"
+    },
+    {
+      "output": "Unknown operation 'nginx'.",
+      "result": false,
+      "script": "sudo systemctl nginx",
+      "shell": "Generic"
+    },
+    {
+      "output": "Unknown operation 'nginx'.",
+      "result": false,
+      "script": "systemctl nginx",
+      "shell": "Generic"
+    },
+    {
+      "output": "Failed to start wtf.service: Unit wtf.service failed to load: No such file or directory.",
+      "result": false,
+      "script": "systemctl start wtf",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "systemctl"
+}

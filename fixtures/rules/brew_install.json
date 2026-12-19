@@ -1,0 +1,73 @@
+{
+  "get_new_command": [
+    {
+      "output": "Warning: No available formula with the name \"giss\". Did you mean gist?",
+      "result": [
+        "brew install gist"
+      ],
+      "script": "brew install giss",
+      "shell": "Generic"
+    },
+    {
+      "output": "Warning: No available formula with the name \"elasticserar\". Did you mean elasticsearch or elasticsearch@6?",
+      "result": [
+        "brew install elasticsearch",
+        "brew install elasticsearch@6"
+      ],
+      "script": "brew install elasticsear",
+      "shell": "Generic"
+    },
+    {
+      "output": "Warning: No available formula with the name \"gitt\". Did you mean git, gitg or gist?",
+      "result": [
+        "brew install git",
+        "brew install gitg",
+        "brew install gist"
+      ],
+      "script": "brew install gitt",
+      "shell": "Generic"
+    },
+    {
+      "output": "Warning: No available formula with the name \"giss\". Did you mean gist?",
+      "result": [
+        "brew install gist"
+      ],
+      "script": "brew install aa",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Warning: No available formula with the name \"giss\". Did you mean gist?",
+      "result": true,
+      "script": "brew install giss",
+      "shell": "Generic"
+    },
+    {
+      "output": "Warning: No available formula with the name \"elasticserar\". Did you mean elasticsearch or elasticsearch@6?",
+      "result": true,
+      "script": "brew install elasticserar",
+      "shell": "Generic"
+    },
+    {
+      "output": "Warning: No available formula with the name \"gitt\". Did you mean git, gitg or gist?",
+      "result": true,
+      "script": "brew install gitt",
+      "shell": "Generic"
+    },
+    {
+      "output": "Warning: git-2.3.5 already installed",
+      "result": false,
+      "script": "brew install git",
+      "shell": "Generic"
+    },
+    {
+      "output": "Install a formula or cask. Additional options specific to a formula may be",
+      "result": false,
+      "script": "brew install",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "brew_install"
+}

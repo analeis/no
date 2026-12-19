@@ -1,0 +1,56 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "hg log",
+      "script": "git log",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "git log",
+      "script": "hg log",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "fatal: Not a git repository (or any of the parent directories): .git",
+      "result": true,
+      "script": "git log",
+      "shell": "Generic"
+    },
+    {
+      "output": "abort: no repository found in '/home/nvbn/exp/thefuck' (.hg not found)!",
+      "result": true,
+      "script": "hg log",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git log",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: Not a git repository (or any of the parent directories): .git",
+      "result": false,
+      "script": "git log",
+      "shell": "Generic"
+    },
+    {
+      "output": "abort: no repository found in '/home/nvbn/exp/thefuck' (.hg not found)!",
+      "result": false,
+      "script": "hg log",
+      "shell": "Generic"
+    },
+    {
+      "output": "abort: no repository found in '/home/nvbn/exp/thefuck' (.hg not found)!",
+      "result": false,
+      "script": "not-scm log",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "scm_correction"
+}

@@ -1,0 +1,32 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "java foo",
+      "script": "java foo.java",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "java bar",
+      "script": "java bar.java",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "java foo.java",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "java bar.java",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "java"
+}

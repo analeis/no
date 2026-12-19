@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "cp -a dir",
+      "script": "cp dir",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "cp: dor: is a directory",
+      "result": true,
+      "script": "cp dir",
+      "shell": "Generic"
+    },
+    {
+      "output": "cp: omitting directory 'dir'",
+      "result": true,
+      "script": "cp dir",
+      "shell": "Generic"
+    },
+    {
+      "output": "cp: dor: is a directory",
+      "result": false,
+      "script": "some dir",
+      "shell": "Generic"
+    },
+    {
+      "output": "cp: omitting directory 'dir'",
+      "result": false,
+      "script": "some dir",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "cp dir",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "cp_omitting_directory"
+}

@@ -1,0 +1,26 @@
+{
+  "get_new_command": [
+    {
+      "output": "fatal: tag 'alert' already exists",
+      "result": "git tag --force alert",
+      "script": "git tag alert",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "fatal: tag 'alert' already exists",
+      "result": true,
+      "script": "git tag alert",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git tag alert",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_tag_force"
+}

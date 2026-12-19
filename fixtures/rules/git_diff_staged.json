@@ -1,0 +1,56 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "git diff --staged",
+      "script": "git diff",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "git diff --staged foo",
+      "script": "git diff foo",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "git diff foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "git diff",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git diff --staged",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git tag",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git branch",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git log",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_diff_staged"
+}

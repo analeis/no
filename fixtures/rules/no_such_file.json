@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "mv: cannot move 'foo' to 'bar/foo': No such file or directory",
+      "result": "mkdir -p bar && mv foo bar/foo",
+      "script": "mv foo bar/foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "mv: cannot move 'foo' to 'bar/': No such file or directory",
+      "result": "mkdir -p bar && mv foo bar/",
+      "script": "mv foo bar/",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "mv: cannot move 'foo' to 'bar/foo': No such file or directory",
+      "result": true,
+      "script": "mv foo bar/foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "mv: cannot move 'foo' to 'bar/': No such file or directory",
+      "result": true,
+      "script": "mv foo bar/",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "mv foo bar/",
+      "shell": "Generic"
+    },
+    {
+      "output": "mv: permission denied",
+      "result": false,
+      "script": "mv foo bar/foo",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "no_such_file"
+}

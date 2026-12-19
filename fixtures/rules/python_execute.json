@@ -1,0 +1,32 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "python foo.py",
+      "script": "python foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "python bar.py",
+      "script": "python bar",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "python foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "python bar",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "python_execute"
+}

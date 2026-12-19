@@ -1,0 +1,50 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "chmod +x gradlew && ./gradlew build",
+      "script": "./gradlew build",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "chmod +x install.sh && ./install.sh --help",
+      "script": "./install.sh --help",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "gradlew: Permission denied",
+      "result": true,
+      "script": "./gradlew build",
+      "shell": "Generic"
+    },
+    {
+      "output": "install.sh: permission denied",
+      "result": true,
+      "script": "./install.sh --help",
+      "shell": "Generic"
+    },
+    {
+      "output": "gradlew: Permission denied",
+      "result": false,
+      "script": "./gradlew build",
+      "shell": "Generic"
+    },
+    {
+      "output": "gradlew: error",
+      "result": false,
+      "script": "./gradlew build",
+      "shell": "Generic"
+    },
+    {
+      "output": "gradlew: Permission denied",
+      "result": false,
+      "script": "gradlew build",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "chmod_x"
+}

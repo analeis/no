@@ -1,0 +1,62 @@
+{
+  "get_new_command": [
+    {
+      "output": "\nWarning: Command(s) not found:\n    extenson\n    deloyp\n\nAvailable commands:\n\n    update_config\n    prepare_extension\n    Template               A string class for supporting $-substitutions.\n    deploy\n    glob                   Return a list of paths matching a pathname pattern.\n    install_web\n    set_version\n",
+      "result": "fab prepare_extension",
+      "script": "fab extenson",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nWarning: Command(s) not found:\n    extenson\n    deloyp\n\nAvailable commands:\n\n    update_config\n    prepare_extension\n    Template               A string class for supporting $-substitutions.\n    deploy\n    glob                   Return a list of paths matching a pathname pattern.\n    install_web\n    set_version\n",
+      "result": "fab prepare_extension:version=2016",
+      "script": "fab extenson:version=2016",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nWarning: Command(s) not found:\n    extenson\n    deloyp\n\nAvailable commands:\n\n    update_config\n    prepare_extension\n    Template               A string class for supporting $-substitutions.\n    deploy\n    glob                   Return a list of paths matching a pathname pattern.\n    install_web\n    set_version\n",
+      "result": "fab prepare_extension:version=2016 install_web set_version:val=0.5.0",
+      "script": "fab extenson:version=2016 install_web set_version:val=0.5.0",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nWarning: Command(s) not found:\n    extenson\n    deloyp\n\nAvailable commands:\n\n    update_config\n    prepare_extension\n    Template               A string class for supporting $-substitutions.\n    deploy\n    glob                   Return a list of paths matching a pathname pattern.\n    install_web\n    set_version\n",
+      "result": "fab prepare_extension:version=2016 deploy:beta=true -H the.fuck",
+      "script": "fab extenson:version=2016 deloyp:beta=true -H the.fuck",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "\nWarning: Command(s) not found:\n    extenson\n    deloyp\n\nAvailable commands:\n\n    update_config\n    prepare_extension\n    Template               A string class for supporting $-substitutions.\n    deploy\n    glob                   Return a list of paths matching a pathname pattern.\n    install_web\n    set_version\n",
+      "result": true,
+      "script": "fab extenson",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nWarning: Command(s) not found:\n    extenson\n    deloyp\n\nAvailable commands:\n\n    update_config\n    prepare_extension\n    Template               A string class for supporting $-substitutions.\n    deploy\n    glob                   Return a list of paths matching a pathname pattern.\n    install_web\n    set_version\n",
+      "result": true,
+      "script": "fab deloyp",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nWarning: Command(s) not found:\n    extenson\n    deloyp\n\nAvailable commands:\n\n    update_config\n    prepare_extension\n    Template               A string class for supporting $-substitutions.\n    deploy\n    glob                   Return a list of paths matching a pathname pattern.\n    install_web\n    set_version\n",
+      "result": true,
+      "script": "fab extenson deloyp",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nWarning: Command(s) not found:\n    extenson\n    deloyp\n\nAvailable commands:\n\n    update_config\n    prepare_extension\n    Template               A string class for supporting $-substitutions.\n    deploy\n    glob                   Return a list of paths matching a pathname pattern.\n    install_web\n    set_version\n",
+      "result": false,
+      "script": "gulp extenson",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "fab deloyp",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "fab_command_not_found"
+}

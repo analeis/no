@@ -1,0 +1,42 @@
+{
+  "get_new_command": [
+    {
+      "output": "az: 'providers' is not in the 'az' command group. See 'az --help'.\n\nThe most similar choice to 'providers' is:\n    provider\n",
+      "result": [
+        "az provider list"
+      ],
+      "script": "az providers list",
+      "shell": "Generic"
+    },
+    {
+      "output": "az provider: 'lis' is not in the 'az provider' command group. See 'az provider --help'.\n\nThe most similar choice to 'lis' is:\n    list\n",
+      "result": [
+        "az provider list"
+      ],
+      "script": "az provider lis",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "az: 'providers' is not in the 'az' command group. See 'az --help'.\n\nThe most similar choice to 'providers' is:\n    provider\n",
+      "result": true,
+      "script": "az providers",
+      "shell": "Generic"
+    },
+    {
+      "output": "az provider: 'lis' is not in the 'az provider' command group. See 'az provider --help'.\n\nThe most similar choice to 'lis' is:\n    list\n",
+      "result": true,
+      "script": "az provider lis",
+      "shell": "Generic"
+    },
+    {
+      "output": "az provider: error: the following arguments are required: _subcommand\nusage: az provider [-h] {list,show,register,unregister,operation} ...\n",
+      "result": false,
+      "script": "az provider",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "az_cli"
+}

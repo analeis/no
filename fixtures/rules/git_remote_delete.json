@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "git remote remove foo",
+      "script": "git remote delete foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "git remote remove delete",
+      "script": "git remote delete delete",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "git remote delete foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git remote remove foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git remote add foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git commit",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_remote_delete"
+}

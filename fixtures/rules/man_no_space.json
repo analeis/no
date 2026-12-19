@@ -1,0 +1,26 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "man diff",
+      "script": "mandiff",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "mandiff: command not found",
+      "result": true,
+      "script": "mandiff",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "man_no_space"
+}

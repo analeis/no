@@ -1,0 +1,26 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "python ./test_sudo.py",
+      "script": "./test_sudo.py",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Permission denied",
+      "result": true,
+      "script": "temp.py",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "python_command"
+}

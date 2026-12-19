@@ -1,0 +1,50 @@
+{
+  "get_new_command": [
+    {
+      "output": "\n\n                                    \n  [InvalidArgumentException]        \n  Command \"udpate\" is not defined.  \n  Did you mean this?                \n      update                        \n                                    \n\n\n",
+      "result": "composer update",
+      "script": "composer udpate",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n\n                                   \n  [InvalidArgumentException]       \n  Command \"pdate\" is not defined.  \n  Did you mean one of these?       \n      selfupdate                   \n      self-update                  \n      update                       \n                                   \n\n\n",
+      "result": "composer selfupdate",
+      "script": "composer pdate",
+      "shell": "Generic"
+    },
+    {
+      "output": "Invalid argument package. Use \"composer require package\" instead to add packages to your composer.json.",
+      "result": "composer require package",
+      "script": "composer install package",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "\n\n                                    \n  [InvalidArgumentException]        \n  Command \"udpate\" is not defined.  \n  Did you mean this?                \n      update                        \n                                    \n\n\n",
+      "result": true,
+      "script": "composer udpate",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n\n                                   \n  [InvalidArgumentException]       \n  Command \"pdate\" is not defined.  \n  Did you mean one of these?       \n      selfupdate                   \n      self-update                  \n      update                       \n                                   \n\n\n",
+      "result": true,
+      "script": "composer pdate",
+      "shell": "Generic"
+    },
+    {
+      "output": "Invalid argument package. Use \"composer require package\" instead to add packages to your composer.json.",
+      "result": true,
+      "script": "composer install package",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n\n                                    \n  [InvalidArgumentException]        \n  Command \"udpate\" is not defined.  \n  Did you mean this?                \n      update                        \n                                    \n\n\n",
+      "result": false,
+      "script": "ls update",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "composer_not_command"
+}

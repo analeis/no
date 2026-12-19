@@ -1,0 +1,50 @@
+{
+  "get_new_command": [
+    {
+      "output": "Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\nResult: NOTESTS",
+      "result": "prove -r -lv t",
+      "script": "prove -lv t",
+      "shell": "Generic"
+    },
+    {
+      "output": "Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\nResult: NOTESTS",
+      "result": "prove -r t",
+      "script": "prove t",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\nResult: NOTESTS",
+      "result": true,
+      "script": "prove -lv t",
+      "shell": "Generic"
+    },
+    {
+      "output": "Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\nResult: NOTESTS",
+      "result": true,
+      "script": "prove app/t",
+      "shell": "Generic"
+    },
+    {
+      "output": "Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\nResult: NOTESTS",
+      "result": false,
+      "script": "prove -lv t",
+      "shell": "Generic"
+    },
+    {
+      "output": "Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\nResult: NOTESTS",
+      "result": false,
+      "script": "prove -r t",
+      "shell": "Generic"
+    },
+    {
+      "output": "Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\nResult: NOTESTS",
+      "result": false,
+      "script": "prove --recurse t",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "prove_recursively"
+}

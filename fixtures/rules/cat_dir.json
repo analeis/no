@@ -1,0 +1,62 @@
+{
+  "get_new_command": [
+    {
+      "output": "cat: foo: Is a directory\n",
+      "result": "ls foo",
+      "script": "cat foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "cat: /foo/bar/: Is a directory\n",
+      "result": "ls /foo/bar/",
+      "script": "cat /foo/bar/",
+      "shell": "Generic"
+    },
+    {
+      "output": "cat: cat: Is a directory\n",
+      "result": "ls cat",
+      "script": "cat cat",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "cat: foo: Is a directory\n",
+      "result": true,
+      "script": "cat foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "cat: /foo/bar/: Is a directory\n",
+      "result": true,
+      "script": "cat /foo/bar/",
+      "shell": "Generic"
+    },
+    {
+      "output": "cat: cat/: Is a directory\n",
+      "result": true,
+      "script": "cat cat/",
+      "shell": "Generic"
+    },
+    {
+      "output": "foo bar baz",
+      "result": false,
+      "script": "cat foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "foo bar baz",
+      "result": false,
+      "script": "cat foo bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "some output",
+      "result": false,
+      "script": "notcat foo bar",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "cat_dir"
+}

@@ -1,0 +1,50 @@
+{
+  "get_new_command": [
+    {
+      "output": "error: pathspec 'unknown' did not match any file(s) known to git.",
+      "result": "git add -- unknown && git submodule update unknown",
+      "script": "git submodule update unknown",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: pathspec 'unknown' did not match any file(s) known to git.",
+      "result": "git add -- unknown && git commit unknown",
+      "script": "git commit unknown",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "error: pathspec 'unknown' did not match any file(s) known to git.",
+      "result": true,
+      "script": "git submodule update unknown",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: pathspec 'unknown' did not match any file(s) known to git.",
+      "result": true,
+      "script": "git commit unknown",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: pathspec '' did not match any file(s) known to git.",
+      "result": false,
+      "script": "git submodule update known",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: pathspec '' did not match any file(s) known to git.",
+      "result": false,
+      "script": "git commit known",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: pathspec '<pytest_fixture(<function output at 0x7f7361b26480>)>' did not match any file(s) known to git.",
+      "result": false,
+      "script": "git submodule update known",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_add"
+}

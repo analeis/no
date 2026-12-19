@@ -1,0 +1,38 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "./main --help",
+      "script": "main --help",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "main: command not found",
+      "result": true,
+      "script": "main",
+      "shell": "Generic"
+    },
+    {
+      "output": "main: command not found",
+      "result": true,
+      "script": "main --help",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "main",
+      "shell": "Generic"
+    },
+    {
+      "output": "main: command not found",
+      "result": false,
+      "script": "main",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "has_exists_script"
+}

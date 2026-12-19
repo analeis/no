@@ -1,0 +1,56 @@
+{
+  "get_new_command": [
+    {
+      "output": "error: the following file has local modifications:\n    foo\n(use --cached to keep the file, or -f to force removal)",
+      "result": [
+        "git rm --cached foo",
+        "git rm -f foo"
+      ],
+      "script": "git rm foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: the following file has local modifications:\n    bar\n(use --cached to keep the file, or -f to force removal)",
+      "result": [
+        "git rm --cached foo bar",
+        "git rm -f foo bar"
+      ],
+      "script": "git rm foo bar",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "error: the following file has local modifications:\n    foo\n(use --cached to keep the file, or -f to force removal)",
+      "result": true,
+      "script": "git rm foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: the following file has local modifications:\n    bar\n(use --cached to keep the file, or -f to force removal)",
+      "result": true,
+      "script": "git rm foo bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git rm foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git rm foo bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git rm",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_rm_local_modifications"
+}

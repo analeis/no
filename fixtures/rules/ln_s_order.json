@@ -1,0 +1,68 @@
+{
+  "get_new_command": [
+    {
+      "output": "ln: failed to create symbolic link 'source': File exists",
+      "result": "ln -s source dest",
+      "script": "ln -s dest source",
+      "shell": "Generic"
+    },
+    {
+      "output": "ln: failed to create symbolic link 'source': File exists",
+      "result": "ln -s source dest",
+      "script": "ln dest -s source",
+      "shell": "Generic"
+    },
+    {
+      "output": "ln: failed to create symbolic link 'source': File exists",
+      "result": "ln source -s dest",
+      "script": "ln dest source -s",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "ln: failed to create symbolic link 'source': File exists",
+      "result": false,
+      "script": "ln dest source",
+      "shell": "Generic"
+    },
+    {
+      "output": "ln: failed to create symbolic link 'source': File exists",
+      "result": false,
+      "script": "ls -s dest source",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "ln -s dest source",
+      "shell": "Generic"
+    },
+    {
+      "output": "ln: failed to create symbolic link 'source': File exists",
+      "result": false,
+      "script": "ln -s dest source",
+      "shell": "Generic"
+    },
+    {
+      "output": "ln: failed to create symbolic link 'source': File exists",
+      "result": true,
+      "script": "ln -s dest source",
+      "shell": "Generic"
+    },
+    {
+      "output": "ln: failed to create symbolic link 'source': File exists",
+      "result": true,
+      "script": "ln dest -s source",
+      "shell": "Generic"
+    },
+    {
+      "output": "ln: failed to create symbolic link 'source': File exists",
+      "result": true,
+      "script": "ln dest source -s",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "ln_s_order"
+}

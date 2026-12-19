@@ -1,0 +1,1088 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar xvf foo.tar -C foo",
+      "script": "tar xvf foo.tar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar xvf foo.tar.Z -C foo",
+      "script": "tar xvf foo.tar.Z",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar xvf foo.tar.bz2 -C foo",
+      "script": "tar xvf foo.tar.bz2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar xvf foo.tar.gz -C foo",
+      "script": "tar xvf foo.tar.gz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar xvf foo.tar.lz -C foo",
+      "script": "tar xvf foo.tar.lz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar xvf foo.tar.lzma -C foo",
+      "script": "tar xvf foo.tar.lzma",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar xvf foo.tar.xz -C foo",
+      "script": "tar xvf foo.tar.xz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar xvf foo.taz -C foo",
+      "script": "tar xvf foo.taz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar xvf foo.tb2 -C foo",
+      "script": "tar xvf foo.tb2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar xvf foo.tbz -C foo",
+      "script": "tar xvf foo.tbz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar xvf foo.tbz2 -C foo",
+      "script": "tar xvf foo.tbz2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar xvf foo.tgz -C foo",
+      "script": "tar xvf foo.tgz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar xvf foo.tlz -C foo",
+      "script": "tar xvf foo.tlz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar xvf foo.txz -C foo",
+      "script": "tar xvf foo.txz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar xvf foo.tz -C foo",
+      "script": "tar xvf foo.tz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar xvf \"foo bar.tar\" -C 'foo bar'",
+      "script": "tar xvf \"foo bar.tar\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar xvf \"foo bar.tar.Z\" -C 'foo bar'",
+      "script": "tar xvf \"foo bar.tar.Z\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar xvf \"foo bar.tar.bz2\" -C 'foo bar'",
+      "script": "tar xvf \"foo bar.tar.bz2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar xvf \"foo bar.tar.gz\" -C 'foo bar'",
+      "script": "tar xvf \"foo bar.tar.gz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar xvf \"foo bar.tar.lz\" -C 'foo bar'",
+      "script": "tar xvf \"foo bar.tar.lz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar xvf \"foo bar.tar.lzma\" -C 'foo bar'",
+      "script": "tar xvf \"foo bar.tar.lzma\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar xvf \"foo bar.tar.xz\" -C 'foo bar'",
+      "script": "tar xvf \"foo bar.tar.xz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar xvf \"foo bar.taz\" -C 'foo bar'",
+      "script": "tar xvf \"foo bar.taz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar xvf \"foo bar.tb2\" -C 'foo bar'",
+      "script": "tar xvf \"foo bar.tb2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar xvf \"foo bar.tbz\" -C 'foo bar'",
+      "script": "tar xvf \"foo bar.tbz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar xvf \"foo bar.tbz2\" -C 'foo bar'",
+      "script": "tar xvf \"foo bar.tbz2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar xvf \"foo bar.tgz\" -C 'foo bar'",
+      "script": "tar xvf \"foo bar.tgz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar xvf \"foo bar.tlz\" -C 'foo bar'",
+      "script": "tar xvf \"foo bar.tlz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar xvf \"foo bar.txz\" -C 'foo bar'",
+      "script": "tar xvf \"foo bar.txz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar xvf \"foo bar.tz\" -C 'foo bar'",
+      "script": "tar xvf \"foo bar.tz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar -xvf foo.tar -C foo",
+      "script": "tar -xvf foo.tar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar -xvf foo.tar.Z -C foo",
+      "script": "tar -xvf foo.tar.Z",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar -xvf foo.tar.bz2 -C foo",
+      "script": "tar -xvf foo.tar.bz2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar -xvf foo.tar.gz -C foo",
+      "script": "tar -xvf foo.tar.gz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar -xvf foo.tar.lz -C foo",
+      "script": "tar -xvf foo.tar.lz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar -xvf foo.tar.lzma -C foo",
+      "script": "tar -xvf foo.tar.lzma",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar -xvf foo.tar.xz -C foo",
+      "script": "tar -xvf foo.tar.xz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar -xvf foo.taz -C foo",
+      "script": "tar -xvf foo.taz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar -xvf foo.tb2 -C foo",
+      "script": "tar -xvf foo.tb2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar -xvf foo.tbz -C foo",
+      "script": "tar -xvf foo.tbz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar -xvf foo.tbz2 -C foo",
+      "script": "tar -xvf foo.tbz2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar -xvf foo.tgz -C foo",
+      "script": "tar -xvf foo.tgz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar -xvf foo.tlz -C foo",
+      "script": "tar -xvf foo.tlz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar -xvf foo.txz -C foo",
+      "script": "tar -xvf foo.txz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar -xvf foo.tz -C foo",
+      "script": "tar -xvf foo.tz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tar\" -C 'foo bar'",
+      "script": "tar -xvf \"foo bar.tar\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tar.Z\" -C 'foo bar'",
+      "script": "tar -xvf \"foo bar.tar.Z\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tar.bz2\" -C 'foo bar'",
+      "script": "tar -xvf \"foo bar.tar.bz2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tar.gz\" -C 'foo bar'",
+      "script": "tar -xvf \"foo bar.tar.gz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tar.lz\" -C 'foo bar'",
+      "script": "tar -xvf \"foo bar.tar.lz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tar.lzma\" -C 'foo bar'",
+      "script": "tar -xvf \"foo bar.tar.lzma\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tar.xz\" -C 'foo bar'",
+      "script": "tar -xvf \"foo bar.tar.xz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar -xvf \"foo bar.taz\" -C 'foo bar'",
+      "script": "tar -xvf \"foo bar.taz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tb2\" -C 'foo bar'",
+      "script": "tar -xvf \"foo bar.tb2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tbz\" -C 'foo bar'",
+      "script": "tar -xvf \"foo bar.tbz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tbz2\" -C 'foo bar'",
+      "script": "tar -xvf \"foo bar.tbz2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tgz\" -C 'foo bar'",
+      "script": "tar -xvf \"foo bar.tgz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tlz\" -C 'foo bar'",
+      "script": "tar -xvf \"foo bar.tlz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar -xvf \"foo bar.txz\" -C 'foo bar'",
+      "script": "tar -xvf \"foo bar.txz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tz\" -C 'foo bar'",
+      "script": "tar -xvf \"foo bar.tz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar --extract -f foo.tar -C foo",
+      "script": "tar --extract -f foo.tar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar --extract -f foo.tar.Z -C foo",
+      "script": "tar --extract -f foo.tar.Z",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar --extract -f foo.tar.bz2 -C foo",
+      "script": "tar --extract -f foo.tar.bz2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar --extract -f foo.tar.gz -C foo",
+      "script": "tar --extract -f foo.tar.gz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar --extract -f foo.tar.lz -C foo",
+      "script": "tar --extract -f foo.tar.lz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar --extract -f foo.tar.lzma -C foo",
+      "script": "tar --extract -f foo.tar.lzma",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar --extract -f foo.tar.xz -C foo",
+      "script": "tar --extract -f foo.tar.xz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar --extract -f foo.taz -C foo",
+      "script": "tar --extract -f foo.taz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar --extract -f foo.tb2 -C foo",
+      "script": "tar --extract -f foo.tb2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar --extract -f foo.tbz -C foo",
+      "script": "tar --extract -f foo.tbz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar --extract -f foo.tbz2 -C foo",
+      "script": "tar --extract -f foo.tbz2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar --extract -f foo.tgz -C foo",
+      "script": "tar --extract -f foo.tgz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar --extract -f foo.tlz -C foo",
+      "script": "tar --extract -f foo.tlz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar --extract -f foo.txz -C foo",
+      "script": "tar --extract -f foo.txz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p foo && tar --extract -f foo.tz -C foo",
+      "script": "tar --extract -f foo.tz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tar\" -C 'foo bar'",
+      "script": "tar --extract -f \"foo bar.tar\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tar.Z\" -C 'foo bar'",
+      "script": "tar --extract -f \"foo bar.tar.Z\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tar.bz2\" -C 'foo bar'",
+      "script": "tar --extract -f \"foo bar.tar.bz2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tar.gz\" -C 'foo bar'",
+      "script": "tar --extract -f \"foo bar.tar.gz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tar.lz\" -C 'foo bar'",
+      "script": "tar --extract -f \"foo bar.tar.lz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tar.lzma\" -C 'foo bar'",
+      "script": "tar --extract -f \"foo bar.tar.lzma\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tar.xz\" -C 'foo bar'",
+      "script": "tar --extract -f \"foo bar.tar.xz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.taz\" -C 'foo bar'",
+      "script": "tar --extract -f \"foo bar.taz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tb2\" -C 'foo bar'",
+      "script": "tar --extract -f \"foo bar.tb2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tbz\" -C 'foo bar'",
+      "script": "tar --extract -f \"foo bar.tbz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tbz2\" -C 'foo bar'",
+      "script": "tar --extract -f \"foo bar.tbz2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tgz\" -C 'foo bar'",
+      "script": "tar --extract -f \"foo bar.tgz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tlz\" -C 'foo bar'",
+      "script": "tar --extract -f \"foo bar.tlz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.txz\" -C 'foo bar'",
+      "script": "tar --extract -f \"foo bar.txz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tz\" -C 'foo bar'",
+      "script": "tar --extract -f \"foo bar.tz\"",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf foo.tar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf foo.tar.Z",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf foo.tar.bz2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf foo.tar.gz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf foo.tar.lz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf foo.tar.lzma",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf foo.tar.xz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf foo.taz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf foo.tb2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf foo.tbz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf foo.tbz2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf foo.tgz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf foo.tlz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf foo.txz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf foo.tz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf \"foo bar.tar\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf \"foo bar.tar.Z\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf \"foo bar.tar.bz2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf \"foo bar.tar.gz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf \"foo bar.tar.lz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf \"foo bar.tar.lzma\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf \"foo bar.tar.xz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf \"foo bar.taz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf \"foo bar.tb2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf \"foo bar.tbz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf \"foo bar.tbz2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf \"foo bar.tgz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf \"foo bar.tlz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf \"foo bar.txz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar xvf \"foo bar.tz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf foo.tar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf foo.tar.Z",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf foo.tar.bz2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf foo.tar.gz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf foo.tar.lz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf foo.tar.lzma",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf foo.tar.xz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf foo.taz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf foo.tb2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf foo.tbz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf foo.tbz2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf foo.tgz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf foo.tlz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf foo.txz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf foo.tz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf \"foo bar.tar\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf \"foo bar.tar.Z\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf \"foo bar.tar.bz2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf \"foo bar.tar.gz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf \"foo bar.tar.lz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf \"foo bar.tar.lzma\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf \"foo bar.tar.xz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf \"foo bar.taz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf \"foo bar.tb2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf \"foo bar.tbz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf \"foo bar.tbz2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf \"foo bar.tgz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf \"foo bar.tlz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf \"foo bar.txz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar -xvf \"foo bar.tz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f foo.tar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f foo.tar.Z",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f foo.tar.bz2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f foo.tar.gz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f foo.tar.lz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f foo.tar.lzma",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f foo.tar.xz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f foo.taz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f foo.tb2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f foo.tbz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f foo.tbz2",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f foo.tgz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f foo.tlz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f foo.txz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f foo.tz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f \"foo bar.tar\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f \"foo bar.tar.Z\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f \"foo bar.tar.bz2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f \"foo bar.tar.gz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f \"foo bar.tar.lz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f \"foo bar.tar.lzma\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f \"foo bar.tar.xz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f \"foo bar.taz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f \"foo bar.tb2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f \"foo bar.tbz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f \"foo bar.tbz2\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f \"foo bar.tgz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f \"foo bar.tlz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f \"foo bar.txz\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "tar --extract -f \"foo bar.tz\"",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "dirty_untar"
+}

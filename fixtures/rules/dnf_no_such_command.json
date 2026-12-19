@@ -1,0 +1,52 @@
+{
+  "get_new_command": [
+    {
+      "output": "No such command: isntall. Please use /usr/bin/dnf --help\nIt could be a DNF plugin command, try: \"dnf install 'dnf-command(isntall)'\"\n",
+      "result": [
+        "dnf install vim",
+        "dnf reinstall vim",
+        "dnf list vim"
+      ],
+      "script": "dnf isntall vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such command: saerch. Please use /usr/bin/dnf --help\nIt could be a DNF plugin command, try: \"dnf install 'dnf-command(saerch)'\"\n",
+      "result": [
+        "dnf search vim",
+        "dnf makecache vim",
+        "dnf swap vim"
+      ],
+      "script": "dnf saerch vim",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "No such command: saerch. Please use /usr/bin/dnf --help\nIt could be a DNF plugin command, try: \"dnf install 'dnf-command(saerch)'\"\n",
+      "result": true,
+      "script": "dnf",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such command: isntall. Please use /usr/bin/dnf --help\nIt could be a DNF plugin command, try: \"dnf install 'dnf-command(isntall)'\"\n",
+      "result": true,
+      "script": "dnf",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such command: isntall. Please use /usr/bin/dnf --help\nIt could be a DNF plugin command, try: \"dnf install 'dnf-command(isntall)'\"\n",
+      "result": false,
+      "script": "pip",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "vim",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "dnf_no_such_command"
+}

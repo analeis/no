@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "error: Your local changes would be overwritten by cherry-pick.\nhint: Commit your changes or stash them to proceed.\nfatal: cherry-pick failed",
+      "result": "git stash && git cherry-pick a1b2c3d",
+      "script": "git cherry-pick a1b2c3d",
+      "shell": "Generic"
+    },
+    {
+      "output": "Cannot rebase: Your index contains uncommitted changes.\nPlease commit or stash them.",
+      "result": "git stash && git rebase -i HEAD~7",
+      "script": "git rebase -i HEAD~7",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "error: Your local changes would be overwritten by cherry-pick.\nhint: Commit your changes or stash them to proceed.\nfatal: cherry-pick failed",
+      "result": true,
+      "script": "git cherry-pick a1b2c3d",
+      "shell": "Generic"
+    },
+    {
+      "output": "Cannot rebase: Your index contains uncommitted changes.\nPlease commit or stash them.",
+      "result": true,
+      "script": "git rebase -i HEAD~7",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git cherry-pick a1b2c3d",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git rebase -i HEAD~7",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_stash"
+}

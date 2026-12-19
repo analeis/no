@@ -1,0 +1,32 @@
+{
+  "get_new_command": [
+    {
+      "output": "error: The branch 'branch' is not fully merged.\nIf you are sure you want to delete it, run 'git branch -D branch'.\n\n",
+      "result": "git branch -D branch",
+      "script": "git branch -d branch",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "error: The branch 'branch' is not fully merged.\nIf you are sure you want to delete it, run 'git branch -D branch'.\n\n",
+      "result": true,
+      "script": "git branch -d branch",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git branch -d branch",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: The branch 'branch' is not fully merged.\nIf you are sure you want to delete it, run 'git branch -D branch'.\n\n",
+      "result": false,
+      "script": "ls",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_branch_delete"
+}

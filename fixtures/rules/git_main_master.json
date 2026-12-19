@@ -1,0 +1,62 @@
+{
+  "get_new_command": [
+    {
+      "output": "error: pathspec 'main' did not match any file(s) known to git",
+      "result": "git checkout master",
+      "script": "git checkout main",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: pathspec 'master' did not match any file(s) known to git",
+      "result": "git checkout main",
+      "script": "git checkout master",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: pathspec 'wibble' did not match any file(s) known to git",
+      "result": "git checkout wibble",
+      "script": "git checkout wibble",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "error: pathspec 'main' did not match any file(s) known to git",
+      "result": true,
+      "script": "git checkout main",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: pathspec 'master' did not match any file(s) known to git",
+      "result": true,
+      "script": "git checkout master",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: pathspec 'main' did not match any file(s) known to git",
+      "result": true,
+      "script": "git show main",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git checkout master",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git checkout main",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: pathspec 'wibble' did not match any file(s) known to git",
+      "result": false,
+      "script": "git checkout wibble",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_main_master"
+}

@@ -1,0 +1,93 @@
+{
+  "get_new_command": [
+    {
+      "output": "pyenv: no such command `globe'",
+      "result": [
+        "pyenv global",
+        "pyenv local",
+        "pyenv virtualenv"
+      ],
+      "script": "pyenv globe",
+      "shell": "Generic"
+    },
+    {
+      "output": "pyenv: no such command `intall'",
+      "result": [
+        "pyenv install 3.8.0",
+        "pyenv uninstall 3.8.0",
+        "pyenv init 3.8.0"
+      ],
+      "script": "pyenv intall 3.8.0",
+      "shell": "Generic"
+    },
+    {
+      "output": "pyenv: no such command `list'",
+      "result": [
+        "pyenv versions",
+        "pyenv install --list",
+        "pyenv install",
+        "pyenv init",
+        "pyenv uninstall"
+      ],
+      "script": "pyenv list",
+      "shell": "Generic"
+    },
+    {
+      "output": "pyenv: no such command `remove'",
+      "result": [
+        "pyenv uninstall 3.8.0",
+        "pyenv root 3.8.0",
+        "pyenv deactivate 3.8.0",
+        "pyenv exec_ 3.8.0"
+      ],
+      "script": "pyenv remove 3.8.0",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "pyenv: no such command `globe'",
+      "result": true,
+      "script": "pyenv globe",
+      "shell": "Generic"
+    },
+    {
+      "output": "pyenv: no such command `intall'",
+      "result": true,
+      "script": "pyenv intall 3.8.0",
+      "shell": "Generic"
+    },
+    {
+      "output": "pyenv: no such command `list'",
+      "result": true,
+      "script": "pyenv list",
+      "shell": "Generic"
+    },
+    {
+      "output": "goenv: no such command 'list'",
+      "result": true,
+      "script": "goenv list",
+      "shell": "Generic"
+    },
+    {
+      "output": "system",
+      "result": false,
+      "script": "pyenv global",
+      "shell": "Generic"
+    },
+    {
+      "output": "  3.7.0\n  3.7.1\n* 3.7.2\n",
+      "result": false,
+      "script": "pyenv versions",
+      "shell": "Generic"
+    },
+    {
+      "output": "  3.7.0\n  3.7.1\n  3.7.2\n",
+      "result": false,
+      "script": "pyenv install --list",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "omnienv_no_such_command"
+}

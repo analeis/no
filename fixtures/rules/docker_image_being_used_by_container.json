@@ -1,0 +1,32 @@
+{
+  "get_new_command": [
+    {
+      "output": "\n        Error response from daemon: conflict: unable to delete cd809b04b6ff (cannot be forced) - image\n        is being used by running container e5e2591040d1\n        ",
+      "result": "docker container rm -f e5e2591040d1 && docker image rm -f cd809b04b6ff",
+      "script": "docker image rm -f cd809b04b6ff",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Error response from daemon: conflict: unable to delete cd809b04b6ff (cannot be forced) - image is being used by running container e5e2591040d1",
+      "result": true,
+      "script": "docker image rm -f cd809b04b6ff",
+      "shell": "Generic"
+    },
+    {
+      "output": "bash: docker: command not found",
+      "result": false,
+      "script": "docker image rm -f cd809b04b6ff",
+      "shell": "Generic"
+    },
+    {
+      "output": "Error response from daemon: conflict: unable to delete cd809b04b6ff (cannot be forced) - image is being used by running container e5e2591040d1",
+      "result": false,
+      "script": "git image rm -f cd809b04b6ff",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "docker_image_being_used_by_container"
+}

@@ -1,0 +1,50 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "git reset HEAD~",
+      "script": "git commit -m \"test commit\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "git reset HEAD~",
+      "script": "git commit",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "test output",
+      "result": true,
+      "script": "git commit -m \"test\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "git commit",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git branch foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git checkout feature/test_commit",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git push",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_commit_reset"
+}

@@ -1,0 +1,32 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "wrong",
+      "script": "wrong\u00e7",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "wrong with args",
+      "script": "wrong with args\u00e7",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "wrong\u00e7",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "wrong with args\u00e7",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "remove_trailing_cedilla"
+}

@@ -1,0 +1,116 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": [
+        "man 3 read",
+        "man 2 read",
+        "read --help"
+      ],
+      "script": "man read",
+      "shell": "Generic"
+    },
+    {
+      "output": "No manual entry for missing\n",
+      "result": [
+        "missing --help"
+      ],
+      "script": "man missing",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "man 3 read",
+      "script": "man 2 read",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "man 2 read",
+      "script": "man 3 read",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "man -s3 read",
+      "script": "man -s2 read",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "man -s2 read",
+      "script": "man -s3 read",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "man -s 3 read",
+      "script": "man -s 2 read",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "man -s 2 read",
+      "script": "man -s 3 read",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "man read",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "man 2 read",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "man 3 read",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "man -s2 read",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "man -s3 read",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "man -s 2 read",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "man -s 3 read",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "man",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "man ",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "man"
+}

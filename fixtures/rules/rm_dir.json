@@ -1,0 +1,68 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "rm -rf foo",
+      "script": "rm foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "hdfs dfs -rm -r foo",
+      "script": "hdfs dfs -rm foo",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "rm: foo: is a directory",
+      "result": true,
+      "script": "rm foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "rm: foo: Is a directory",
+      "result": true,
+      "script": "rm foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "rm: `foo`: Is a directory",
+      "result": true,
+      "script": "hdfs dfs -rm foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "rm: `foo`: Is a directory",
+      "result": true,
+      "script": "./bin/hdfs dfs -rm foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "rm foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "hdfs dfs -rm foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "./bin/hdfs dfs -rm foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "rm_dir"
+}

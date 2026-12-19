@@ -1,0 +1,32 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "go run foo.go",
+      "script": "go run foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "go run bar.go",
+      "script": "go run bar",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "go run foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "go run bar",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "go_run"
+}

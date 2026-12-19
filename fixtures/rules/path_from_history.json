@@ -1,0 +1,48 @@
+{
+  "get_new_command": [
+    {
+      "output": "no such file or directory: project",
+      "result": [
+        "ls ~/work/project"
+      ],
+      "script": "ls project",
+      "shell": "Generic"
+    },
+    {
+      "output": "can't cd to java",
+      "result": [
+        "cd /opt/java"
+      ],
+      "script": "cd java",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "no such file or directory: project",
+      "result": true,
+      "script": "ls project",
+      "shell": "Generic"
+    },
+    {
+      "output": "can't cd to project",
+      "result": true,
+      "script": "cd project",
+      "shell": "Generic"
+    },
+    {
+      "output": "no such file or directory: project",
+      "result": false,
+      "script": "myapp cats",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "cd project",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "path_from_history"
+}

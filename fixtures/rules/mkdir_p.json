@@ -1,0 +1,74 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "mkdir -p foo/bar/baz",
+      "script": "mkdir foo/bar/baz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "hdfs dfs -mkdir -p foo/bar/baz",
+      "script": "hdfs dfs -mkdir foo/bar/baz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "./bin/hdfs dfs -mkdir -p foo/bar/baz",
+      "script": "./bin/hdfs dfs -mkdir foo/bar/baz",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "mkdir: foo/bar: No such file or directory",
+      "result": true,
+      "script": "mkdir foo/bar/baz",
+      "shell": "Generic"
+    },
+    {
+      "output": "mkdir: `foo/bar/baz': No such file or directory",
+      "result": true,
+      "script": "./bin/hdfs dfs -mkdir foo/bar/baz",
+      "shell": "Generic"
+    },
+    {
+      "output": "mkdir: `foo/bar/baz': No such file or directory",
+      "result": true,
+      "script": "hdfs dfs -mkdir foo/bar/baz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "mkdir foo/bar/baz",
+      "shell": "Generic"
+    },
+    {
+      "output": "foo bar baz",
+      "result": false,
+      "script": "mkdir foo/bar/baz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "hdfs dfs -mkdir foo/bar/baz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "./bin/hdfs dfs -mkdir foo/bar/baz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "mkdir_p"
+}

@@ -1,0 +1,50 @@
+{
+  "get_new_command": [
+    {
+      "output": "Terraform has no command named \"appyl\". Did you mean \"apply\"?",
+      "result": "terraform apply",
+      "script": "terraform appyl",
+      "shell": "Generic"
+    },
+    {
+      "output": "Terraform has no command named \"destory\". Did you mean \"destroy\"?",
+      "result": "terraform destroy --some-other-option",
+      "script": "terraform destory --some-other-option",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Terraform has no command named \"appyl\". Did you mean \"apply\"?",
+      "result": true,
+      "script": "terraform appyl",
+      "shell": "Generic"
+    },
+    {
+      "output": "Terraform has no command named \"destory\". Did you mean \"destroy\"?",
+      "result": true,
+      "script": "terraform destory",
+      "shell": "Generic"
+    },
+    {
+      "output": "Terraform v0.12.2",
+      "result": false,
+      "script": "terraform --version",
+      "shell": "Generic"
+    },
+    {
+      "output": "No changes. Infrastructure is up-to-date.",
+      "result": false,
+      "script": "terraform plan",
+      "shell": "Generic"
+    },
+    {
+      "output": "Apply complete! Resources: 0 added, 0 changed, 0 destroyed.",
+      "result": false,
+      "script": "terraform apply",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "terraform_no_command"
+}

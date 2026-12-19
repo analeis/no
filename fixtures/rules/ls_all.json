@@ -1,0 +1,32 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "ls -A empty_dir",
+      "script": "ls empty_dir",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "ls -A",
+      "script": "ls",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "ls",
+      "shell": "Generic"
+    },
+    {
+      "output": "file.py\n",
+      "result": false,
+      "script": "ls",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "ls_all"
+}

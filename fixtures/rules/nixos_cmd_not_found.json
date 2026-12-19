@@ -1,0 +1,38 @@
+{
+  "get_new_command": [
+    {
+      "output": "nix-env -iA nixos.vim",
+      "result": "nix-env -iA nixos.vim && vim",
+      "script": "vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "nix-env -iA nixos.pacman",
+      "result": "nix-env -iA nixos.pacman && pacman",
+      "script": "pacman",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "nix-env -iA nixos.vim",
+      "result": true,
+      "script": "vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "nixos_cmd_not_found"
+}

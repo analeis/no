@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "php -S localhost:8000",
+      "script": "php -s localhost:8000",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "php -t pub -S 0.0.0.0:8080",
+      "script": "php -t pub -s 0.0.0.0:8080",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "php -s localhost:8000",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "php -t pub -s 0.0.0.0:8080",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "php -S localhost:8000",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "vim php -s",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "php_s"
+}

@@ -1,0 +1,97 @@
+{
+  "get_new_command": [
+    {
+      "output": "tsuru: \"log\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n\tapp-log\n\tlogin\n\tlogout\n",
+      "result": [
+        "tsuru login",
+        "tsuru logout",
+        "tsuru app-log"
+      ],
+      "script": "tsuru log",
+      "shell": "Generic"
+    },
+    {
+      "output": "tsuru: \"app-l\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n\tapp-list\n\tapp-log\n",
+      "result": [
+        "tsuru app-log",
+        "tsuru app-list"
+      ],
+      "script": "tsuru app-l",
+      "shell": "Generic"
+    },
+    {
+      "output": "tsuru: \"user-list\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n\tteam-user-list\n",
+      "result": [
+        "tsuru team-user-list"
+      ],
+      "script": "tsuru user-list",
+      "shell": "Generic"
+    },
+    {
+      "output": "tsuru: \"targetlist\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n\ttarget-list\n",
+      "result": [
+        "tsuru target-list"
+      ],
+      "script": "tsuru targetlist",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "tsuru: \"tchururu\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n\tapp-log\n\tlogin\n\tlogout\n",
+      "result": true,
+      "script": "tsuru log",
+      "shell": "Generic"
+    },
+    {
+      "output": "tsuru: \"tchururu\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n\tapp-list\n\tapp-log\n",
+      "result": true,
+      "script": "tsuru app-l",
+      "shell": "Generic"
+    },
+    {
+      "output": "tsuru: \"tchururu\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n\tteam-user-list\n",
+      "result": true,
+      "script": "tsuru user-list",
+      "shell": "Generic"
+    },
+    {
+      "output": "tsuru: \"tchururu\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n\ttarget-list\n",
+      "result": true,
+      "script": "tsuru targetlist",
+      "shell": "Generic"
+    },
+    {
+      "output": "tsuru: \"tchururu\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n",
+      "result": false,
+      "script": "tsuru tchururu",
+      "shell": "Generic"
+    },
+    {
+      "output": "tsuru version 0.16.0.",
+      "result": false,
+      "script": "tsuru version",
+      "shell": "Generic"
+    },
+    {
+      "output": "tsuru version 0.16.0.\n\nUsage: tsuru command [args]\n",
+      "result": false,
+      "script": "tsuru help",
+      "shell": "Generic"
+    },
+    {
+      "output": "- java\n- logstashgiro\n- newnode\n- nodejs\n- php\n- python\n- python3\n- ruby\n- ruby20\n- static\n",
+      "result": false,
+      "script": "tsuru platform-list",
+      "shell": "Generic"
+    },
+    {
+      "output": "Error: App thefuck not found.",
+      "result": false,
+      "script": "tsuru env-get",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "tsuru_not_command"
+}

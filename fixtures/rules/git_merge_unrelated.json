@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "fatal: refusing to merge unrelated histories",
+      "result": "git merge local --allow-unrelated-histories",
+      "script": "git merge local",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: refusing to merge unrelated histories",
+      "result": "git merge -m \"test\" local --allow-unrelated-histories",
+      "script": "git merge -m \"test\" local",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: refusing to merge unrelated histories",
+      "result": "git merge -m \"test local\" local --allow-unrelated-histories",
+      "script": "git merge -m \"test local\" local",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "fatal: refusing to merge unrelated histories",
+      "result": true,
+      "script": "git merge test",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git merge master",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: refusing to merge unrelated histories",
+      "result": false,
+      "script": "ls",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_merge_unrelated"
+}

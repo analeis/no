@@ -1,0 +1,56 @@
+{
+  "get_new_command": [
+    {
+      "output": "cp: directory foo does not exist\n",
+      "result": "mkdir -p bar/ && cp foo bar/",
+      "script": "cp foo bar/",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": "mkdir -p bar/ && mv foo bar/",
+      "script": "mv foo bar/",
+      "shell": "Generic"
+    },
+    {
+      "output": "cp: directory foo does not exist\n",
+      "result": "mkdir -p bar/baz/ && cp foo bar/baz/",
+      "script": "cp foo bar/baz/",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "cp: directory foo does not exist\n",
+      "result": true,
+      "script": "cp",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": true,
+      "script": "mv",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "cp",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "mv",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": false,
+      "script": "ls",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "cp_create_destination"
+}

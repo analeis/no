@@ -1,0 +1,74 @@
+{
+  "get_new_command": [
+    {
+      "output": "usage: git bisect [help|start|bad|good|new|old|terms|skip|next|reset|visualize|replay|log|run]",
+      "result": [
+        "git bisect good",
+        "git bisect old",
+        "git bisect log"
+      ],
+      "script": "git bisect goood",
+      "shell": "Generic"
+    },
+    {
+      "output": "usage: git bisect [help|start|bad|good|new|old|terms|skip|next|reset|visualize|replay|log|run]",
+      "result": [
+        "git bisect start",
+        "git bisect terms",
+        "git bisect reset"
+      ],
+      "script": "git bisect strt",
+      "shell": "Generic"
+    },
+    {
+      "output": "usage: git bisect [help|start|bad|good|new|old|terms|skip|next|reset|visualize|replay|log|run]",
+      "result": [
+        "git bisect reset",
+        "git bisect next",
+        "git bisect start"
+      ],
+      "script": "git bisect rset",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "usage: git bisect [help|start|bad|good|new|old|terms|skip|next|reset|visualize|replay|log|run]",
+      "result": true,
+      "script": "git bisect strt",
+      "shell": "Generic"
+    },
+    {
+      "output": "usage: git bisect [help|start|bad|good|new|old|terms|skip|next|reset|visualize|replay|log|run]",
+      "result": true,
+      "script": "git bisect rset",
+      "shell": "Generic"
+    },
+    {
+      "output": "usage: git bisect [help|start|bad|good|new|old|terms|skip|next|reset|visualize|replay|log|run]",
+      "result": true,
+      "script": "git bisect goood",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git bisect",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git bisect start",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git bisect good",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_bisect_usage"
+}

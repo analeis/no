@@ -1,0 +1,86 @@
+{
+  "get_new_command": [
+    {
+      "output": "$: command not found",
+      "result": "cd newdir",
+      "script": "$ cd newdir",
+      "shell": "Generic"
+    },
+    {
+      "output": "$: command not found",
+      "result": "cd newdir",
+      "script": "$ $ cd newdir",
+      "shell": "Generic"
+    },
+    {
+      "output": "$: command not found",
+      "result": "python3 -m virtualenv env",
+      "script": "$ python3 -m virtualenv env",
+      "shell": "Generic"
+    },
+    {
+      "output": "$: command not found",
+      "result": "python3 -m virtualenv env",
+      "script": " $ $ $ python3 -m virtualenv env",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "$: command not found",
+      "result": true,
+      "script": "$ cd newdir",
+      "shell": "Generic"
+    },
+    {
+      "output": "$: command not found",
+      "result": true,
+      "script": " $ cd newdir",
+      "shell": "Generic"
+    },
+    {
+      "output": "$: command not found",
+      "result": true,
+      "script": "$ $ cd newdir",
+      "shell": "Generic"
+    },
+    {
+      "output": "$: command not found",
+      "result": true,
+      "script": " $ $ cd newdir",
+      "shell": "Generic"
+    },
+    {
+      "output": "$: command not found",
+      "result": false,
+      "script": "$",
+      "shell": "Generic"
+    },
+    {
+      "output": "$: command not found",
+      "result": false,
+      "script": " $",
+      "shell": "Generic"
+    },
+    {
+      "output": "127: command not found",
+      "result": false,
+      "script": "$?",
+      "shell": "Generic"
+    },
+    {
+      "output": "127: command not found",
+      "result": false,
+      "script": " $?",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "remove_shell_prompt_literal"
+}

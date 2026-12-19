@@ -1,0 +1,96 @@
+{
+  "get_new_command": [
+    {
+      "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'assembler' is ambiguous in root project 'org.rerenderer_example.snake'. Candidates are: 'assembleRelease', 'assembleReleaseUnitTest'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+      "result": [
+        "./gradlew assemble",
+        "./gradlew assembleDebug",
+        "./gradlew assembleRelease"
+      ],
+      "script": "./gradlew assembler",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'instardebug' not found in root project 'org.rerenderer_example.snake'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+      "result": [
+        "./gradlew installDebug",
+        "./gradlew uninstallDebug",
+        "./gradlew lintDebug"
+      ],
+      "script": "./gradlew instardebug",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'assembler' is ambiguous in root project 'org.rerenderer_example.snake'. Candidates are: 'assembleRelease', 'assembleReleaseUnitTest'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+      "result": [
+        "gradle assemble",
+        "gradle assembleDebug",
+        "gradle assembleRelease"
+      ],
+      "script": "gradle assembler",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'instardebug' not found in root project 'org.rerenderer_example.snake'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+      "result": [
+        "gradle installDebug",
+        "gradle uninstallDebug",
+        "gradle lintDebug"
+      ],
+      "script": "gradle instardebug",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'assembler' is ambiguous in root project 'org.rerenderer_example.snake'. Candidates are: 'assembleRelease', 'assembleReleaseUnitTest'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+      "result": true,
+      "script": "./gradlew assembler",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'instar' not found in root project 'org.rerenderer_example.snake'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+      "result": true,
+      "script": "./gradlew instar",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'assembler' is ambiguous in root project 'org.rerenderer_example.snake'. Candidates are: 'assembleRelease', 'assembleReleaseUnitTest'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+      "result": true,
+      "script": "gradle assembler",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'instar' not found in root project 'org.rerenderer_example.snake'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+      "result": true,
+      "script": "gradle instar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "./gradlew assemble",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "gradle assemble",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'assembler' is ambiguous in root project 'org.rerenderer_example.snake'. Candidates are: 'assembleRelease', 'assembleReleaseUnitTest'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+      "result": false,
+      "script": "npm assembler",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'instar' not found in root project 'org.rerenderer_example.snake'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+      "result": false,
+      "script": "npm instar",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "gradle_no_task"
+}

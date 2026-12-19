@@ -1,0 +1,83 @@
+{
+  "get_new_command": [
+    {
+      "output": "error: target not found: llc",
+      "result": [
+        "yay -S extra/llvm",
+        "yay -S extra/llvm35"
+      ],
+      "script": "yay -S llc",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: target not found: llc",
+      "result": [
+        "pikaur -S extra/llvm",
+        "pikaur -S extra/llvm35"
+      ],
+      "script": "pikaur -S llc",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: target not found: llc",
+      "result": [
+        "yaourt -S extra/llvm",
+        "yaourt -S extra/llvm35"
+      ],
+      "script": "yaourt -S llc",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: target not found: llc",
+      "result": [
+        "pacman -S extra/llvm",
+        "pacman -S extra/llvm35"
+      ],
+      "script": "pacman -S llc",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: target not found: llc",
+      "result": [
+        "sudo pacman -S extra/llvm",
+        "sudo pacman -S extra/llvm35"
+      ],
+      "script": "sudo pacman -S llc",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "error: target not found: llc",
+      "result": true,
+      "script": "yay -S llc",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: target not found: llc",
+      "result": true,
+      "script": "pikaur -S llc",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: target not found: llc",
+      "result": true,
+      "script": "yaourt -S llc",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: target not found: llc",
+      "result": true,
+      "script": "pacman llc",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: target not found: llc",
+      "result": true,
+      "script": "sudo pacman llc",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "pacman_not_found"
+}

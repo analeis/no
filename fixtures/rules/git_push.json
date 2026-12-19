@@ -1,0 +1,110 @@
+{
+  "get_new_command": [
+    {
+      "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+      "result": "git push --set-upstream origin master",
+      "script": "git push",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+      "result": "git push --set-upstream origin master",
+      "script": "git push master",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+      "result": "git push --set-upstream origin master",
+      "script": "git push -u",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+      "result": "git push --set-upstream origin master",
+      "script": "git push -u origin",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+      "result": "git push --set-upstream origin master",
+      "script": "git push origin",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+      "result": "git push --set-upstream origin master",
+      "script": "git push --set-upstream origin",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+      "result": "git push --set-upstream origin master --quiet",
+      "script": "git push --quiet",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+      "result": "git push --set-upstream origin master --quiet",
+      "script": "git push --quiet origin",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+      "result": "git -c test=test push --set-upstream origin master --quiet",
+      "script": "git -c test=test push --quiet origin",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: The current branch test's has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin test's\n\n",
+      "result": "git push --set-upstream origin test\\'s",
+      "script": "git push",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+      "result": "git push --set-upstream origin master --force",
+      "script": "git push --force",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+      "result": "git push --set-upstream origin master --force-with-lease",
+      "script": "git push --force-with-lease",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+      "result": true,
+      "script": "git push",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+      "result": true,
+      "script": "git push origin",
+      "shell": "Generic"
+    },
+    {
+      "output": "Total 0 (delta 0), reused 0 (delta 0)\nremote:\nremote: Create pull request for feature/set-upstream:\nremote:   https://bitbucket.org/set-upstream\nremote:\nTo git@bitbucket.org:test.git\n   e5e7fbb..700d998  feature/set-upstream -> feature/set-upstream\nBranch feature/set-upstream set up to track remote branch feature/set-upstream from origin.\n",
+      "result": false,
+      "script": "git push origin",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git push master",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+      "result": false,
+      "script": "ls",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_push"
+}

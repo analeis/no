@@ -1,0 +1,80 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "sudo apt-get install vim && vim",
+      "script": "vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "sudo apt-get install imagemagick && convert",
+      "script": "convert",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "sudo apt-get install vim && sudo vim",
+      "script": "sudo vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "sudo apt-get install imagemagick && sudo convert",
+      "script": "sudo convert",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "vim: command not found",
+      "result": true,
+      "script": "vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "vim: command not found",
+      "result": true,
+      "script": "sudo vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "The program 'vim' is currently not installed. You can install it by typing: sudo apt install vim",
+      "result": true,
+      "script": "vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "a_bad_cmd: command not found",
+      "result": false,
+      "script": "a_bad_cmd",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "vim: command not found",
+      "result": false,
+      "script": "vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "vim: command not found",
+      "result": false,
+      "script": "sudo vim",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "apt_get"
+}

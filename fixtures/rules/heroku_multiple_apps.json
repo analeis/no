@@ -1,0 +1,29 @@
+{
+  "get_new_command": [
+    {
+      "output": "\n \u25b8    Multiple apps in git remotes\n \u25b8    Usage: --remote heroku-dev\n \u25b8    or: --app myapp-dev\n \u25b8    Your local git repository has more than 1 app referenced in git remotes.\n \u25b8    Because of this, we can't determine which app you want to run this command against.\n \u25b8    Specify the app you want with --app or --remote.\n \u25b8    Heroku remotes in repo:\n \u25b8    myapp (heroku)\n \u25b8    myapp-dev (heroku-dev)\n \u25b8\n \u25b8    https://devcenter.heroku.com/articles/multiple-environments\n",
+      "result": [
+        "heroku pg --app myapp",
+        "heroku pg --app myapp-dev"
+      ],
+      "script": "heroku pg",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "\n \u25b8    Multiple apps in git remotes\n \u25b8    Usage: --remote heroku-dev\n \u25b8    or: --app myapp-dev\n \u25b8    Your local git repository has more than 1 app referenced in git remotes.\n \u25b8    Because of this, we can't determine which app you want to run this command against.\n \u25b8    Specify the app you want with --app or --remote.\n \u25b8    Heroku remotes in repo:\n \u25b8    myapp (heroku)\n \u25b8    myapp-dev (heroku-dev)\n \u25b8\n \u25b8    https://devcenter.heroku.com/articles/multiple-environments\n",
+      "result": true,
+      "script": "heroku pg",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n=== HEROKU_POSTGRESQL_TEAL_URL, DATABASE_URL\nPlan:                  Hobby-basic\nStatus:                Available\nConnections:           20/20\nPG Version:            9.6.4\nCreated:               2017-01-01 00:00 UTC\nData Size:             99.9 MB\nTables:                99\nRows:                  12345/10000000 (In compliance)\nFork/Follow:           Unsupported\nRollback:              Unsupported\nContinuous Protection: Off\nAdd-on:                postgresql-round-12345\n",
+      "result": false,
+      "script": "heroku pg",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "heroku_multiple_apps"
+}

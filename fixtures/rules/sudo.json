@@ -1,0 +1,116 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "sudo ls",
+      "script": "ls",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "sudo sh -c \"echo a > b\"",
+      "script": "echo a > b",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "sudo sh -c \"echo \\\"a\\\" >> b\"",
+      "script": "echo \"a\" >> b",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "sudo sh -c \"mkdir && touch a\"",
+      "script": "mkdir && touch a",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Permission denied",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "permission denied",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "npm ERR! Error: EACCES, unlink",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "requested operation requires superuser privilege",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "need to be root",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "need root",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "shutdown: NOT super-user",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "Error: This command has to be run with superuser privileges (under the root user on most systems).",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "updatedb: can not open a temporary file for `/var/lib/mlocate/mlocate.db",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "must be root",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "You don't have access to the history DB.",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: [Errno 13] Permission denied: '/usr/local/lib/python2.7/dist-packages/ipaddr.py'",
+      "result": true,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "Permission denied",
+      "result": false,
+      "script": "sudo ls",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "sudo"
+}

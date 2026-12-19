@@ -1,0 +1,50 @@
+{
+  "get_new_command": [
+    {
+      "output": "Error: you're not authenticated or your session has expired.",
+      "result": "tsuru login && tsuru app-shell",
+      "script": "tsuru app-shell",
+      "shell": "Generic"
+    },
+    {
+      "output": "You're not authenticated or your session has expired. Please use \"login\" command for authentication.",
+      "result": "tsuru login && tsuru app-log -f",
+      "script": "tsuru app-log -f",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Error: you're not authenticated or your session has expired.",
+      "result": true,
+      "script": "tsuru app-shell",
+      "shell": "Generic"
+    },
+    {
+      "output": "You're not authenticated or your session has expired. Please use \"login\" command for authentication.",
+      "result": true,
+      "script": "tsuru app-log -f",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "tsuru",
+      "shell": "Generic"
+    },
+    {
+      "output": "Error: unauthorized",
+      "result": false,
+      "script": "tsuru app-restart",
+      "shell": "Generic"
+    },
+    {
+      "output": "Error: unparseable data",
+      "result": false,
+      "script": "tsuru app-log -f",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "tsuru_login"
+}

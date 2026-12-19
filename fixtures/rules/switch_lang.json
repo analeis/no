@@ -1,0 +1,116 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "apt-get install vim",
+      "script": "\u0444\u0437\u0435-\u043f\u0443\u0435 \u0448\u0442\u044b\u0435\u0444\u0434\u0434 \u043c\u0448\u044c",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "ls -la",
+      "script": "\u03bb\u03c3 -\u03bb\u03b1",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "apt-get install vim",
+      "script": "\u05e9\u05e4\u05d0-\u05e2\u05e7\u05d0 \u05df\u05de\u05d3\u05d0\u05e9\u05da\u05da \u05d4\u05df\u05e6",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "ls -la",
+      "script": "\u05da\u05d3 -\u05da\u05e9",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "apt-get install vim",
+      "script": "\u3141\u3154\u3145-\u314e\u3137\u3145 \u3151\u315c\u3134\u3145\u3141\u3163\u3163 \u314d\u3151\u3161",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "ls -la",
+      "script": "\u3163\u3134 -\u3163\u3141",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "patchk",
+      "script": "\u3154\u3141\u3145\u314a\u3157\u314f",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "command not found: \u0444\u0437\u0435-\u043f\u0443\u0435",
+      "result": true,
+      "script": "\u0444\u0437\u0435-\u043f\u0443\u0435",
+      "shell": "Generic"
+    },
+    {
+      "output": "command not found: \u03bb\u03c3",
+      "result": true,
+      "script": "\u03bb\u03c3",
+      "shell": "Generic"
+    },
+    {
+      "output": "command not found: \u05e9\u05e4\u05d0-\u05e2\u05e7\u05d0",
+      "result": true,
+      "script": "\u05e9\u05e4\u05d0-\u05e2\u05e7\u05d0",
+      "shell": "Generic"
+    },
+    {
+      "output": "command not found: \u05da\u05d3",
+      "result": true,
+      "script": "\u05da\u05d3",
+      "shell": "Generic"
+    },
+    {
+      "output": "command not found: \ub140\uc560 \u3163\u3134",
+      "result": true,
+      "script": "\ub140\uc560 \u3163\u3134",
+      "shell": "Generic"
+    },
+    {
+      "output": "command not found: pat-get",
+      "result": false,
+      "script": "pat-get",
+      "shell": "Generic"
+    },
+    {
+      "output": "command not found: ls",
+      "result": false,
+      "script": "ls",
+      "shell": "Generic"
+    },
+    {
+      "output": "command not found: \u0430\u0433\u0441\u043b",
+      "result": false,
+      "script": "\u0430\u0433\u0441\u043b",
+      "shell": "Generic"
+    },
+    {
+      "output": "some info",
+      "result": false,
+      "script": "\u0444\u0437\u0435-\u043f\u0443\u0435",
+      "shell": "Generic"
+    },
+    {
+      "output": "some info",
+      "result": false,
+      "script": "\u05e9\u05e4\u05d0-\u05e2\u05e7\u05d0",
+      "shell": "Generic"
+    },
+    {
+      "output": "some info",
+      "result": false,
+      "script": "\ub140\uc560 \u3163\u3134",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "switch_lang"
+}

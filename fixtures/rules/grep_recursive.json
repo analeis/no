@@ -1,0 +1,38 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "grep -r blah .",
+      "script": "grep blah .",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "grep -r caf\u00e9 .",
+      "script": "grep caf\u00e9 .",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "grep: .: Is a directory",
+      "result": true,
+      "script": "grep blah .",
+      "shell": "Generic"
+    },
+    {
+      "output": "grep: .: Is a directory",
+      "result": true,
+      "script": "grep caf\u00e9 .",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "grep_recursive"
+}

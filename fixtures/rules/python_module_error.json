@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "Traceback (most recent call last):\n  File \"some_script.py\", line 1, in <module>\n    import more_itertools\nModuleNotFoundError: No module named 'more_itertools'",
+      "result": "pip install more_itertools && python some_script.py",
+      "script": "python some_script.py",
+      "shell": "Generic"
+    },
+    {
+      "output": "Traceback (most recent call last):\n  File \"some_other_script.py\", line 1, in <module>\n    import a_module\nModuleNotFoundError: No module named 'a_module'",
+      "result": "pip install a_module && ./some_other_script.py",
+      "script": "./some_other_script.py",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Hello World",
+      "result": false,
+      "script": "python hello_world.py",
+      "shell": "Generic"
+    },
+    {
+      "output": "Traceback (most recent call last):\n  File \"hello_world.py\", line 1, in <module>\n    pritn(\"Hello World\")\nNameError: name 'pritn' is not defined",
+      "result": false,
+      "script": "./hello_world.py",
+      "shell": "Generic"
+    },
+    {
+      "output": "Traceback (most recent call last):\n  File \"some_script.py\", line 1, in <module>\n    import more_itertools\nModuleNotFoundError: No module named 'more_itertools'",
+      "result": true,
+      "script": "python some_script.py",
+      "shell": "Generic"
+    },
+    {
+      "output": "Traceback (most recent call last):\n  File \"some_other_script.py\", line 1, in <module>\n    import a_module\nModuleNotFoundError: No module named 'a_module'",
+      "result": true,
+      "script": "./some_other_script.py",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "python_module_error"
+}

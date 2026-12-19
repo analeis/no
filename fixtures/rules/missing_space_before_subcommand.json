@@ -1,0 +1,68 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "git branch",
+      "script": "gitbranch",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "ls -la",
+      "script": "ls-la",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "npm install webpack",
+      "script": "npminstall webpack",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "watch ls",
+      "script": "watchls",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "gitbranch",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "ls-la",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "npminstall",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "watchls",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git branch",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "vimfile",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "missing_space_before_subcommand"
+}

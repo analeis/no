@@ -1,0 +1,86 @@
+{
+  "get_new_command": [
+    {
+      "output": "VM must be running to open SSH connection. Run `vagrant up`\nto start the virtual machine.",
+      "result": "vagrant up && vagrant ssh",
+      "script": "vagrant ssh",
+      "shell": "Generic"
+    },
+    {
+      "output": "VM must be running to open SSH connection. Run `vagrant up`\nto start the virtual machine.",
+      "result": [
+        "vagrant up devbox && vagrant ssh devbox",
+        "vagrant up && vagrant ssh devbox"
+      ],
+      "script": "vagrant ssh devbox",
+      "shell": "Generic"
+    },
+    {
+      "output": "VM must be created before running this command. Run `vagrant up` first.",
+      "result": "vagrant up && vagrant rdp",
+      "script": "vagrant rdp",
+      "shell": "Generic"
+    },
+    {
+      "output": "VM must be created before running this command. Run `vagrant up` first.",
+      "result": [
+        "vagrant up devbox && vagrant rdp devbox",
+        "vagrant up && vagrant rdp devbox"
+      ],
+      "script": "vagrant rdp devbox",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "VM must be running to open SSH connection. Run `vagrant up`\nto start the virtual machine.",
+      "result": true,
+      "script": "vagrant ssh",
+      "shell": "Generic"
+    },
+    {
+      "output": "VM must be running to open SSH connection. Run `vagrant up`\nto start the virtual machine.",
+      "result": true,
+      "script": "vagrant ssh devbox",
+      "shell": "Generic"
+    },
+    {
+      "output": "VM must be created before running this command. Run `vagrant up` first.",
+      "result": true,
+      "script": "vagrant rdp",
+      "shell": "Generic"
+    },
+    {
+      "output": "VM must be created before running this command. Run `vagrant up` first.",
+      "result": true,
+      "script": "vagrant rdp devbox",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "vagrant ssh",
+      "shell": "Generic"
+    },
+    {
+      "output": "The machine with the name 'jeff' was not found configured for this Vagrant environment.",
+      "result": false,
+      "script": "vagrant ssh jeff",
+      "shell": "Generic"
+    },
+    {
+      "output": "A Vagrant environment or target machine is required to run this command. Run `vagrant init` to create a new Vagrant environment. Or, get an ID of a target machine from `vagrant global-status` to run this command on. A final option is to change to a directory with a Vagrantfile and to try again.",
+      "result": false,
+      "script": "vagrant ssh",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "vagrant_up"
+}

@@ -1,0 +1,50 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "git log",
+      "script": "git-log",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "apt install python",
+      "script": "apt-install python",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "git-log",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "apt-install python",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "ls -la",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git2-make",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "apt-get install python",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "wrong_hyphen_before_subcommand"
+}

@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "grep --help",
+      "script": "grep -h",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "tar --help",
+      "script": "tar -h",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "docker run --help",
+      "script": "docker run -h",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "cut --help",
+      "script": "cut -h",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Try 'grep --help' for more information.",
+      "result": true,
+      "script": "grep -h",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "long_form_help"
+}

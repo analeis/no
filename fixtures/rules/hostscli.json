@@ -1,0 +1,22 @@
+{
+  "get_new_command": [
+    {
+      "output": "\nhostscli.errors.WebsiteImportError:\n\nNo Domain list found for website: a_website_that_does_not_exist\n\nPlease raise a Issue here: https://github.com/dhilipsiva/hostscli/issues/new\nif you think we should add domains for this website.\n\ntype `hostscli websites` to see a list of websites that you can block/unblock\n",
+      "result": [
+        "hostscli websites"
+      ],
+      "script": "hostscli block a_website_that_does_not_exist",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "\nhostscli.errors.WebsiteImportError:\n\nNo Domain list found for website: a_website_that_does_not_exist\n\nPlease raise a Issue here: https://github.com/dhilipsiva/hostscli/issues/new\nif you think we should add domains for this website.\n\ntype `hostscli websites` to see a list of websites that you can block/unblock\n",
+      "result": true,
+      "script": "hostscli block a_website_that_does_not_exist",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "hostscli"
+}

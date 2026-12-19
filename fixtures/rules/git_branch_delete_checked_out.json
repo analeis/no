@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "error: Cannot delete branch 'foo' checked out at '/bar/foo'",
+      "result": "git checkout master && git branch -D foo",
+      "script": "git branch -d foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: Cannot delete branch 'foo' checked out at '/bar/foo'",
+      "result": "git checkout master && git branch -D foo",
+      "script": "git branch -D foo",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "error: Cannot delete branch 'foo' checked out at '/bar/foo'",
+      "result": true,
+      "script": "git branch -d foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: Cannot delete branch 'foo' checked out at '/bar/foo'",
+      "result": true,
+      "script": "git branch -D foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "Deleted branch foo (was a1b2c3d).",
+      "result": false,
+      "script": "git branch -d foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "Deleted branch foo (was a1b2c3d).",
+      "result": false,
+      "script": "git branch -D foo",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_branch_delete_checked_out"
+}

@@ -1,0 +1,38 @@
+{
+  "get_new_command": [
+    {
+      "output": "Uninstalling /usr/local/Cellar/tbb/4.4-20160916... (118 files, 1.9M)\ntbb 4.4-20160526, 4.4-20160722 are still installed.\nRemove all versions with `brew uninstall --force tbb`.\n",
+      "result": "brew uninstall --force tbb",
+      "script": "brew uninstall tbb",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Uninstalling /usr/local/Cellar/tbb/4.4-20160916... (118 files, 1.9M)\ntbb 4.4-20160526, 4.4-20160722 are still installed.\nRemove all versions with `brew uninstall --force tbb`.\n",
+      "result": true,
+      "script": "brew uninstall tbb",
+      "shell": "Generic"
+    },
+    {
+      "output": "Uninstalling /usr/local/Cellar/tbb/4.4-20160916... (118 files, 1.9M)\ntbb 4.4-20160526, 4.4-20160722 are still installed.\nRemove all versions with `brew uninstall --force tbb`.\n",
+      "result": true,
+      "script": "brew rm tbb",
+      "shell": "Generic"
+    },
+    {
+      "output": "Uninstalling /usr/local/Cellar/tbb/4.4-20160916... (118 files, 1.9M)\ntbb 4.4-20160526, 4.4-20160722 are still installed.\nRemove all versions with `brew uninstall --force tbb`.\n",
+      "result": true,
+      "script": "brew remove tbb",
+      "shell": "Generic"
+    },
+    {
+      "output": "Uninstalling /usr/local/Cellar/gnuplot/5.0.4_1... (44 files, 2.3M)\n",
+      "result": false,
+      "script": "brew remove gnuplot",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "brew_uninstall"
+}
