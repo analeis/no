@@ -424,6 +424,7 @@ version = "0.0.0"
 dependencies = [
  "nix",
  "tempfile",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]

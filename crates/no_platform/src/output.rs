@@ -190,9 +190,11 @@ fn default_invocation() -> (&'static str, &'static str) {
 mod tests {
     use std::time::Duration;
 
+    #[cfg(unix)]
+    use super::capture_with_fallback;
     use super::{
-        CommandPolicy, OutputChain, OutputRequest, OutputSource, Rerun, Timeouts,
-        capture_with_fallback, invocation, is_blocking, is_slow, provided,
+        CommandPolicy, OutputChain, OutputRequest, OutputSource, Rerun, Timeouts, invocation,
+        is_blocking, is_slow, provided,
     };
 
     struct Fixed(Option<&'static str>);
