@@ -44,7 +44,7 @@ pub fn correct(command: &Command, rules: &[RuleDef], context: &Context) -> Vec<C
 mod tests {
     use super::correct;
     use crate::test_support::{TestFiles, TestHistory, TestResolver, TestShell};
-    use crate::{Command, Config, Context, RuleDef};
+    use crate::{Command, Config, Context, Probes, RuleDef};
 
     fn command(script: &str, output: Option<&str>) -> Command {
         Command::new(
@@ -85,10 +85,12 @@ mod tests {
         f(&Context {
             shell: &shell,
             config,
-            resolver: &resolver,
-            aliases: &aliases,
-            history: &history,
-            files: &files,
+            probes: Probes {
+                resolver: &resolver,
+                aliases: &aliases,
+                history: &history,
+                files: &files,
+            },
         })
     }
 
@@ -148,10 +150,12 @@ mod tests {
         let context = Context {
             shell: &shell,
             config: &config,
-            resolver: &resolver,
-            aliases: &aliases,
-            history: &history,
-            files: &files,
+            probes: Probes {
+                resolver: &resolver,
+                aliases: &aliases,
+                history: &history,
+                files: &files,
+            },
         };
         let rules = [rule("first", 1000, false, first)];
         let corrections = correct(&command("x", None), &rules, &context);

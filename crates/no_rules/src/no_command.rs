@@ -10,7 +10,7 @@ fn matches(command: &Command, context: &Context) -> bool {
     let Some(first) = command.first_part() else {
         return false;
     };
-    if context.resolver.resolves(first) {
+    if context.probes.resolver.resolves(first) {
         return false;
     }
 

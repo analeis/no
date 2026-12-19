@@ -1,7 +1,7 @@
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
-use no_core::{Command, Config, Context, Files, History, Resolver, Shell};
+use no_core::{Command, Config, Context, Files, History, Probes, Resolver, Shell};
 use no_shells::bash::Bash;
 
 pub fn command(script: &str, output: &str) -> Command {
@@ -83,9 +83,11 @@ pub fn context_with<R>(setup: &TestContext, f: impl FnOnce(&Context) -> R) -> R 
     f(&Context {
         shell: &shell,
         config: &config,
-        resolver: &resolver,
-        aliases: &aliases,
-        history: &history,
-        files: &setup.files,
+        probes: Probes {
+            resolver: &resolver,
+            aliases: &aliases,
+            history: &history,
+            files: &setup.files,
+        },
     })
 }

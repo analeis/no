@@ -66,7 +66,9 @@ fn corrections(command: &Command, context: &Context) -> Vec<String> {
     paths
         .into_iter()
         .map(|(path, _)| path)
-        .filter(|path| path.ends_with(destination) && context.files.exists(&expanduser(path)))
+        .filter(|path| {
+            path.ends_with(destination) && context.probes.files.exists(&expanduser(path))
+        })
         .map(|path| replace_argument(&command.script, destination, &path))
         .collect()
 }

@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 
-use no_core::{Command, Config, Context, Files, History, Resolver, RuleDef, Shell};
+use no_core::{Command, Config, Context, Files, History, Probes, Resolver, RuleDef, Shell};
 use no_shells::bash::Bash;
 use serde::Deserialize;
 use serde_json::Value;
@@ -115,10 +115,12 @@ fn replays_the_reference_fixtures() {
     let context = Context {
         shell: &shell,
         config: &config,
-        resolver: &resolver,
-        aliases: &aliases,
-        history: &history,
-        files: &files,
+        probes: Probes {
+            resolver: &resolver,
+            aliases: &aliases,
+            history: &history,
+            files: &files,
+        },
     };
 
     let mut checked = 0;

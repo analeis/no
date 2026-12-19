@@ -8,7 +8,7 @@ use std::process::ExitCode;
 use std::time::Duration;
 
 use clap::Parser;
-use no_core::{Command, Config, Context, Correction, Shell};
+use no_core::{Command, Config, Context, Correction, Probes, Shell};
 use no_shells::detect;
 
 use crate::args::{Cli, Mode, command_line};
@@ -111,10 +111,12 @@ fn collect_corrections(
     let context = Context {
         shell,
         config,
-        resolver: &resolver,
-        aliases: &aliases,
-        history: &history,
-        files: &files,
+        probes: Probes {
+            resolver: &resolver,
+            aliases: &aliases,
+            history: &history,
+            files: &files,
+        },
     };
     no_core::pipeline::correct(&command, no_rules::rules(), &context)
 }
