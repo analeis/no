@@ -95,13 +95,13 @@ jobs:
         shell: bash
         run: |
           name="no-${GITHUB_REF_NAME}-${{ matrix.slug }}"
-          mkdir -p "dist/$name"
-          cp "target/${{ matrix.target }}/release/${{ matrix.binary }}" "dist/$name/"
-          cp README.md LICENSE "dist/$name/"
+          mkdir -p "staging/$name" dist
+          cp "target/${{ matrix.target }}/release/${{ matrix.binary }}" "staging/$name/"
+          cp README.md LICENSE "staging/$name/"
           if [ "${{ matrix.archive }}" = "zip" ]; then
-            7z a "dist/$name.zip" "./dist/$name/*"
+            7z a "dist/$name.zip" "./staging/$name/*"
           else
-            tar -czf "dist/$name.tar.gz" -C dist "$name"
+            tar -czf "dist/$name.tar.gz" -C staging "$name"
           fi
       - uses: actions/upload-artifact@v7
         with:
@@ -122,7 +122,7 @@ jobs:
           path: dist
           merge-multiple: true
       - name: Write the checksums
-        run: cd dist && sha256sum ./* > SHA256SUMS
+        run: cd dist && sha256sum ./*.tar.gz ./*.zip > SHA256SUMS
       - name: Extract the release notes
         run: |
           awk '/^## / { count++ } count == 1' CHANGELOG.md > notes.md
