@@ -1,7 +1,7 @@
 use std::sync::LazyLock;
 
 use no_core::{Command, Context, RuleDef};
-use regex::Regex;
+use regex_lite::Regex;
 
 use crate::git::git_support;
 use crate::support::{get_all_matched_commands, replace_command};

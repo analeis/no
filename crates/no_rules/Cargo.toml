@@ -12,7 +12,7 @@ workspace = true
 
 [dependencies]
 no_core.workspace = true
-regex.workspace = true
+regex-lite.workspace = true
 
 [dev-dependencies]
 no_shells.workspace = true
