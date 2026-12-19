@@ -338,7 +338,7 @@ dependencies = [
 
 [[package]]
 name = "no_cli"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "assert_cmd",
  "clap",
@@ -355,7 +355,7 @@ dependencies = [
 
 [[package]]
 name = "no_core"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "serde",
  "thiserror",
@@ -364,7 +364,7 @@ dependencies = [
 
 [[package]]
 name = "no_platform"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "nix",
  "windows-sys 0.101.0",
@@ -372,7 +372,7 @@ dependencies = [
 
 [[package]]
 name = "no_rules"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "no_core",
  "no_shells",
@@ -381,7 +381,7 @@ dependencies = [
 
 [[package]]
 name = "no_shells"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "no_core",
  "shell-words",
