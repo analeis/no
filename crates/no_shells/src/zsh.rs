@@ -23,13 +23,19 @@ impl Shell for Zsh {
         format!("{left} && {right}")
     }
 
-    fn init_script(&self, binary: &str, alias: &str) -> String {
+    fn init_script(&self, binary: &str, alias: &str, alter_history: bool) -> String {
+        let history = if alter_history {
+            "print -s \"$no_cmd\""
+        } else {
+            ""
+        };
         render(
             INIT,
             &[
                 ("binary", binary),
                 ("alias", alias),
                 ("placeholder", crate::ARGUMENT_PLACEHOLDER),
+                ("history", history),
             ],
         )
     }
@@ -55,11 +61,16 @@ mod tests {
 
     #[test]
     fn init_script_updates_history_with_print() {
-        let script = shell().init_script("no", "f");
+        let script = shell().init_script("no", "f", true);
         assert!(script.contains("command no"));
         assert!(script.contains("NO_ALIAS=f"));
         assert!(script.contains("print -s"));
         assert!(script.contains("unset NO_ERROR_MSG"));
+    }
+
+    #[test]
+    fn init_script_can_skip_history() {
+        assert!(!shell().init_script("no", "f", false).contains("print -s"));
     }
 
     #[test]

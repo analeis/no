@@ -23,13 +23,19 @@ impl Shell for Bash {
         format!("{left} && {right}")
     }
 
-    fn init_script(&self, binary: &str, alias: &str) -> String {
+    fn init_script(&self, binary: &str, alias: &str, alter_history: bool) -> String {
+        let history = if alter_history {
+            "history -s \"$no_cmd\""
+        } else {
+            ""
+        };
         render(
             INIT,
             &[
                 ("binary", binary),
                 ("alias", alias),
                 ("placeholder", crate::ARGUMENT_PLACEHOLDER),
+                ("history", history),
             ],
         )
     }
@@ -60,11 +66,17 @@ mod tests {
 
     #[test]
     fn init_script_calls_the_binary_and_sets_the_alias() {
-        let script = shell().init_script("no", "f");
+        let script = shell().init_script("no", "f", true);
         assert!(script.contains("command no"));
         assert!(script.contains("NO_ALIAS=f"));
         assert!(script.contains("NO_ARGUMENT_PLACEHOLDER"));
         assert!(script.contains("unset NO_ERROR_MSG"));
+        assert!(script.contains("history -s"));
+    }
+
+    #[test]
+    fn init_script_can_skip_history() {
+        assert!(!shell().init_script("no", "f", false).contains("history -s"));
     }
 
     #[test]
