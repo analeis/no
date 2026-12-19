@@ -19,7 +19,7 @@ impl Shell for TestShell {
         format!("{left} && {right}")
     }
 
-    fn init_script(&self, _binary: &str, _alias: &str) -> String {
+    fn init_script(&self, _binary: &str, _alias: &str, _alter_history: bool) -> String {
         String::new()
     }
 

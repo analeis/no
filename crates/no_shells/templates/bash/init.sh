@@ -5,6 +5,6 @@ no () {
     unset NO_ERROR_MSG
     if [ -n "$no_cmd" ]; then
         eval "$no_cmd"
-        history -s "$no_cmd"
+        {{history}}
     fi
 }

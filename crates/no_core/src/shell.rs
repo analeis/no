@@ -19,7 +19,7 @@ pub trait Shell: Send + Sync {
     fn and(&self, left: &str, right: &str) -> String;
 
     /// The shell function that runs `no` and evaluates its output.
-    fn init_script(&self, binary: &str, alias: &str) -> String;
+    fn init_script(&self, binary: &str, alias: &str, alter_history: bool) -> String;
 
     /// The binding that corrects the command in the prompt buffer.
     fn inline_script(&self, binary: &str) -> String;

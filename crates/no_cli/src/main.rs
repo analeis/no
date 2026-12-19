@@ -24,10 +24,14 @@ fn main() -> ExitCode {
 }
 
 fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
+    let config = Config::load(config_path().as_deref())?;
     let shell = detect();
 
     if let Some(name) = &cli.alias {
-        print!("{}", shell.init_script("no", name));
+        print!(
+            "{}",
+            shell.init_script("no", name, config.general.alter_history)
+        );
         if cli.inline {
             print!("{}", shell.inline_script("no"));
         }
@@ -39,7 +43,6 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
         return Ok(ExitCode::from(2));
     }
 
-    let config = Config::load(config_path().as_deref())?;
     let Some(script) = raw_command(cli) else {
         eprintln!("no: no command to fix");
         return Ok(ExitCode::from(1));
