@@ -1,4 +1,4 @@
-name: guard main
+name: Guard main
 
 on:
   workflow_run:
