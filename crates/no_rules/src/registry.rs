@@ -4,9 +4,10 @@ use crate::{
     apt_get_search, cd_cs, cd_mkdir, cd_parent, docker_login, dry, fix_alt_space, git_branch_list,
     git_clone_git_clone, git_commit_amend, git_commit_reset, git_diff_staged, git_main_master,
     git_merge_unrelated, git_not_command, git_push, git_remote_delete, git_rm_recursive,
-    git_two_dashes, go_run, grep_recursive, has_exists_script, ls_lah, man_no_space, mkdir_p,
-    python_command, python_execute, remove_shell_prompt_literal, remove_trailing_cedilla, rm_dir,
-    sl_ls, sudo, terraform_init, touch, vagrant_up,
+    git_two_dashes, go_run, grep_recursive, has_exists_script, history, ls_lah, man_no_space,
+    mkdir_p, no_command, path_from_history, python_command, python_execute,
+    remove_shell_prompt_literal, remove_trailing_cedilla, rm_dir, sl_ls, sudo, terraform_init,
+    touch, vagrant_up,
 };
 
 static RULES: &[RuleDef] = &[
@@ -32,9 +33,12 @@ static RULES: &[RuleDef] = &[
     go_run::RULE,
     grep_recursive::RULE,
     has_exists_script::RULE,
+    history::RULE,
     ls_lah::RULE,
     man_no_space::RULE,
     mkdir_p::RULE,
+    no_command::RULE,
+    path_from_history::RULE,
     python_command::RULE,
     python_execute::RULE,
     remove_shell_prompt_literal::RULE,

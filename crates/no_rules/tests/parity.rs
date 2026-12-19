@@ -64,7 +64,12 @@ fn fixtures() -> PathBuf {
 
 /// Rules whose reference tests mock the environment, so the recorded results
 /// cannot be replayed deterministically. See `docs/PARITY.md`.
-const ENVIRONMENT_DEPENDENT: &[&str] = &["has_exists_script"];
+const ENVIRONMENT_DEPENDENT: &[&str] = &[
+    "has_exists_script",
+    "history",
+    "no_command",
+    "path_from_history",
+];
 
 fn find(name: &str) -> Option<&'static RuleDef> {
     no_rules::rules().iter().find(|rule| rule.name == name)
