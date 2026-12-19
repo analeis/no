@@ -16,3 +16,5 @@ regex-lite.workspace = true
 
 [dev-dependencies]
 no_shells.workspace = true
+serde.workspace = true
+serde_json.workspace = true
