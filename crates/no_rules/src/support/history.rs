@@ -3,8 +3,8 @@ use no_core::{Command, Context};
 /// Every command name the shell can run: executables plus aliases.
 #[must_use]
 pub fn get_all_executables(context: &Context) -> Vec<String> {
-    let mut executables: Vec<String> = context.resolver.executables().to_vec();
-    executables.extend(context.aliases.keys().cloned());
+    let mut executables: Vec<String> = context.probes.resolver.executables().to_vec();
+    executables.extend(context.probes.aliases.keys().cloned());
     executables
 }
 
@@ -14,7 +14,7 @@ pub fn get_valid_history_without_current(command: &Command, context: &Context) -
     let alias = std::env::var("NO_ALIAS").unwrap_or_else(|_| String::from("no"));
     let executables = get_all_executables(context);
     let builtins = context.shell.builtins();
-    let history = context.history.lines();
+    let history = context.probes.history.lines();
 
     let mut valid = Vec::new();
     let mut previous: Option<&str> = None;

@@ -43,7 +43,7 @@ fn corrections(command: &Command, context: &Context) -> Vec<String> {
         components.remove(0);
         PathBuf::from(std::path::MAIN_SEPARATOR.to_string())
     } else {
-        context.files.current_dir()
+        context.probes.files.current_dir()
     };
 
     for directory in components {
@@ -58,7 +58,7 @@ fn corrections(command: &Command, context: &Context) -> Vec<String> {
             _ => {}
         }
 
-        let children = sub_dirs(context.files, &cwd);
+        let children = sub_dirs(context.probes.files, &cwd);
         let best = get_close_matches(
             directory,
             &children,

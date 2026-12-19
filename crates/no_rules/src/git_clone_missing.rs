@@ -7,7 +7,7 @@ fn matches(command: &Command, context: &Context) -> bool {
         return false;
     }
     let part = &command.parts[0];
-    if context.resolver.resolves(part) {
+    if context.probes.resolver.resolves(part) {
         return false;
     }
 

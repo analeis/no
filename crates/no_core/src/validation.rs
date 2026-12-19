@@ -16,12 +16,12 @@ pub fn is_valid(correction: &str, context: &Context) -> bool {
     };
 
     if executable.contains('/') || executable.contains('\\') {
-        return context.files.exists(Path::new(executable));
+        return context.probes.files.exists(Path::new(executable));
     }
 
-    context.resolver.resolves(executable)
+    context.probes.resolver.resolves(executable)
         || context.shell.builtins().contains(&executable)
-        || context.aliases.contains_key(executable)
+        || context.probes.aliases.contains_key(executable)
 }
 
 fn first_executable(parts: &[String]) -> Option<&str> {
@@ -59,7 +59,7 @@ mod tests {
 
     use super::is_valid;
     use crate::test_support::{TestFiles, TestHistory, TestResolver, TestShell};
-    use crate::{Config, Context};
+    use crate::{Config, Context, Probes};
 
     fn check(correction: &str, executables: &[&'static str], aliases: &[&str]) -> bool {
         let shell = TestShell;
@@ -76,10 +76,12 @@ mod tests {
         let context = Context {
             shell: &shell,
             config: &config,
-            resolver: &resolver,
-            aliases: &aliases,
-            history: &history,
-            files: &files,
+            probes: Probes {
+                resolver: &resolver,
+                aliases: &aliases,
+                history: &history,
+                files: &files,
+            },
         };
         is_valid(correction, &context)
     }
