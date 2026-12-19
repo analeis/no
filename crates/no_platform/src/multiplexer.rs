@@ -1,6 +1,5 @@
 use std::collections::HashMap;
-use std::process::Command;
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use crate::output::{OutputRequest, OutputSource};
 
@@ -59,11 +58,9 @@ fn pane_text(multiplexer: Multiplexer) -> Option<String> {
 }
 
 fn run(program: &str, args: &[&str]) -> Option<String> {
-    let output = Command::new(program).args(args).output().ok()?;
-    output
-        .status
-        .success()
-        .then(|| String::from_utf8_lossy(&output.stdout).into_owned())
+    crate::capture(program, args, Duration::from_secs(1))
+        .ok()
+        .flatten()
 }
 
 /// Extracts the output that follows the last run of `script` in the pane.
