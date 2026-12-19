@@ -18,7 +18,14 @@ rust-version = "1.85"
 
 [workspace.dependencies]
 assert_cmd = "2"
-clap = { version = "4", features = ["derive"] }
+clap = { version = "4", default-features = false, features = [
+    "std",
+    "derive",
+    "help",
+    "usage",
+    "error-context",
+    "suggestions",
+] }
 crossterm = "0.29"
 dirs = "7"
 nix = "0.32"
