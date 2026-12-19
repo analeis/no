@@ -1,0 +1,38 @@
+{
+  "get_new_command": [
+    {
+      "output": "Warning: thefuck 9.9 is already installed and up-to-date\nTo reinstall 9.9, run `brew reinstall thefuck`",
+      "result": "brew reinstall foo",
+      "script": "brew install foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "Warning: thefuck 9.9 is already installed and up-to-date\nTo reinstall 9.9, run `brew reinstall thefuck`",
+      "result": "brew reinstall bar zap",
+      "script": "brew install bar zap",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Warning: thefuck 9.9 is already installed and up-to-date\nTo reinstall 9.9, run `brew reinstall thefuck`",
+      "result": true,
+      "script": "brew install thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew reinstall thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew install foo",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "brew_reinstall"
+}

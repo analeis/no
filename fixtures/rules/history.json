@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "ls cat",
+      "script": "ls cet",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "diff x",
+      "script": "daff x",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "ls cet",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "daff x",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "apt-get",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "nocommand y",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "history"
+}

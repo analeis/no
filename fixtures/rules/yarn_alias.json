@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "error Did you mean `yarn remove`?",
+      "result": "yarn remove",
+      "script": "yarn rm",
+      "shell": "Generic"
+    },
+    {
+      "output": "error Command \"etil\" not found. Did you mean \"etl\"?",
+      "result": "yarn etl",
+      "script": "yarn etil",
+      "shell": "Generic"
+    },
+    {
+      "output": "error Did you mean `yarn list`?",
+      "result": "yarn list",
+      "script": "yarn ls",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "error Did you mean `yarn remove`?",
+      "result": true,
+      "script": "yarn rm",
+      "shell": "Generic"
+    },
+    {
+      "output": "error Command \"etil\" not found. Did you mean \"etl\"?",
+      "result": true,
+      "script": "yarn etil",
+      "shell": "Generic"
+    },
+    {
+      "output": "error Did you mean `yarn list`?",
+      "result": true,
+      "script": "yarn ls",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "yarn_alias"
+}

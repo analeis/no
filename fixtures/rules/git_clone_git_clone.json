@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "\nfatal: Too many arguments.\n\nusage: git clone [<options>] [--] <repo> [<dir>]\n",
+      "result": "git clone foo",
+      "script": "git clone git clone foo",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "\nfatal: Too many arguments.\n\nusage: git clone [<options>] [--] <repo> [<dir>]\n",
+      "result": true,
+      "script": "git clone git clone foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git branch",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git clone foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nfatal: Too many arguments.\n\nusage: git clone [<options>] [--] <repo> [<dir>]\n",
+      "result": false,
+      "script": "git clone foo bar baz",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_clone_git_clone"
+}

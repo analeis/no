@@ -1,0 +1,50 @@
+{
+  "get_new_command": [
+    {
+      "output": "error `install` has been replaced with `add` to add new dependencies. Run \"yarn add redux\" instead.",
+      "result": "yarn add redux",
+      "script": "yarn install redux",
+      "shell": "Generic"
+    },
+    {
+      "output": "error `install` has been replaced with `add` to add new dependencies. Run \"yarn add moment\" instead.",
+      "result": "yarn add moment",
+      "script": "yarn install moment",
+      "shell": "Generic"
+    },
+    {
+      "output": "error `install` has been replaced with `add` to add new dependencies. Run \"yarn add lodash\" instead.",
+      "result": "yarn add lodash",
+      "script": "yarn install lodash",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "error `install` has been replaced with `add` to add new dependencies. Run \"yarn add redux\" instead.",
+      "result": true,
+      "script": "yarn install redux",
+      "shell": "Generic"
+    },
+    {
+      "output": "error `install` has been replaced with `add` to add new dependencies. Run \"yarn add moment\" instead.",
+      "result": true,
+      "script": "yarn install moment",
+      "shell": "Generic"
+    },
+    {
+      "output": "error `install` has been replaced with `add` to add new dependencies. Run \"yarn add lodash\" instead.",
+      "result": true,
+      "script": "yarn install lodash",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "yarn install",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "yarn_command_replaced"
+}

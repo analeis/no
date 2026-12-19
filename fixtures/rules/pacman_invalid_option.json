@@ -1,0 +1,194 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "pacman -Sv meat",
+      "script": "pacman -sv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "pacman -Uv meat",
+      "script": "pacman -uv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "pacman -Rv meat",
+      "script": "pacman -rv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "pacman -Qv meat",
+      "script": "pacman -qv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "pacman -Fv meat",
+      "script": "pacman -fv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "pacman -Dv meat",
+      "script": "pacman -dv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "pacman -Vv meat",
+      "script": "pacman -vv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "pacman -Tv meat",
+      "script": "pacman -tv meat",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "community/shared_meataxe 1.0-3\n    A set of programs for working with matrix representations over finite fields\n",
+      "result": false,
+      "script": "pacman -Ss meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "community/shared_meataxe 1.0-3\n    A set of programs for working with matrix representations over finite fields\n",
+      "result": false,
+      "script": "pacman -Us meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "community/shared_meataxe 1.0-3\n    A set of programs for working with matrix representations over finite fields\n",
+      "result": false,
+      "script": "pacman -Rs meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "community/shared_meataxe 1.0-3\n    A set of programs for working with matrix representations over finite fields\n",
+      "result": false,
+      "script": "pacman -Qs meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "community/shared_meataxe 1.0-3\n    A set of programs for working with matrix representations over finite fields\n",
+      "result": false,
+      "script": "pacman -Fs meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "community/shared_meataxe 1.0-3\n    A set of programs for working with matrix representations over finite fields\n",
+      "result": false,
+      "script": "pacman -Ds meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "community/shared_meataxe 1.0-3\n    A set of programs for working with matrix representations over finite fields\n",
+      "result": false,
+      "script": "pacman -Vs meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "community/shared_meataxe 1.0-3\n    A set of programs for working with matrix representations over finite fields\n",
+      "result": false,
+      "script": "pacman -Ts meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: invalid option '-",
+      "result": false,
+      "script": "pacman -av meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: invalid option '-",
+      "result": false,
+      "script": "pacman -zv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: invalid option '-",
+      "result": false,
+      "script": "pacman -xv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: invalid option '-",
+      "result": false,
+      "script": "pacman -cv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: invalid option '-",
+      "result": false,
+      "script": "pacman -bv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: invalid option '-",
+      "result": false,
+      "script": "pacman -nv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: invalid option '-",
+      "result": false,
+      "script": "pacman -mv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: invalid option '-",
+      "result": true,
+      "script": "pacman -sv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: invalid option '-",
+      "result": true,
+      "script": "pacman -uv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: invalid option '-",
+      "result": true,
+      "script": "pacman -rv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: invalid option '-",
+      "result": true,
+      "script": "pacman -qv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: invalid option '-",
+      "result": true,
+      "script": "pacman -fv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: invalid option '-",
+      "result": true,
+      "script": "pacman -dv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: invalid option '-",
+      "result": true,
+      "script": "pacman -vv meat",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: invalid option '-",
+      "result": true,
+      "script": "pacman -tv meat",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "pacman_invalid_option"
+}

@@ -1,0 +1,440 @@
+{
+  "get_new_command": [
+    {
+      "output": "No such file or directory",
+      "result": "git clone https://github.com/nvbn/thefuck.git",
+      "script": "https://github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": "git clone https://github.com/nvbn/thefuck",
+      "script": "https://github.com/nvbn/thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": "git clone http://github.com/nvbn/thefuck.git",
+      "script": "http://github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": "git clone git@github.com:nvbn/thefuck.git",
+      "script": "git@github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": "git clone git@github.com:nvbn/thefuck",
+      "script": "git@github.com:nvbn/thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": "git clone ssh://git@github.com:nvbn/thefuck.git",
+      "script": "ssh://git@github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": "git clone https://github.com/nvbn/thefuck.git",
+      "script": "https://github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": "git clone https://github.com/nvbn/thefuck",
+      "script": "https://github.com/nvbn/thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": "git clone http://github.com/nvbn/thefuck.git",
+      "script": "http://github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": "git clone git@github.com:nvbn/thefuck.git",
+      "script": "git@github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": "git clone git@github.com:nvbn/thefuck",
+      "script": "git@github.com:nvbn/thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": "git clone ssh://git@github.com:nvbn/thefuck.git",
+      "script": "ssh://git@github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": "git clone https://github.com/nvbn/thefuck.git",
+      "script": "https://github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": "git clone https://github.com/nvbn/thefuck",
+      "script": "https://github.com/nvbn/thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": "git clone http://github.com/nvbn/thefuck.git",
+      "script": "http://github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": "git clone git@github.com:nvbn/thefuck.git",
+      "script": "git@github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": "git clone git@github.com:nvbn/thefuck",
+      "script": "git@github.com:nvbn/thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": "git clone ssh://git@github.com:nvbn/thefuck.git",
+      "script": "ssh://git@github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "No such file or directory",
+      "result": true,
+      "script": "https://github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": true,
+      "script": "https://github.com/nvbn/thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": true,
+      "script": "http://github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": true,
+      "script": "git@github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": true,
+      "script": "git@github.com:nvbn/thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": true,
+      "script": "ssh://git@github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": true,
+      "script": "https://github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": true,
+      "script": "https://github.com/nvbn/thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": true,
+      "script": "http://github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": true,
+      "script": "git@github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": true,
+      "script": "git@github.com:nvbn/thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": true,
+      "script": "ssh://git@github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": true,
+      "script": "https://github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": true,
+      "script": "https://github.com/nvbn/thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": true,
+      "script": "http://github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": true,
+      "script": "git@github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": true,
+      "script": "git@github.com:nvbn/thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": true,
+      "script": "ssh://git@github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": false,
+      "script": "notacommand",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": false,
+      "script": "ssh git@github.com:nvbn/thefrick.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": false,
+      "script": "git clone foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": false,
+      "script": "git clone https://github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": false,
+      "script": "github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": false,
+      "script": "github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": false,
+      "script": "git clone git clone ssh://git@github.com:nvbn/thefrick.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "No such file or directory",
+      "result": false,
+      "script": "https:/github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": false,
+      "script": "notacommand",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": false,
+      "script": "ssh git@github.com:nvbn/thefrick.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": false,
+      "script": "git clone foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": false,
+      "script": "git clone https://github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": false,
+      "script": "github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": false,
+      "script": "github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": false,
+      "script": "git clone git clone ssh://git@github.com:nvbn/thefrick.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "not found",
+      "result": false,
+      "script": "https:/github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": false,
+      "script": "notacommand",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": false,
+      "script": "ssh git@github.com:nvbn/thefrick.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": false,
+      "script": "git clone foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": false,
+      "script": "git clone https://github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": false,
+      "script": "github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": false,
+      "script": "github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": false,
+      "script": "git clone git clone ssh://git@github.com:nvbn/thefrick.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "is not recognised as",
+      "result": false,
+      "script": "https:/github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "some other output",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "some other output",
+      "result": false,
+      "script": "notacommand",
+      "shell": "Generic"
+    },
+    {
+      "output": "some other output",
+      "result": false,
+      "script": "ssh git@github.com:nvbn/thefrick.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "some other output",
+      "result": false,
+      "script": "git clone foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "some other output",
+      "result": false,
+      "script": "git clone https://github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "some other output",
+      "result": false,
+      "script": "github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "some other output",
+      "result": false,
+      "script": "github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "some other output",
+      "result": false,
+      "script": "git clone git clone ssh://git@github.com:nvbn/thefrick.git",
+      "shell": "Generic"
+    },
+    {
+      "output": "some other output",
+      "result": false,
+      "script": "https:/github.com/nvbn/thefuck.git",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_clone_missing"
+}

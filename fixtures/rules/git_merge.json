@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "merge: local - not something we can merge\n\nDid you mean this?\n\tremote/local",
+      "result": "git merge remote/local",
+      "script": "git merge local",
+      "shell": "Generic"
+    },
+    {
+      "output": "merge: local - not something we can merge\n\nDid you mean this?\n\tremote/local",
+      "result": "git merge -m \"test\" remote/local",
+      "script": "git merge -m \"test\" local",
+      "shell": "Generic"
+    },
+    {
+      "output": "merge: local - not something we can merge\n\nDid you mean this?\n\tremote/local",
+      "result": "git merge -m \"test local\" remote/local",
+      "script": "git merge -m \"test local\" local",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "merge: local - not something we can merge\n\nDid you mean this?\n\tremote/local",
+      "result": true,
+      "script": "git merge test",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git merge master",
+      "shell": "Generic"
+    },
+    {
+      "output": "merge: local - not something we can merge\n\nDid you mean this?\n\tremote/local",
+      "result": false,
+      "script": "ls",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_merge"
+}

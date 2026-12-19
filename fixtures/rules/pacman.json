@@ -1,0 +1,86 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": [
+        "None -S extra/gvim && vim",
+        "None -S extra/gvim-python3 && vim",
+        "None -S extra/vim && vim",
+        "None -S extra/vim-minimal && vim",
+        "None -S extra/vim-python3 && vim"
+      ],
+      "script": "vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": [
+        "None -S extra/gvim && sudo vim",
+        "None -S extra/gvim-python3 && sudo vim",
+        "None -S extra/vim && sudo vim",
+        "None -S extra/vim-minimal && sudo vim",
+        "None -S extra/vim-python3 && sudo vim"
+      ],
+      "script": "sudo vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": [
+        "None -S extra/imagemagick && convert"
+      ],
+      "script": "convert",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": [
+        "None -S core/sudo && sudo"
+      ],
+      "script": "sudo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": [
+        "None -S extra/imagemagick && sudo convert"
+      ],
+      "script": "sudo convert",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "vim: command not found",
+      "result": true,
+      "script": "vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "sudo: vim: command not found",
+      "result": true,
+      "script": "sudo vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "sudo vim",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "pacman"
+}

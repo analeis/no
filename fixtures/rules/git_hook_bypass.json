@@ -1,0 +1,86 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "git am --no-verify",
+      "script": "git am",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "git commit --no-verify",
+      "script": "git commit",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "git commit --no-verify -m 'foo bar'",
+      "script": "git commit -m 'foo bar'",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "git push --no-verify",
+      "script": "git push",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "git push --no-verify -p",
+      "script": "git push -p",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "git am",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "git commit",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "git commit -m 'foo bar'",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "git push",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "git push -u foo bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git add foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git status",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git diff foo bar",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_hook_bypass"
+}

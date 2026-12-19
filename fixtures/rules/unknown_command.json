@@ -1,0 +1,82 @@
+{
+  "get_new_command": [
+    {
+      "output": "ls: Unknown command\nDid you mean -ls?  This command begins with a dash.",
+      "result": [
+        "hdfs dfs -ls"
+      ],
+      "script": "hdfs dfs ls",
+      "shell": "Generic"
+    },
+    {
+      "output": "rm: Unknown command\nDid you mean -rm?  This command begins with a dash.",
+      "result": [
+        "hdfs dfs -rm /foo/bar"
+      ],
+      "script": "hdfs dfs rm /foo/bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "ls: Unknown command\nDid you mean -ls?  This command begins with a dash.",
+      "result": [
+        "./bin/hdfs dfs -ls -R /foo/bar"
+      ],
+      "script": "./bin/hdfs dfs ls -R /foo/bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "ls: Unknown command\nDid you mean -ls?  This command begins with a dash.",
+      "result": [
+        "./bin/hdfs dfs -Dtest=fred -ls -R /foo/bar"
+      ],
+      "script": "./bin/hdfs dfs -Dtest=fred ls -R /foo/bar",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "ls: Unknown command\nDid you mean -ls?  This command begins with a dash.",
+      "result": true,
+      "script": "./bin/hdfs dfs ls",
+      "shell": "Generic"
+    },
+    {
+      "output": "ls: Unknown command\nDid you mean -ls?  This command begins with a dash.",
+      "result": true,
+      "script": "hdfs dfs ls",
+      "shell": "Generic"
+    },
+    {
+      "output": "ls: Unknown command\nDid you mean -ls?  This command begins with a dash.",
+      "result": true,
+      "script": "hdfs dfs ls /foo/bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "./bin/hdfs dfs -ls",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "./bin/hdfs dfs -ls /foo/bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "hdfs dfs -ls -R /foo/bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "unknown_command"
+}

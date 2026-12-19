@@ -1,0 +1,68 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "apt-cache search foo",
+      "script": "apt-get search foo",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "apt-get search foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "apt-cache search foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "aptitude search foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "apt search foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "apt-get install foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "apt-get source foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "apt-get clean",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "apt-get remove",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "apt-get update",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "apt_get_search"
+}

@@ -1,0 +1,35 @@
+{
+  "get_new_command": [
+    {
+      "output": "[00:41:11] Using gulpfile gulpfile.js\n[00:41:11] Task 'srve' is not in your gulpfile\n[00:41:11] Please check the documentation for proper gulpfile formatting\n",
+      "result": [
+        "gulp serve",
+        "gulp default"
+      ],
+      "script": "gulp srve",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "[00:41:11] Using gulpfile gulpfile.js\n[00:41:11] Task 'srve' is not in your gulpfile\n[00:41:11] Please check the documentation for proper gulpfile formatting\n",
+      "result": true,
+      "script": "gulp srve",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "gulp serve",
+      "shell": "Generic"
+    },
+    {
+      "output": "[00:41:11] Using gulpfile gulpfile.js\n[00:41:11] Task 'srve' is not in your gulpfile\n[00:41:11] Please check the documentation for proper gulpfile formatting\n",
+      "result": false,
+      "script": "cat srve",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "gulp_not_task"
+}

@@ -1,0 +1,128 @@
+{
+  "get_new_command": [
+    {
+      "output": "fatal: A branch named 'bar' already exists.",
+      "result": "git branch -D 0a && git branch -a",
+      "script": "git branch 0a",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: A branch named 'bar' already exists.",
+      "result": "git branch -D 0v && git branch -v",
+      "script": "git branch 0v",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: A branch named 'bar' already exists.",
+      "result": "git branch -D 0d && git branch -d foo",
+      "script": "git branch 0d foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: A branch named 'bar' already exists.",
+      "result": "git branch -D 0D && git branch -D foo",
+      "script": "git branch 0D foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: A branch named 'bar' already exists.",
+      "result": "git branch -D 0l && git branch -l 'maint-*'",
+      "script": "git branch 0l 'maint-*'",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: A branch named 'bar' already exists.",
+      "result": "git branch -D 0u && git branch -u upstream",
+      "script": "git branch 0u upstream",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: Not a valid object name: 'bar'.",
+      "result": "git branch -l 'maint-*'",
+      "script": "git branch 0l 'maint-*'",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: Not a valid object name: 'bar'.",
+      "result": "git branch -u upstream",
+      "script": "git branch 0u upstream",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "fatal: A branch named 'bar' already exists.",
+      "result": true,
+      "script": "git branch 0a",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: A branch named 'bar' already exists.",
+      "result": true,
+      "script": "git branch 0d",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: A branch named 'bar' already exists.",
+      "result": true,
+      "script": "git branch 0f",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: A branch named 'bar' already exists.",
+      "result": true,
+      "script": "git branch 0r",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: A branch named 'bar' already exists.",
+      "result": true,
+      "script": "git branch 0v",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: A branch named 'bar' already exists.",
+      "result": true,
+      "script": "git branch 0d foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: A branch named 'bar' already exists.",
+      "result": true,
+      "script": "git branch 0D foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git branch -a",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git branch -r",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git branch -v",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git branch -d foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git branch -D foo",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_branch_0flag"
+}

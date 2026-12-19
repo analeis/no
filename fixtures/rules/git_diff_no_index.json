@@ -1,0 +1,38 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "git diff --no-index foo bar",
+      "script": "git diff foo bar",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "git diff foo bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git diff --no-index foo bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git diff foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git diff foo bar baz",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_diff_no_index"
+}

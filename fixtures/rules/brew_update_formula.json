@@ -1,0 +1,38 @@
+{
+  "get_new_command": [
+    {
+      "output": "Error: This command updates brew itself, and does not take formula names.\nUse `brew upgrade thefuck`.",
+      "result": "brew upgrade foo",
+      "script": "brew update foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "Error: This command updates brew itself, and does not take formula names.\nUse `brew upgrade thefuck`.",
+      "result": "brew upgrade bar zap",
+      "script": "brew update bar zap",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Error: This command updates brew itself, and does not take formula names.\nUse `brew upgrade thefuck`.",
+      "result": true,
+      "script": "brew update thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew upgrade foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew update",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "brew_update_formula"
+}

@@ -1,0 +1,32 @@
+{
+  "get_new_command": [
+    {
+      "output": "Error: Could not symlink bin/gcp\nTarget /usr/local/bin/gcp\nalready exists. You may want to remove it:\n  rm '/usr/local/bin/gcp'\n\nTo force the link and overwrite all conflicting files:\n  brew link --overwrite coreutils\n\nTo list all files that would be deleted:\n  brew link --overwrite --dry-run coreutils\n",
+      "result": "brew link --overwrite --dry-run coreutils",
+      "script": "brew link coreutils",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Error: Could not symlink bin/gcp\nTarget /usr/local/bin/gcp\nalready exists. You may want to remove it:\n  rm '/usr/local/bin/gcp'\n\nTo force the link and overwrite all conflicting files:\n  brew link --overwrite coreutils\n\nTo list all files that would be deleted:\n  brew link --overwrite --dry-run coreutils\n",
+      "result": true,
+      "script": "brew link coreutils",
+      "shell": "Generic"
+    },
+    {
+      "output": "Error: Could not symlink bin/gcp\nTarget /usr/local/bin/gcp\nalready exists. You may want to remove it:\n  rm '/usr/local/bin/gcp'\n\nTo force the link and overwrite all conflicting files:\n  brew link --overwrite coreutils\n\nTo list all files that would be deleted:\n  brew link --overwrite --dry-run coreutils\n",
+      "result": true,
+      "script": "brew ln coreutils",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew link coreutils",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "brew_link"
+}

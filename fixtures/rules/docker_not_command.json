@@ -1,0 +1,110 @@
+{
+  "get_new_command": [
+    {
+      "output": "docker: 'pes' is not a docker command.\nSee 'docker --help'.",
+      "result": [
+        "docker ps",
+        "docker push",
+        "docker pause"
+      ],
+      "script": "docker pes",
+      "shell": "Generic"
+    },
+    {
+      "output": "docker: 'tags' is not a docker command.\nSee 'docker --help'.",
+      "result": [
+        "docker tag",
+        "docker stats",
+        "docker images"
+      ],
+      "script": "docker tags",
+      "shell": "Generic"
+    },
+    {
+      "output": "docker: 'swarn' is not a docker command.\nSee 'docker --help'.",
+      "result": [
+        "docker swarm",
+        "docker start",
+        "docker search"
+      ],
+      "script": "docker swarn",
+      "shell": "Generic"
+    },
+    {
+      "output": "docker: 'inage' is not a docker command.\nSee 'docker --help'.",
+      "result": [
+        "docker image",
+        "docker images",
+        "docker rename"
+      ],
+      "script": "docker inage",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nUsage:\tdocker swarm COMMAND\n\nManage Swarm\n\nCommands:\n  ca          Display and rotate the root CA\n  init        Initialize a swarm\n  join        Join a swarm as a node and/or manager\n  join-token  Manage join tokens\n  leave       Leave the swarm\n  unlock      Unlock swarm\n  unlock-key  Manage the unlock key\n  update      Update the swarm\n\nRun 'docker swarm COMMAND --help' for more information on a command.\n",
+      "result": [
+        "docker swarm init",
+        "docker swarm join",
+        "docker swarm join-token"
+      ],
+      "script": "docker swarm int",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nUsage:\tdocker image COMMAND\n\nManage images\n\nCommands:\n  build       Build an image from a Dockerfile\n  history     Show the history of an image\n  import      Import the contents from a tarball to create a filesystem image\n  inspect     Display detailed information on one or more images\n  load        Load an image from a tar archive or STDIN\n  ls          List images\n  prune       Remove unused images\n  pull        Pull an image or a repository from a registry\n  push        Push an image or a repository to a registry\n  rm          Remove one or more images\n  save        Save one or more images to a tar archive (streamed to STDOUT by default)\n  tag         Create a tag TARGET_IMAGE that refers to SOURCE_IMAGE\n\nRun 'docker image COMMAND --help' for more information on a command.\n",
+      "result": [
+        "docker image load",
+        "docker image ls",
+        "docker image tag"
+      ],
+      "script": "docker image la",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "docker: 'pes' is not a docker command.\nSee 'docker --help'.",
+      "result": true,
+      "script": "docker pes",
+      "shell": "Generic"
+    },
+    {
+      "output": "docker: 'swarn' is not a docker command.\nSee 'docker --help'.",
+      "result": true,
+      "script": "docker swarn",
+      "shell": "Generic"
+    },
+    {
+      "output": "docker: 'imge' is not a docker command.\nSee 'docker --help'.",
+      "result": true,
+      "script": "docker imge",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nUsage:\tdocker swarm COMMAND\n\nManage Swarm\n\nCommands:\n  ca          Display and rotate the root CA\n  init        Initialize a swarm\n  join        Join a swarm as a node and/or manager\n  join-token  Manage join tokens\n  leave       Leave the swarm\n  unlock      Unlock swarm\n  unlock-key  Manage the unlock key\n  update      Update the swarm\n\nRun 'docker swarm COMMAND --help' for more information on a command.\n",
+      "result": true,
+      "script": "docker swarm int",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nUsage:\tdocker image COMMAND\n\nManage images\n\nCommands:\n  build       Build an image from a Dockerfile\n  history     Show the history of an image\n  import      Import the contents from a tarball to create a filesystem image\n  inspect     Display detailed information on one or more images\n  load        Load an image from a tar archive or STDIN\n  ls          List images\n  prune       Remove unused images\n  pull        Pull an image or a repository from a registry\n  push        Push an image or a repository to a registry\n  rm          Remove one or more images\n  save        Save one or more images to a tar archive (streamed to STDOUT by default)\n  tag         Create a tag TARGET_IMAGE that refers to SOURCE_IMAGE\n\nRun 'docker image COMMAND --help' for more information on a command.\n",
+      "result": true,
+      "script": "docker image la",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "docker ps",
+      "shell": "Generic"
+    },
+    {
+      "output": "docker: 'pes' is not a docker command.\nSee 'docker --help'.",
+      "result": false,
+      "script": "cat pes",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "docker_not_command"
+}

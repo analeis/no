@@ -1,0 +1,50 @@
+{
+  "get_new_command": [
+    {
+      "output": "error: Cannot pull with rebase: You have unstaged changes.",
+      "result": "git stash && git pull && git stash pop",
+      "script": "git pull",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: Cannot pull with rebase: Your index contains uncommitted changes.",
+      "result": "git stash && git pull && git stash pop",
+      "script": "git pull",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "error: Cannot pull with rebase: You have unstaged changes.",
+      "result": true,
+      "script": "git pull",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git pull",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: Cannot pull with rebase: You have unstaged changes.",
+      "result": false,
+      "script": "ls",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: Cannot pull with rebase: Your index contains uncommitted changes.",
+      "result": true,
+      "script": "git pull",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: Cannot pull with rebase: Your index contains uncommitted changes.",
+      "result": false,
+      "script": "ls",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_pull_uncommitted_changes"
+}

@@ -1,0 +1,50 @@
+{
+  "get_new_command": [
+    {
+      "output": "sudo: npm: command not found",
+      "result": "sudo env \"PATH=$PATH\" npm install -g react-native-cli",
+      "script": "sudo npm install -g react-native-cli",
+      "shell": "Generic"
+    },
+    {
+      "output": "sudo: appcfg: command not found",
+      "result": "sudo -u app env \"PATH=$PATH\" appcfg update .",
+      "script": "sudo -u app appcfg update .",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "sudo: npm: command not found",
+      "result": true,
+      "script": "sudo npm install -g react-native-cli",
+      "shell": "Generic"
+    },
+    {
+      "output": "sudo: appcfg: command not found",
+      "result": true,
+      "script": "sudo -u app appcfg update .",
+      "shell": "Generic"
+    },
+    {
+      "output": "sudo: npm: command not found",
+      "result": false,
+      "script": "npm --version",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "sudo npm --version",
+      "shell": "Generic"
+    },
+    {
+      "output": "sudo: npm: command not found",
+      "result": false,
+      "script": "sudo npm --version",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "sudo_command_from_user_path"
+}

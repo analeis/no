@@ -1,0 +1,68 @@
+{
+  "get_new_command": [
+    {
+      "output": "\nTo /tmp/foo\n ! [rejected]        master -> master (non-fast-forward)\n error: failed to push some refs to '/tmp/bar'\n hint: Updates were rejected because the tip of your current branch is behind\n hint: its remote counterpart. Integrate the remote changes (e.g.\n hint: 'git pull ...') before pushing again.\n hint: See the 'Note about fast-forwards' in 'git push --help' for details.\n",
+      "result": "git push --force-with-lease",
+      "script": "git push",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nTo /tmp/foo\n ! [rejected]        master -> master (non-fast-forward)\n error: failed to push some refs to '/tmp/bar'\n hint: Updates were rejected because the tip of your current branch is behind\n hint: its remote counterpart. Integrate the remote changes (e.g.\n hint: 'git pull ...') before pushing again.\n hint: See the 'Note about fast-forwards' in 'git push --help' for details.\n",
+      "result": "git push --force-with-lease nvbn",
+      "script": "git push nvbn",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nTo /tmp/foo\n ! [rejected]        master -> master (non-fast-forward)\n error: failed to push some refs to '/tmp/bar'\n hint: Updates were rejected because the tip of your current branch is behind\n hint: its remote counterpart. Integrate the remote changes (e.g.\n hint: 'git pull ...') before pushing again.\n hint: See the 'Note about fast-forwards' in 'git push --help' for details.\n",
+      "result": "git push --force-with-lease nvbn master",
+      "script": "git push nvbn master",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "\nTo /tmp/foo\n ! [rejected]        master -> master (non-fast-forward)\n error: failed to push some refs to '/tmp/bar'\n hint: Updates were rejected because the tip of your current branch is behind\n hint: its remote counterpart. Integrate the remote changes (e.g.\n hint: 'git pull ...') before pushing again.\n hint: See the 'Note about fast-forwards' in 'git push --help' for details.\n",
+      "result": true,
+      "script": "git push",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nTo /tmp/foo\n ! [rejected]        master -> master (non-fast-forward)\n error: failed to push some refs to '/tmp/bar'\n hint: Updates were rejected because the tip of your current branch is behind\n hint: its remote counterpart. Integrate the remote changes (e.g.\n hint: 'git pull ...') before pushing again.\n hint: See the 'Note about fast-forwards' in 'git push --help' for details.\n",
+      "result": true,
+      "script": "git push nvbn",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nTo /tmp/foo\n ! [rejected]        master -> master (non-fast-forward)\n error: failed to push some refs to '/tmp/bar'\n hint: Updates were rejected because the tip of your current branch is behind\n hint: its remote counterpart. Integrate the remote changes (e.g.\n hint: 'git pull ...') before pushing again.\n hint: See the 'Note about fast-forwards' in 'git push --help' for details.\n",
+      "result": true,
+      "script": "git push nvbn master",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nCounting objects: 3, done.\nDelta compression using up to 4 threads.\nCompressing objects: 100% (2/2), done.\nWriting objects: 100% (3/3), 282 bytes | 0 bytes/s, done.\nTotal 3 (delta 0), reused 0 (delta 0)\nTo /tmp/bar\n   514eed3..f269c79  master -> master\n",
+      "result": false,
+      "script": "git push",
+      "shell": "Generic"
+    },
+    {
+      "output": "Everything up-to-date",
+      "result": false,
+      "script": "git push",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nCounting objects: 3, done.\nDelta compression using up to 4 threads.\nCompressing objects: 100% (2/2), done.\nWriting objects: 100% (3/3), 282 bytes | 0 bytes/s, done.\nTotal 3 (delta 0), reused 0 (delta 0)\nTo /tmp/bar\n   514eed3..f269c79  master -> master\n",
+      "result": false,
+      "script": "git push nvbn",
+      "shell": "Generic"
+    },
+    {
+      "output": "Everything up-to-date",
+      "result": false,
+      "script": "git push nvbn master",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_push_force"
+}

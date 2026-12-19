@@ -1,0 +1,124 @@
+{
+  "get_new_command": [
+    {
+      "output": "Error: Unknown command: inst",
+      "result": [
+        "brew list",
+        "brew install",
+        "brew uninstall"
+      ],
+      "script": "brew inst",
+      "shell": "Generic"
+    },
+    {
+      "output": "Error: Unknown command: instaa",
+      "result": [
+        "brew install",
+        "brew uninstall",
+        "brew list"
+      ],
+      "script": "brew instaa",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Error: Unknown command: inst",
+      "result": true,
+      "script": "brew inst",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew info",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew home",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew options",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew install",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew uninstall",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew search",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew list",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew update",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew upgrade",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew pin",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew unpin",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew doctor",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew create",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew edit",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew cask",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "brew_unknown_command"
+}

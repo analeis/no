@@ -1,0 +1,48 @@
+{
+  "get_new_command": [
+    {
+      "output": "wlan0: error fetching interface information: Device not found",
+      "result": [
+        "ifconfig wlp2s0"
+      ],
+      "script": "ifconfig wlan0",
+      "shell": "Generic"
+    },
+    {
+      "output": "wlan0: error fetching interface information: Device not found",
+      "result": [
+        "ifconfig -s wlp2s0"
+      ],
+      "script": "ifconfig -s wlan0",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "wlan0: error fetching interface information: Device not found",
+      "result": true,
+      "script": "ifconfig wlan0",
+      "shell": "Generic"
+    },
+    {
+      "output": "eth0: error fetching interface information: Device not found",
+      "result": true,
+      "script": "ifconfig -s eth0",
+      "shell": "Generic"
+    },
+    {
+      "output": "wlan0: error fetching interface information: Device not found",
+      "result": false,
+      "script": "config wlan0",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "ifconfig eth0",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "ifconfig_device_not_found"
+}

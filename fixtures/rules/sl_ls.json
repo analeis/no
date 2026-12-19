@@ -1,0 +1,26 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "ls",
+      "script": "sl",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "sl",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "ls",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "sl_ls"
+}

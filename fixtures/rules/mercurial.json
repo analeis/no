@@ -1,0 +1,128 @@
+{
+  "get_new_command": [
+    {
+      "output": "hg: unknown command 'base'\n(did you mean one of blame, phase, rebase?)",
+      "result": "hg rebase",
+      "script": "hg base",
+      "shell": "Generic"
+    },
+    {
+      "output": "hg: unknown command 'branchch'\n(did you mean one of branch, branches?)",
+      "result": "hg branch",
+      "script": "hg branchch",
+      "shell": "Generic"
+    },
+    {
+      "output": "hg: unknown command 'vert'\n(did you mean one of revert?)",
+      "result": "hg revert",
+      "script": "hg vert",
+      "shell": "Generic"
+    },
+    {
+      "output": "hg: command 're' is ambiguous:\n(did you mean one of log?)",
+      "result": "hg log -r tip",
+      "script": "hg lgo -r tip",
+      "shell": "Generic"
+    },
+    {
+      "output": "hg: unknown command 'rerere'\n(did you mean one of revert?)",
+      "result": "hg revert",
+      "script": "hg rerere",
+      "shell": "Generic"
+    },
+    {
+      "output": "hg: command 're' is ambiguous:\n    rebase recover remove rename resolve revert",
+      "result": "hg rebase",
+      "script": "hg re",
+      "shell": "Generic"
+    },
+    {
+      "output": "hg: command 're' is ambiguous:\n    rebase recover remove rename resolve revert",
+      "result": "hg rebase re",
+      "script": "hg re re",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "hg: unknown command 'base'\n(did you mean one of blame, phase, rebase?)",
+      "result": true,
+      "script": "hg base",
+      "shell": "Generic"
+    },
+    {
+      "output": "hg: unknown command 'branchch'\n(did you mean one of branch, branches?)",
+      "result": true,
+      "script": "hg branchch",
+      "shell": "Generic"
+    },
+    {
+      "output": "hg: unknown command 'vert'\n(did you mean one of revert?)",
+      "result": true,
+      "script": "hg vert",
+      "shell": "Generic"
+    },
+    {
+      "output": "hg: command 're' is ambiguous:\n(did you mean one of log?)",
+      "result": true,
+      "script": "hg lgo -r tip",
+      "shell": "Generic"
+    },
+    {
+      "output": "hg: unknown command 'rerere'\n(did you mean one of revert?)",
+      "result": true,
+      "script": "hg rerere",
+      "shell": "Generic"
+    },
+    {
+      "output": "hg: command 're' is ambiguous:\n    rebase recover remove rename resolve revert",
+      "result": true,
+      "script": "hg re",
+      "shell": "Generic"
+    },
+    {
+      "output": "hg: command 're' is ambiguous:\n    rebase recover remove rename resolve revert",
+      "result": true,
+      "script": "hg re re",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nMercurial Distributed SCM\n\nbasic commands:",
+      "result": false,
+      "script": "hg",
+      "shell": "Generic"
+    },
+    {
+      "output": "hg: unknown command 'asdf'\nMercurial Distributed SCM\n\nbasic commands:",
+      "result": false,
+      "script": "hg asdf",
+      "shell": "Generic"
+    },
+    {
+      "output": "hg: unknown command 'qwer'\nMercurial Distributed SCM\n\nbasic commands:",
+      "result": false,
+      "script": "hg qwer",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nabort: no repository found in './thefuck' (.hg not found)!",
+      "result": false,
+      "script": "hg me",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nabort: no repository found in './thefuck' (.hg not found)!",
+      "result": false,
+      "script": "hg reb",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nabort: no repository found in './thefuck' (.hg not found)!",
+      "result": false,
+      "script": "hg co",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "mercurial"
+}

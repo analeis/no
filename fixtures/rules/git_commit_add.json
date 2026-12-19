@@ -1,0 +1,62 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": [
+        "git commit -a",
+        "git commit -p"
+      ],
+      "script": "git commit",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": [
+        "git commit -a -m \"foo\"",
+        "git commit -p -m \"foo\""
+      ],
+      "script": "git commit -m \"foo\"",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "no changes added to commit",
+      "result": true,
+      "script": "git commit -m \"test\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "no changes added to commit",
+      "result": true,
+      "script": "git commit",
+      "shell": "Generic"
+    },
+    {
+      "output": " 1 file changed, 15 insertions(+), 14 deletions(-)",
+      "result": false,
+      "script": "git commit -m \"test\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git branch foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git checkout feature/test_commit",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git push",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_commit_add"
+}

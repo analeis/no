@@ -1,0 +1,52 @@
+{
+  "get_new_command": [
+    {
+      "output": "\nERROR:  While executing gem ... (Gem::CommandLineError)\n    Unknown command isntall\n",
+      "result": [
+        "gem install jekyll",
+        "gem stale jekyll",
+        "gem uninstall jekyll"
+      ],
+      "script": "gem isntall jekyll",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nERROR:  While executing gem ... (Gem::CommandLineError)\n    Unknown command last\n",
+      "result": [
+        "gem list --local",
+        "gem located --local",
+        "gem stale --local"
+      ],
+      "script": "gem last --local",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "\nERROR:  While executing gem ... (Gem::CommandLineError)\n    Unknown command isntall\n",
+      "result": true,
+      "script": "gem isntall jekyll",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nERROR:  While executing gem ... (Gem::CommandLineError)\n    Unknown command last\n",
+      "result": true,
+      "script": "gem last --local",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "gem install jekyll",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nERROR:  While executing gem ... (Gem::CommandLineError)\n    Unknown command log\n",
+      "result": false,
+      "script": "git log",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "gem_unknown_command"
+}

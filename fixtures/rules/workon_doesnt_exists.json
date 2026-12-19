@@ -1,0 +1,72 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": [
+        "workon thefuck",
+        "workon code_view",
+        "mkvirtualenv tehfuck"
+      ],
+      "script": "workon tehfuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": [
+        "workon code_view",
+        "workon thefuck",
+        "mkvirtualenv code-view"
+      ],
+      "script": "workon code-view",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": [
+        "mkvirtualenv zzzz"
+      ],
+      "script": "workon zzzz",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "workon tehfuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "workon code-view",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "workon new-env",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "workon thefuck",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "workon code_view",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "work on tehfuck",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "workon_doesnt_exists"
+}

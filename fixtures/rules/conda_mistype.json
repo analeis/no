@@ -1,0 +1,28 @@
+{
+  "get_new_command": [
+    {
+      "output": "\n\nCommandNotFoundError: No command 'conda lst'.\nDid you mean 'conda list'?\n\n    ",
+      "result": [
+        "conda list"
+      ],
+      "script": "conda lst",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "\n\nCommandNotFoundError: No command 'conda lst'.\nDid you mean 'conda list'?\n\n    ",
+      "result": true,
+      "script": "conda lst",
+      "shell": "Generic"
+    },
+    {
+      "output": "bash: codna: command not found",
+      "result": false,
+      "script": "codna list",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "conda_mistype"
+}

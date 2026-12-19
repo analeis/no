@@ -1,0 +1,38 @@
+{
+  "get_new_command": [
+    {
+      "output": "sshfs: OsxfuseRequirement unsatisfied!\n\nYou can install with Homebrew-Cask:\n  brew cask install osxfuse\n\nYou can download from:\n  https://osxfuse.github.io/\nError: An unsatisfied requirement failed this build.",
+      "result": "brew cask install osxfuse && brew install sshfs",
+      "script": "brew install sshfs",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "sshfs: OsxfuseRequirement unsatisfied!\n\nYou can install with Homebrew-Cask:\n  brew cask install osxfuse\n\nYou can download from:\n  https://osxfuse.github.io/\nError: An unsatisfied requirement failed this build.",
+      "result": true,
+      "script": "brew install sshfs",
+      "shell": "Generic"
+    },
+    {
+      "output": "sshfs: OsxfuseRequirement unsatisfied!\n\nYou can install with Homebrew-Cask:\n  brew cask install osxfuse\n\nYou can download from:\n  https://osxfuse.github.io/\nError: An unsatisfied requirement failed this build.",
+      "result": false,
+      "script": "brew link sshfs",
+      "shell": "Generic"
+    },
+    {
+      "output": "sshfs: OsxfuseRequirement unsatisfied!\n\nYou can install with Homebrew-Cask:\n  brew cask install osxfuse\n\nYou can download from:\n  https://osxfuse.github.io/\nError: An unsatisfied requirement failed this build.",
+      "result": false,
+      "script": "cat output",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "brew install sshfs",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "brew_cask_dependency"
+}

@@ -1,0 +1,56 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "./gradlew assemble",
+      "script": "gradle assemble",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "./gradlew --help",
+      "script": "gradle --help",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "./gradlew build -c",
+      "script": "gradle build -c",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "gradle: not found",
+      "result": true,
+      "script": "gradle tasks",
+      "shell": "Generic"
+    },
+    {
+      "output": "gradle: not found",
+      "result": true,
+      "script": "gradle build",
+      "shell": "Generic"
+    },
+    {
+      "output": "gradle: not found",
+      "result": false,
+      "script": "gradle tasks",
+      "shell": "Generic"
+    },
+    {
+      "output": "command not found",
+      "result": false,
+      "script": "gradle tasks",
+      "shell": "Generic"
+    },
+    {
+      "output": "npm: not found",
+      "result": false,
+      "script": "npm tasks",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "gradle_wrapper"
+}

@@ -1,0 +1,59 @@
+{
+  "get_new_command": [
+    {
+      "output": "git: 'brnch' is not a git command. See 'git --help'.\n\nThe most similar command is\nbranch\n",
+      "result": [
+        "git branch"
+      ],
+      "script": "git brnch",
+      "shell": "Generic"
+    },
+    {
+      "output": "git: 'st' is not a git command. See 'git --help'.\n\nThe most similar commands are\nstatus\nreset\nstage\nstash\nstats\n",
+      "result": [
+        "git stats",
+        "git stash",
+        "git stage"
+      ],
+      "script": "git st",
+      "shell": "Generic"
+    },
+    {
+      "output": "git: 'tags' is not a git command. See 'git --help'.\n\nThe most similar commands are\n\tstage\n\ttag\n",
+      "result": [
+        "git tag",
+        "git stage"
+      ],
+      "script": "git tags",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "git: 'brnch' is not a git command. See 'git --help'.\n\nThe most similar command is\nbranch\n",
+      "result": true,
+      "script": "git brnch",
+      "shell": "Generic"
+    },
+    {
+      "output": "git: 'st' is not a git command. See 'git --help'.\n\nThe most similar commands are\nstatus\nreset\nstage\nstash\nstats\n",
+      "result": true,
+      "script": "git st",
+      "shell": "Generic"
+    },
+    {
+      "output": "git: 'brnch' is not a git command. See 'git --help'.\n\nThe most similar command is\nbranch\n",
+      "result": false,
+      "script": "ls brnch",
+      "shell": "Generic"
+    },
+    {
+      "output": "* master",
+      "result": false,
+      "script": "git branch",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_not_command"
+}

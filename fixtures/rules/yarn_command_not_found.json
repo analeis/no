@@ -1,0 +1,42 @@
+{
+  "get_new_command": [
+    {
+      "output": "\nerror Command \"whyy\" not found.\n",
+      "result": [
+        "yarn why webpack",
+        "yarn owner webpack",
+        "yarn check webpack"
+      ],
+      "script": "yarn whyy webpack",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nerror Command \"require\" not found.\n",
+      "result": "yarn add lodash",
+      "script": "yarn require lodash",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "\nerror Command \"whyy\" not found.\n",
+      "result": true,
+      "script": "yarn whyy webpack",
+      "shell": "Generic"
+    },
+    {
+      "output": "\nerror Command \"nuild\" not found.\n",
+      "result": false,
+      "script": "npm nuild",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "yarn install",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "yarn_command_not_found"
+}

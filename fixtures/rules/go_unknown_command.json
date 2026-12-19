@@ -1,0 +1,26 @@
+{
+  "get_new_command": [
+    {
+      "output": "go bulid: unknown command\nRun 'go help' for usage.",
+      "result": "go build",
+      "script": "go bulid",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "go bulid: unknown command\nRun 'go help' for usage.",
+      "result": true,
+      "script": "go bulid",
+      "shell": "Generic"
+    },
+    {
+      "output": "go run: no go files listed",
+      "result": false,
+      "script": "go run",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "go_unknown_command"
+}

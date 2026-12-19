@@ -1,0 +1,26 @@
+{
+  "get_new_command": [
+    {
+      "output": "ERR: Bad regex! pcre_compile() failed at position 1: missing )\nIf you meant to search for a literal string, run ag with -Q\n",
+      "result": "ag -Q \\(",
+      "script": "ag \\(",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "ERR: Bad regex! pcre_compile() failed at position 1: missing )\nIf you meant to search for a literal string, run ag with -Q\n",
+      "result": true,
+      "script": "ag \\(",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "ag foo",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "ag_literal"
+}

@@ -1,0 +1,104 @@
+{
+  "get_new_command": [
+    {
+      "output": "error: did you mean `--patch` (with two dashes ?)",
+      "result": "git add --patch",
+      "script": "git add -patch",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: did you mean `--patch` (with two dashes ?)",
+      "result": "git checkout --patch",
+      "script": "git checkout -patch",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: did you mean `--bare` (with two dashes ?)",
+      "result": "git init --bare",
+      "script": "git init -bare",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: did you mean `--amend` (with two dashes ?)",
+      "result": "git commit --amend",
+      "script": "git commit -amend",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: did you mean `--tags` (with two dashes ?)",
+      "result": "git push --tags",
+      "script": "git push -tags",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: did you mean `--continue` (with two dashes ?)",
+      "result": "git rebase --continue",
+      "script": "git rebase -continue",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "error: did you mean `--patch` (with two dashes ?)",
+      "result": true,
+      "script": "git add -patch",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: did you mean `--patch` (with two dashes ?)",
+      "result": true,
+      "script": "git checkout -patch",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: did you mean `--amend` (with two dashes ?)",
+      "result": true,
+      "script": "git commit -amend",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: did you mean `--tags` (with two dashes ?)",
+      "result": true,
+      "script": "git push -tags",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: did you mean `--continue` (with two dashes ?)",
+      "result": true,
+      "script": "git rebase -continue",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git add --patch",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git checkout --patch",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git commit --amend",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git push --tags",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git rebase --continue",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_two_dashes"
+}

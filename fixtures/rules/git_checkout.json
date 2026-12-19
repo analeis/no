@@ -1,0 +1,71 @@
+{
+  "get_new_command": [
+    {
+      "output": "error: pathspec 'unknown' did not match any file(s) known to git.",
+      "result": [
+        "git checkout -b unknown"
+      ],
+      "script": "git checkout unknown",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: pathspec 'unknown' did not match any file(s) known to git.",
+      "result": [
+        "git branch unknown && git commit unknown"
+      ],
+      "script": "git commit unknown",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: pathspec 'tst-rdm-brnch-123' did not match any file(s) known to git.",
+      "result": [
+        "git checkout test-random-branch-123",
+        "git checkout -b tst-rdm-brnch-123"
+      ],
+      "script": "git checkout tst-rdm-brnch-123",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: pathspec 'tst-rdm-brnch-123' did not match any file(s) known to git.",
+      "result": [
+        "git commit test-random-branch-123"
+      ],
+      "script": "git commit tst-rdm-brnch-123",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "error: pathspec 'unknown' did not match any file(s) known to git.",
+      "result": true,
+      "script": "git checkout unknown",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: pathspec 'unknown' did not match any file(s) known to git.",
+      "result": true,
+      "script": "git commit unknown",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: pathspec 'unknown' did not match any file(s) known to git.\nDid you forget to 'git add'?'",
+      "result": false,
+      "script": "git submodule update unknown",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git checkout known",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git commit known",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_checkout"
+}

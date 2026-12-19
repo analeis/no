@@ -1,0 +1,86 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "ln -s barDir barLink",
+      "script": "ln barDir barLink",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "sudo ln -s barDir barLink",
+      "script": "sudo ln barDir barLink",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "sudo ln -s -nbi a b",
+      "script": "sudo ln -nbi a b",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "ln -s -nbi a b && ls",
+      "script": "ln -nbi a b && ls",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "ln -s a ln",
+      "script": "ln a ln",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "sudo ln -s a ln",
+      "script": "sudo ln a ln",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "ln: \u2018barDir\u2019: hard link not allowed for directory",
+      "result": true,
+      "script": "ln barDir barLink",
+      "shell": "Generic"
+    },
+    {
+      "output": "ln: \u2018a\u2019: hard link not allowed for directory",
+      "result": true,
+      "script": "sudo ln a b",
+      "shell": "Generic"
+    },
+    {
+      "output": "ln: \u2018a\u2019: hard link not allowed for directory",
+      "result": true,
+      "script": "sudo ln -nbi a b",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "",
+      "shell": "Generic"
+    },
+    {
+      "output": "... hard link",
+      "result": false,
+      "script": "ln a b",
+      "shell": "Generic"
+    },
+    {
+      "output": "... hard link",
+      "result": false,
+      "script": "sudo ln a b",
+      "shell": "Generic"
+    },
+    {
+      "output": "hard link not allowed for directory",
+      "result": false,
+      "script": "a b",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "ln_no_hard_link"
+}

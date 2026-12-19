@@ -1,0 +1,92 @@
+{
+  "get_new_command": [
+    {
+      "output": "fatal: bad flag '-p' used after filename",
+      "result": "git log -p README.md",
+      "script": "git log README.md -p",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: bad flag '-p' used after filename",
+      "result": "git log -p README.md CONTRIBUTING.md",
+      "script": "git log README.md -p CONTRIBUTING.md",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: bad flag '--name-only' used after filename",
+      "result": "git log -p --name-only README.md",
+      "script": "git log -p README.md --name-only",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: option '-p' must come before non-option arguments",
+      "result": "git log -p README.md",
+      "script": "git log README.md -p",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: option '-p' must come before non-option arguments",
+      "result": "git log -p README.md CONTRIBUTING.md",
+      "script": "git log README.md -p CONTRIBUTING.md",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: option '--name-only' must come before non-option arguments",
+      "result": "git log -p --name-only README.md",
+      "script": "git log -p README.md --name-only",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "fatal: bad flag '-p' used after filename",
+      "result": true,
+      "script": "git log README.md -p",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: bad flag '-p' used after filename",
+      "result": true,
+      "script": "git log README.md -p CONTRIBUTING.md",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: bad flag '--name-only' used after filename",
+      "result": true,
+      "script": "git log -p README.md --name-only",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: option '-p' must come before non-option arguments",
+      "result": true,
+      "script": "git log README.md -p",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: option '-p' must come before non-option arguments",
+      "result": true,
+      "script": "git log README.md -p CONTRIBUTING.md",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: option '--name-only' must come before non-option arguments",
+      "result": true,
+      "script": "git log -p README.md --name-only",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git log README.md",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git log -p README.md",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_flag_after_filename"
+}

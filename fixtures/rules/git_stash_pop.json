@@ -1,0 +1,26 @@
+{
+  "get_new_command": [
+    {
+      "output": "error: Your local changes to the following files would be overwritten by merge:",
+      "result": "git add --update && git stash pop && git reset .",
+      "script": "git stash pop",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "error: Your local changes to the following files would be overwritten by merge:",
+      "result": true,
+      "script": "git stash pop",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git stash",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_stash_pop"
+}

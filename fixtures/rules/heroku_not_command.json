@@ -1,0 +1,26 @@
+{
+  "get_new_command": [
+    {
+      "output": "\n \u25b8    log is not a heroku command.\n \u25b8    Perhaps you meant logs?\n \u25b8    Run heroku _ to run heroku logs.\n \u25b8    Run heroku help for a list of available commands.",
+      "result": "heroku logs",
+      "script": "heroku log",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "\n \u25b8    log is not a heroku command.\n \u25b8    Perhaps you meant logs?\n \u25b8    Run heroku _ to run heroku logs.\n \u25b8    Run heroku help for a list of available commands.",
+      "result": true,
+      "script": "heroku log",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n \u25b8    log is not a heroku command.\n \u25b8    Perhaps you meant logs?\n \u25b8    Run heroku _ to run heroku logs.\n \u25b8    Run heroku help for a list of available commands.",
+      "result": false,
+      "script": "cat log",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "heroku_not_command"
+}

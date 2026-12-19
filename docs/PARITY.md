@@ -15,3 +15,56 @@ starts small and grows only through review:
 
 * The reference ships `test.py.py` as a rule file. We expose the same behavior
   under the name `pytest_command`.
+* `has_exists_script` is excluded from fixture replay. The reference tests mock
+  `os.path.exists`, so the same input is recorded with both a true and a false
+  result. No deterministic implementation can satisfy both.
+
+## Reference fixtures
+
+`fixtures/rules` holds one JSON file per tested reference rule (166 of 169),
+harvested from the reference test suite at commit `c7e7e1d`. `cargo`, `cpp11`
+and `test.py` have no reference tests.
+
+Each file records every call the reference tests made to the rule:
+
+```json
+{
+  "rule": "git_push",
+  "reference": "c7e7e1d",
+  "match": [{"script": "git push", "output": "fatal: ...", "result": true, "shell": "Generic"}],
+  "get_new_command": [{"script": "git push", "output": "fatal: ...", "result": "git push --set-upstream origin master", "shell": "Generic"}]
+}
+```
+
+`crates/no_rules/tests/parity.rs` replays the cases for every rule in our
+registry. Cases recorded under shells other than Generic, Bash or Zsh are
+skipped, since the reference context differs.
+
+### Regenerating
+
+The harvester needs a reference checkout and its test dependencies, installed
+with uv:
+
+```bash
+git clone https://github.com/nvbn/thefuck
+cd thefuck
+uv venv .venv
+uv pip install --python .venv/bin/python pytest mock pytest-mock decorator pyte colorama psutil six
+uv run --no-project --python .venv/bin/python python ../tools/harvest_reference.py \
+    --output ../fixtures/rules --reference c7e7e1d
+```
+
+## Pay Respects comparison
+
+The `iffse/pay-respects` project is AGPL-3.0 and this repository is MIT. Its
+corpus and binary are used only as a local comparison oracle. Nothing from its
+repository is committed here, and the generated report stays under `target/`.
+
+```bash
+cargo build --release
+uv run --no-project python tools/compare_pay_respects.py --pay-respects /path/to/pay-respects
+```
+
+The report lists cases where the first suggestion differs, which is useful
+input for the next rule wave. Independently written tests may be added for any
+case worth keeping, with a note that Pay Respects was consulted.

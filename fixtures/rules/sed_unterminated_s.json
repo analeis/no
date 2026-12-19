@@ -1,0 +1,68 @@
+{
+  "get_new_command": [
+    {
+      "output": "sed: -e expression #1, char 9: unterminated `s' command",
+      "result": "sed -e s/foo/bar/",
+      "script": "sed -e s/foo/bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "sed: -e expression #1, char 9: unterminated `s' command",
+      "result": "sed -es/foo/bar/",
+      "script": "sed -es/foo/bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "sed: -e expression #1, char 9: unterminated `s' command",
+      "result": "sed -e 's/\\/foo/bar/'",
+      "script": "sed -e 's/\\/foo/bar'",
+      "shell": "Generic"
+    },
+    {
+      "output": "sed: -e expression #1, char 9: unterminated `s' command",
+      "result": "sed -e s/foo/bar/ -es/baz/quz/",
+      "script": "sed -e s/foo/bar -es/baz/quz",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "sed: -e expression #1, char 9: unterminated `s' command",
+      "result": true,
+      "script": "sed -e s/foo/bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "sed: -e expression #1, char 9: unterminated `s' command",
+      "result": true,
+      "script": "sed -es/foo/bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "sed: -e expression #1, char 9: unterminated `s' command",
+      "result": true,
+      "script": "sed -e s/foo/bar -e s/baz/quz",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "sed -e s/foo/bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "sed -es/foo/bar",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "sed -e s/foo/bar -e s/baz/quz",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "sed_unterminated_s"
+}

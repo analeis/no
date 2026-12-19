@@ -1,0 +1,29 @@
+{
+  "get_new_command": [
+    {
+      "output": "'rpl' is not a task. See 'lein help'.\n\nDid you mean this?\n         repl\n         jar\n",
+      "result": [
+        "lein repl --help",
+        "lein jar --help"
+      ],
+      "script": "lein rpl --help",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "'rpl' is not a task. See 'lein help'.\n\nDid you mean this?\n         repl\n         jar\n",
+      "result": true,
+      "script": "lein rpl",
+      "shell": "Generic"
+    },
+    {
+      "output": "'rpl' is not a task. See 'lein help'.\n\nDid you mean this?\n         repl\n         jar\n",
+      "result": false,
+      "script": "ls",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "lein_not_task"
+}

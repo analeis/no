@@ -1,0 +1,38 @@
+{
+  "get_new_command": [
+    {
+      "output": "fatal: The upstream branch of your current branch does not match\nthe name of your current branch.  To push to the upstream branch\non the remote, use\n\n    git push origin HEAD:bar\n\nTo push to the branch of the same name on the remote, use\n\n    git push origin foo\n\nTo choose either option permanently, see push.default in 'git help config'.\n",
+      "result": "git push origin HEAD:bar",
+      "script": "git push",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "fatal: The upstream branch of your current branch does not match\nthe name of your current branch.  To push to the upstream branch\non the remote, use\n\n    git push origin HEAD:bar\n\nTo push to the branch of the same name on the remote, use\n\n    git push origin foo\n\nTo choose either option permanently, see push.default in 'git help config'.\n",
+      "result": true,
+      "script": "git push",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "vim",
+      "shell": "Generic"
+    },
+    {
+      "output": "fatal: The upstream branch of your current branch does not match\nthe name of your current branch.  To push to the upstream branch\non the remote, use\n\n    git push origin HEAD:bar\n\nTo push to the branch of the same name on the remote, use\n\n    git push origin foo\n\nTo choose either option permanently, see push.default in 'git help config'.\n",
+      "result": false,
+      "script": "git status",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git push",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_push_different_branch_names"
+}

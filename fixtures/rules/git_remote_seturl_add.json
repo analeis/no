@@ -1,0 +1,50 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "git remote add origin git@github.com:nvbn/thefuck.git",
+      "script": "git remote set-url origin git@github.com:nvbn/thefuck.git",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "fatal: No such remote",
+      "result": true,
+      "script": "git remote set-url origin url",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git remote set-url origin url",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git remote add origin url",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git remote remove origin",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git remote prune origin",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git remote set-branches origin branch",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_remote_seturl_add"
+}

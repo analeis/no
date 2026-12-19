@@ -1,0 +1,32 @@
+{
+  "get_new_command": [
+    {
+      "output": "No such subcommand\n\n        Did you mean `build`?\n",
+      "result": "cargo build",
+      "script": "cargo buid",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: no such subcommand\n\n\tDid you mean `build`?\n",
+      "result": "cargo build",
+      "script": "cargo buils",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "No such subcommand\n\n        Did you mean `build`?\n",
+      "result": true,
+      "script": "cargo buid",
+      "shell": "Generic"
+    },
+    {
+      "output": "error: no such subcommand\n\n\tDid you mean `build`?\n",
+      "result": true,
+      "script": "cargo buils",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "cargo_no_command"
+}

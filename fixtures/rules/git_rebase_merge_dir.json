@@ -1,0 +1,71 @@
+{
+  "get_new_command": [
+    {
+      "output": "\n\nIt seems that there is already a rebase-merge directory, and\nI wonder if you are in the middle of another rebase.  If that is the\ncase, please try\n\tgit rebase (--continue | --abort | --skip)\nIf that is not the case, please\n\trm -fr \"/foo/bar/baz/egg/.git/rebase-merge\"\nand run me again.  I am stopping in case you still have something\nvaluable there.\n",
+      "result": [
+        "git rebase --abort",
+        "git rebase --skip",
+        "git rebase --continue",
+        "rm -fr \"/foo/bar/baz/egg/.git/rebase-merge\""
+      ],
+      "script": "git rebase master",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n\nIt seems that there is already a rebase-merge directory, and\nI wonder if you are in the middle of another rebase.  If that is the\ncase, please try\n\tgit rebase (--continue | --abort | --skip)\nIf that is not the case, please\n\trm -fr \"/foo/bar/baz/egg/.git/rebase-merge\"\nand run me again.  I am stopping in case you still have something\nvaluable there.\n",
+      "result": [
+        "git rebase --skip",
+        "git rebase --abort",
+        "git rebase --continue",
+        "rm -fr \"/foo/bar/baz/egg/.git/rebase-merge\""
+      ],
+      "script": "git rebase -skip",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n\nIt seems that there is already a rebase-merge directory, and\nI wonder if you are in the middle of another rebase.  If that is the\ncase, please try\n\tgit rebase (--continue | --abort | --skip)\nIf that is not the case, please\n\trm -fr \"/foo/bar/baz/egg/.git/rebase-merge\"\nand run me again.  I am stopping in case you still have something\nvaluable there.\n",
+      "result": [
+        "git rebase --skip",
+        "git rebase --abort",
+        "git rebase --continue",
+        "rm -fr \"/foo/bar/baz/egg/.git/rebase-merge\""
+      ],
+      "script": "git rebase",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "\n\nIt seems that there is already a rebase-merge directory, and\nI wonder if you are in the middle of another rebase.  If that is the\ncase, please try\n\tgit rebase (--continue | --abort | --skip)\nIf that is not the case, please\n\trm -fr \"/foo/bar/baz/egg/.git/rebase-merge\"\nand run me again.  I am stopping in case you still have something\nvaluable there.\n",
+      "result": true,
+      "script": "git rebase master",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n\nIt seems that there is already a rebase-merge directory, and\nI wonder if you are in the middle of another rebase.  If that is the\ncase, please try\n\tgit rebase (--continue | --abort | --skip)\nIf that is not the case, please\n\trm -fr \"/foo/bar/baz/egg/.git/rebase-merge\"\nand run me again.  I am stopping in case you still have something\nvaluable there.\n",
+      "result": true,
+      "script": "git rebase -skip",
+      "shell": "Generic"
+    },
+    {
+      "output": "\n\nIt seems that there is already a rebase-merge directory, and\nI wonder if you are in the middle of another rebase.  If that is the\ncase, please try\n\tgit rebase (--continue | --abort | --skip)\nIf that is not the case, please\n\trm -fr \"/foo/bar/baz/egg/.git/rebase-merge\"\nand run me again.  I am stopping in case you still have something\nvaluable there.\n",
+      "result": true,
+      "script": "git rebase",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git rebase master",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "git rebase -abort",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_rebase_merge_dir"
+}

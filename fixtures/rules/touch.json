@@ -1,0 +1,44 @@
+{
+  "get_new_command": [
+    {
+      "output": "touch: cannot touch '/a/b/c': No such file or directory",
+      "result": "mkdir -p /a/b && touch /a/b/c",
+      "script": "touch /a/b/c",
+      "shell": "Generic"
+    },
+    {
+      "output": "touch: /a/b/c: No such file or directory",
+      "result": "mkdir -p /a/b && touch /a/b/c",
+      "script": "touch /a/b/c",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "touch: cannot touch '/a/b/c': No such file or directory",
+      "result": true,
+      "script": "touch /a/b/c",
+      "shell": "Generic"
+    },
+    {
+      "output": "touch: /a/b/c: No such file or directory",
+      "result": true,
+      "script": "touch /a/b/c",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": false,
+      "script": "touch /a/b/c",
+      "shell": "Generic"
+    },
+    {
+      "output": "touch: cannot touch '/a/b/c': No such file or directory",
+      "result": false,
+      "script": "ls /a/b/c",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "touch"
+}

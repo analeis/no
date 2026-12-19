@@ -1,0 +1,32 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "cd foo",
+      "script": "cd cd foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "git push origin/master",
+      "script": "git git push origin/master",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "",
+      "result": true,
+      "script": "cd cd foo",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": true,
+      "script": "git git push origin/master",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "dry"
+}

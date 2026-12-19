@@ -1,0 +1,89 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": [
+        "vim file.py"
+      ],
+      "script": "vom file.py",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": [
+        "fsck"
+      ],
+      "script": "fucck",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": [
+        "git commit",
+        "go commit"
+      ],
+      "script": "got commit",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": [
+        "git commit -m \"new commit\""
+      ],
+      "script": "gti commit -m \"new commit\"",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "vom: not found",
+      "result": true,
+      "script": "vom file.py",
+      "shell": "Generic"
+    },
+    {
+      "output": "fucck: not found",
+      "result": true,
+      "script": "fucck",
+      "shell": "Generic"
+    },
+    {
+      "output": "'puthon' is not recognized as an internal or external command",
+      "result": true,
+      "script": "puthon",
+      "shell": "Generic"
+    },
+    {
+      "output": "got: command not found",
+      "result": true,
+      "script": "got commit",
+      "shell": "Generic"
+    },
+    {
+      "output": "gti: command not found",
+      "result": true,
+      "script": "gti commit -m \"new commit\"",
+      "shell": "Generic"
+    },
+    {
+      "output": "qweqwe: not found",
+      "result": false,
+      "script": "qweqwe",
+      "shell": "Generic"
+    },
+    {
+      "output": "some text",
+      "result": false,
+      "script": "vom file.py",
+      "shell": "Generic"
+    },
+    {
+      "output": "vim: not found",
+      "result": false,
+      "script": "vim file.py",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "no_command"
+}

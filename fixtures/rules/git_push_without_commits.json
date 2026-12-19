@@ -1,0 +1,26 @@
+{
+  "get_new_command": [
+    {
+      "output": "error: src refspec master does not match any\nerror: failed to...",
+      "result": "git commit -m \"Initial commit\" && git push -u origin master",
+      "script": "git push -u origin master",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "error: src refspec master does not match any\nerror: failed to...",
+      "result": true,
+      "script": "git push -u origin master",
+      "shell": "Generic"
+    },
+    {
+      "output": "Everything up-to-date",
+      "result": false,
+      "script": "git push -u origin master",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "git_push_without_commits"
+}

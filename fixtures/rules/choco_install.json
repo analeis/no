@@ -1,0 +1,128 @@
+{
+  "get_new_command": [
+    {
+      "output": "",
+      "result": "choco install logstitcher.install",
+      "script": "choco install logstitcher",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "cinst logstitcher.install",
+      "script": "cinst logstitcher",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "choco install logstitcher.install -y",
+      "script": "choco install logstitcher -y",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "cinst logstitcher.install -y",
+      "script": "cinst logstitcher -y",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "choco install logstitcher.install -y -n=test",
+      "script": "choco install logstitcher -y -n=test",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "cinst logstitcher.install -y -n=test",
+      "script": "cinst logstitcher -y -n=test",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "choco install logstitcher.install -y -n=test /env",
+      "script": "choco install logstitcher -y -n=test /env",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "cinst logstitcher.install -y -n=test /env",
+      "script": "cinst logstitcher -y -n=test /env",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "choco install chocolatey.install -y",
+      "script": "choco install chocolatey -y",
+      "shell": "Generic"
+    },
+    {
+      "output": "",
+      "result": "cinst chocolatey.install -y",
+      "script": "cinst chocolatey -y",
+      "shell": "Generic"
+    }
+  ],
+  "match": [
+    {
+      "output": "Chocolatey v0.10.15\nInstalling the following packages:\nlogstitcher\nBy installing you accept licenses for the packages.\nlogstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n\nChocolatey installed 0/1 packages. 1 packages failed.\n See the log for details (C:\\ProgramData\\chocolatey\\logs\\chocolatey.log).\n\nFailures\n - logstitcher - logstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n",
+      "result": true,
+      "script": "choco install logstitcher",
+      "shell": "Generic"
+    },
+    {
+      "output": "Chocolatey v0.10.15\nInstalling the following packages:\nlogstitcher\nBy installing you accept licenses for the packages.\nlogstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n\nChocolatey installed 0/1 packages. 1 packages failed.\n See the log for details (C:\\ProgramData\\chocolatey\\logs\\chocolatey.log).\n\nFailures\n - logstitcher - logstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n",
+      "result": true,
+      "script": "cinst logstitcher",
+      "shell": "Generic"
+    },
+    {
+      "output": "Chocolatey v0.10.15\nInstalling the following packages:\nlogstitcher\nBy installing you accept licenses for the packages.\nlogstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n\nChocolatey installed 0/1 packages. 1 packages failed.\n See the log for details (C:\\ProgramData\\chocolatey\\logs\\chocolatey.log).\n\nFailures\n - logstitcher - logstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n",
+      "result": true,
+      "script": "choco install logstitcher -y",
+      "shell": "Generic"
+    },
+    {
+      "output": "Chocolatey v0.10.15\nInstalling the following packages:\nlogstitcher\nBy installing you accept licenses for the packages.\nlogstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n\nChocolatey installed 0/1 packages. 1 packages failed.\n See the log for details (C:\\ProgramData\\chocolatey\\logs\\chocolatey.log).\n\nFailures\n - logstitcher - logstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n",
+      "result": true,
+      "script": "cinst logstitcher -y",
+      "shell": "Generic"
+    },
+    {
+      "output": "Chocolatey v0.10.15\nInstalling the following packages:\nlogstitcher\nBy installing you accept licenses for the packages.\nlogstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n\nChocolatey installed 0/1 packages. 1 packages failed.\n See the log for details (C:\\ProgramData\\chocolatey\\logs\\chocolatey.log).\n\nFailures\n - logstitcher - logstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n",
+      "result": true,
+      "script": "choco install logstitcher -y -n=test",
+      "shell": "Generic"
+    },
+    {
+      "output": "Chocolatey v0.10.15\nInstalling the following packages:\nlogstitcher\nBy installing you accept licenses for the packages.\nlogstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n\nChocolatey installed 0/1 packages. 1 packages failed.\n See the log for details (C:\\ProgramData\\chocolatey\\logs\\chocolatey.log).\n\nFailures\n - logstitcher - logstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n",
+      "result": true,
+      "script": "cinst logstitcher -y -n=test",
+      "shell": "Generic"
+    },
+    {
+      "output": "Chocolatey v0.10.15\nInstalling the following packages:\nlogstitcher\nBy installing you accept licenses for the packages.\nlogstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n\nChocolatey installed 0/1 packages. 1 packages failed.\n See the log for details (C:\\ProgramData\\chocolatey\\logs\\chocolatey.log).\n\nFailures\n - logstitcher - logstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n",
+      "result": true,
+      "script": "choco install logstitcher -y -n=test /env",
+      "shell": "Generic"
+    },
+    {
+      "output": "Chocolatey v0.10.15\nInstalling the following packages:\nlogstitcher\nBy installing you accept licenses for the packages.\nlogstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n\nChocolatey installed 0/1 packages. 1 packages failed.\n See the log for details (C:\\ProgramData\\chocolatey\\logs\\chocolatey.log).\n\nFailures\n - logstitcher - logstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n",
+      "result": true,
+      "script": "cinst logstitcher -y -n=test /env",
+      "shell": "Generic"
+    },
+    {
+      "output": "Chocolatey v0.10.15\nInstalling the following packages:\nlogstitcher\nBy installing you accept licenses for the packages.\nlogstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n\nChocolatey installed 0/1 packages. 1 packages failed.\n See the log for details (C:\\ProgramData\\chocolatey\\logs\\chocolatey.log).\n\nFailures\n - logstitcher - logstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n",
+      "result": true,
+      "script": "choco install chocolatey -y",
+      "shell": "Generic"
+    },
+    {
+      "output": "Chocolatey v0.10.15\nInstalling the following packages:\nlogstitcher\nBy installing you accept licenses for the packages.\nlogstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n\nChocolatey installed 0/1 packages. 1 packages failed.\n See the log for details (C:\\ProgramData\\chocolatey\\logs\\chocolatey.log).\n\nFailures\n - logstitcher - logstitcher not installed. The package was not found with the source(s) listed.\n Source(s): 'https://chocolatey.org/api/v2/'\n NOTE: When you specify explicit sources, it overrides default sources.\nIf the package version is a prerelease and you didn't specify `--pre`,\n the package may not be found.\nPlease see https://chocolatey.org/docs/troubleshooting for more\n assistance.\n",
+      "result": true,
+      "script": "cinst chocolatey -y",
+      "shell": "Generic"
+    }
+  ],
+  "reference": "c7e7e1d",
+  "rule": "choco_install"
+}
