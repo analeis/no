@@ -80,9 +80,28 @@ impl OutputSource for Rerun {
         } else {
             request.timeouts.command
         };
-        capture_with_env(program, &[flag, request.script], timeout, request.env)
+        capture_with_fallback(
+            (program, flag),
+            default_invocation(),
+            request.script,
+            timeout,
+            request.env,
+        )
+    }
+}
+
+fn capture_with_fallback(
+    primary: (&str, &str),
+    fallback: (&str, &str),
+    script: &str,
+    timeout: Duration,
+    env: &[(String, String)],
+) -> Option<String> {
+    match capture_with_env(primary.0, &[primary.1, script], timeout, env) {
+        Ok(output) => output,
+        Err(_) => capture_with_env(fallback.0, &[fallback.1, script], timeout, env)
             .ok()
-            .flatten()
+            .flatten(),
     }
 }
 
@@ -140,8 +159,8 @@ mod tests {
     use std::time::Duration;
 
     use super::{
-        CommandPolicy, OutputChain, OutputRequest, OutputSource, Rerun, Timeouts, invocation,
-        is_blocking, is_slow, provided,
+        CommandPolicy, OutputChain, OutputRequest, OutputSource, Rerun, Timeouts,
+        capture_with_fallback, invocation, is_blocking, is_slow, provided,
     };
 
     struct Fixed(Option<&'static str>);
@@ -229,6 +248,19 @@ mod tests {
             ..request()
         };
         assert_eq!(Rerun.output(&request).as_deref(), Some("seen"));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn falls_back_when_the_shell_is_missing() {
+        let output = capture_with_fallback(
+            ("definitely_missing_shell", "-c"),
+            ("sh", "-c"),
+            "echo hi",
+            Duration::from_secs(2),
+            &[],
+        );
+        assert!(output.is_some_and(|output| output.contains("hi")));
     }
 
     #[test]
