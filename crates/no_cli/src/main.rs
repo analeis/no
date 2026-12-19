@@ -1,4 +1,5 @@
 mod args;
+mod probes;
 mod selector;
 
 use std::io::IsTerminal;
@@ -7,10 +8,11 @@ use std::process::ExitCode;
 use std::time::Duration;
 
 use clap::Parser;
-use no_core::{Command, Config, Context, Correction, Resolver, Shell};
+use no_core::{Command, Config, Context, Correction, Shell};
 use no_shells::detect;
 
 use crate::args::{Cli, Mode, command_line};
+use crate::probes::{ShellHistory, SystemFiles, SystemResolver};
 
 fn main() -> ExitCode {
     let cli = Cli::parse_from(command_line());
@@ -101,22 +103,20 @@ fn collect_corrections(
 
     let command = Command::new(script, output, parts);
     let aliases = shell.parse_aliases(&std::env::var("NO_SHELL_ALIASES").unwrap_or_default());
-    let resolver = SystemResolver;
+    let resolver = SystemResolver::new();
+    let history = ShellHistory {
+        lines: no_shells::read_history(shell, config.general.history_limit),
+    };
+    let files = SystemFiles;
     let context = Context {
         shell,
         config,
         resolver: &resolver,
         aliases: &aliases,
+        history: &history,
+        files: &files,
     };
     no_core::pipeline::correct(&command, no_rules::rules(), &context)
-}
-
-struct SystemResolver;
-
-impl Resolver for SystemResolver {
-    fn resolves(&self, command: &str) -> bool {
-        which::which(command).is_ok()
-    }
 }
 
 fn output_for(

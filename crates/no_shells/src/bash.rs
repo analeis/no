@@ -23,6 +23,13 @@ impl Shell for Bash {
         format!("{left} && {right}")
     }
 
+    fn history_file(&self) -> Option<std::path::PathBuf> {
+        std::env::var_os("NO_HISTFILE")
+            .or_else(|| std::env::var_os("HISTFILE"))
+            .map(std::path::PathBuf::from)
+            .or_else(|| crate::shell::home_dir().map(|home| home.join(".bash_history")))
+    }
+
     fn init_script(&self, binary: &str, alias: &str, alter_history: bool) -> String {
         let history = if alter_history {
             "history -s \"$no_cmd\""

@@ -5,16 +5,19 @@ ported.
 
 ## Implemented
 
-35 of 169 reference rules.
+39 of 169 reference rules.
 
 ### Shell and parsing
 
+* `cd_correction`
 * `cd_cs`
 * `cd_mkdir`
 * `cd_parent`
 * `dry`
 * `fix_alt_space`
+* `history`
 * `man_no_space`
+* `no_command`
 * `remove_shell_prompt_literal`
 * `remove_trailing_cedilla`
 * `sl_ls`
@@ -39,6 +42,7 @@ ported.
 * `has_exists_script`
 * `ls_lah`
 * `mkdir_p`
+* `path_from_history`
 * `rm_dir`
 * `touch`
 
@@ -59,6 +63,6 @@ ported.
 
 ## Pending
 
-134 reference rules remain, mostly app specific corrections for package
+130 reference rules remain, mostly app specific corrections for package
 managers, cloud tools, containers and language tooling. This page is updated
 with each rule wave.

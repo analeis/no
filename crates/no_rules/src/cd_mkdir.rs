@@ -16,7 +16,7 @@ fn matches(command: &Command, context: &Context) -> bool {
         })
 }
 
-fn corrections(command: &Command, context: &Context) -> Vec<String> {
+pub(crate) fn corrections(command: &Command, context: &Context) -> Vec<String> {
     let (command, had_sudo) = strip_sudo(command, context);
     let Some(destination) = command.script.strip_prefix("cd ") else {
         return Vec::new();

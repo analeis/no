@@ -15,9 +15,11 @@ starts small and grows only through review:
 
 * The reference ships `test.py.py` as a rule file. We expose the same behavior
   under the name `pytest_command`.
-* `has_exists_script` is excluded from fixture replay. The reference tests mock
-  `os.path.exists`, so the same input is recorded with both a true and a false
-  result. No deterministic implementation can satisfy both.
+* `has_exists_script`, `history`, `no_command` and `path_from_history` are
+  excluded from fixture replay. Their reference tests mock the environment,
+  such as `os.path.exists`, `which` or the history, so the recorded results
+  cannot be reproduced deterministically. They are covered by unit tests with
+  fake probes.
 
 ## Reference fixtures
 

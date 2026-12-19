@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 
-use no_core::{Command, Config, Context, Resolver, RuleDef, Shell};
+use no_core::{Command, Config, Context, Files, History, Resolver, RuleDef, Shell};
 use no_shells::bash::Bash;
 use serde::Deserialize;
 use serde_json::Value;
@@ -30,13 +30,46 @@ impl Resolver for AcceptAll {
     }
 }
 
+struct EmptyHistory;
+
+impl History for EmptyHistory {
+    fn lines(&self) -> &[String] {
+        &[]
+    }
+}
+
+struct EmptyFiles;
+
+impl Files for EmptyFiles {
+    fn exists(&self, _: &std::path::Path) -> bool {
+        false
+    }
+
+    fn is_dir(&self, _: &std::path::Path) -> bool {
+        false
+    }
+
+    fn read_dir(&self, _: &std::path::Path) -> Vec<String> {
+        Vec::new()
+    }
+
+    fn current_dir(&self) -> std::path::PathBuf {
+        std::path::PathBuf::from("/")
+    }
+}
+
 fn fixtures() -> PathBuf {
     PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/rules"))
 }
 
 /// Rules whose reference tests mock the environment, so the recorded results
 /// cannot be replayed deterministically. See `docs/PARITY.md`.
-const ENVIRONMENT_DEPENDENT: &[&str] = &["has_exists_script"];
+const ENVIRONMENT_DEPENDENT: &[&str] = &[
+    "has_exists_script",
+    "history",
+    "no_command",
+    "path_from_history",
+];
 
 fn find(name: &str) -> Option<&'static RuleDef> {
     no_rules::rules().iter().find(|rule| rule.name == name)
@@ -77,11 +110,15 @@ fn replays_the_reference_fixtures() {
     let config = Config::default();
     let resolver = AcceptAll;
     let aliases = HashMap::new();
+    let history = EmptyHistory;
+    let files = EmptyFiles;
     let context = Context {
         shell: &shell,
         config: &config,
         resolver: &resolver,
         aliases: &aliases,
+        history: &history,
+        files: &files,
     };
 
     let mut checked = 0;

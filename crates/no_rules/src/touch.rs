@@ -15,18 +15,16 @@ fn matches(command: &Command, _: &Context) -> bool {
         && command
             .output
             .as_deref()
-            .is_some_and(|output| output.contains("No such file or directory"))
+            .is_some_and(|output| output.to_lowercase().contains("no such file or directory"))
 }
 
 fn corrections(command: &Command, context: &Context) -> Vec<String> {
-    let Some(output) = command.output.as_deref() else {
-        return Vec::new();
-    };
-    let Some(path) = TOUCH
-        .captures(output)
-        .and_then(|captures| captures.get(1))
-        .map(|path| path.as_str())
-    else {
+    let path = command
+        .output
+        .as_deref()
+        .and_then(path_from_output)
+        .or_else(|| path_from_command(command));
+    let Some(path) = path else {
         return Vec::new();
     };
 
@@ -35,6 +33,23 @@ fn corrections(command: &Command, context: &Context) -> Vec<String> {
             .shell
             .and(&format!("mkdir -p {path}"), &command.script),
     ]
+}
+
+fn path_from_output(output: &str) -> Option<String> {
+    TOUCH
+        .captures(output)
+        .and_then(|captures| captures.get(1))
+        .map(|path| path.as_str().to_string())
+}
+
+fn path_from_command(command: &Command) -> Option<String> {
+    let target = command.parts.get(1)?;
+    let parent = std::path::Path::new(target).parent()?;
+    if parent.as_os_str().is_empty() {
+        None
+    } else {
+        Some(parent.display().to_string())
+    }
 }
 
 #[cfg(test)]
@@ -81,6 +96,26 @@ mod tests {
                     context
                 ),
                 vec!["mkdir -p foo && touch foo/bar"]
+            );
+        });
+    }
+
+    #[test]
+    fn reads_the_path_from_the_command() {
+        with_context(|context| {
+            assert_eq!(
+                corrections(
+                    &command("touch dir/file", "no such file or directory"),
+                    context
+                ),
+                vec!["mkdir -p dir && touch dir/file"]
+            );
+            assert_eq!(
+                corrections(
+                    &command("touch plain", "no such file or directory"),
+                    context
+                ),
+                Vec::<String>::new()
             );
         });
     }

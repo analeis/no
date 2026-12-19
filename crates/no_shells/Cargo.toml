@@ -13,3 +13,6 @@ workspace = true
 [dependencies]
 no_core.workspace = true
 shell-words.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,4 +1,5 @@
 pub mod apt_get_search;
+pub mod cd_correction;
 pub mod cd_cs;
 pub mod cd_mkdir;
 pub mod cd_parent;
@@ -21,9 +22,12 @@ pub mod git_two_dashes;
 pub mod go_run;
 pub mod grep_recursive;
 pub mod has_exists_script;
+pub mod history;
 pub mod ls_lah;
 pub mod man_no_space;
 pub mod mkdir_p;
+pub mod no_command;
+pub mod path_from_history;
 pub mod python_command;
 pub mod python_execute;
 pub mod registry;

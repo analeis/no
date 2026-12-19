@@ -23,6 +23,24 @@ impl Shell for Zsh {
         format!("{left} && {right}")
     }
 
+    fn history_file(&self) -> Option<std::path::PathBuf> {
+        std::env::var_os("NO_HISTFILE")
+            .or_else(|| std::env::var_os("HISTFILE"))
+            .map(std::path::PathBuf::from)
+            .or_else(|| crate::shell::home_dir().map(|home| home.join(".zsh_history")))
+    }
+
+    fn history_lines(&self, text: &str) -> Vec<String> {
+        text.lines()
+            .filter_map(|line| {
+                let line = line.trim();
+                let (_, command) = line.split_once(';')?;
+                let command = command.trim();
+                (!command.is_empty()).then(|| command.to_string())
+            })
+            .collect()
+    }
+
     fn init_script(&self, binary: &str, alias: &str, alter_history: bool) -> String {
         let history = if alter_history {
             "print -s \"$no_cmd\""
@@ -80,5 +98,14 @@ mod tests {
         assert!(script.contains("zle -N"));
         assert!(script.contains("bindkey"));
         assert!(script.contains("BUFFER"));
+    }
+
+    #[test]
+    fn parses_timestamped_history() {
+        assert_eq!(
+            shell().history_lines(": 123:0;git status\n: 124:0;ls\n"),
+            vec!["git status", "ls"]
+        );
+        assert_eq!(shell().history_lines("plain line\n"), Vec::<String>::new());
     }
 }
