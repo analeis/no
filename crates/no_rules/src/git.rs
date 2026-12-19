@@ -34,21 +34,51 @@ pub fn git_support(command: &Command, context: &Context) -> Option<Command> {
         .map(|part| context.shell.quote(part))
         .collect::<Vec<_>>()
         .join(" ");
-    let pattern = format!(r"\b{}\b", regex::escape(alias.as_str()));
-    let Ok(pattern) = Regex::new(&pattern) else {
+    let Some(script) = replace_alias(&command.script, alias.as_str(), &expansion) else {
         return Some(command.clone());
     };
-
-    let script = pattern
-        .replace(&command.script, expansion.as_str())
-        .to_string();
     let parts = context.shell.split(&script);
     Some(command.with_script(script, parts))
 }
 
+fn is_word(character: char) -> bool {
+    character.is_alphanumeric() || character == '_'
+}
+
+fn has_boundary(script: &str, start: usize, end: usize) -> bool {
+    script[..start]
+        .chars()
+        .next_back()
+        .is_none_or(|c| !is_word(c))
+        && script[end..].chars().next().is_none_or(|c| !is_word(c))
+}
+
+/// Replaces every whole word occurrence of `alias` with `expansion`.
+fn replace_alias(script: &str, alias: &str, expansion: &str) -> Option<String> {
+    let mut result = String::with_capacity(script.len());
+    let mut search = 0;
+    let mut replaced = false;
+
+    while let Some(found) = script[search..].find(alias) {
+        let start = search + found;
+        let end = start + alias.len();
+        if has_boundary(script, start, end) {
+            result.push_str(&script[search..start]);
+            result.push_str(expansion);
+            replaced = true;
+        } else {
+            result.push_str(&script[search..end]);
+        }
+        search = end;
+    }
+
+    result.push_str(&script[search..]);
+    replaced.then_some(result)
+}
+
 #[cfg(test)]
 mod tests {
-    use super::git_support;
+    use super::{git_support, replace_alias};
     use crate::test_support::{command, with_context};
 
     #[test]
@@ -83,5 +113,15 @@ mod tests {
             let command = git_support(&command("git co foo", output), context).unwrap();
             assert_eq!(command.script, "git checkout foo");
         });
+    }
+
+    #[test]
+    fn replaces_only_whole_words() {
+        assert_eq!(
+            replace_alias("git co foo", "co", "checkout"),
+            Some(String::from("git checkout foo"))
+        );
+        assert_eq!(replace_alias("co co", "co", "x"), Some(String::from("x x")));
+        assert_eq!(replace_alias("git commit foo", "co", "checkout"), None);
     }
 }
