@@ -16,6 +16,7 @@ pub mod git_not_command;
 pub mod git_push;
 pub mod git_remote_delete;
 pub mod git_two_dashes;
+pub mod go_run;
 pub mod grep_recursive;
 pub mod has_exists_script;
 pub mod ls_lah;
@@ -29,7 +30,9 @@ pub mod rm_dir;
 pub mod sl_ls;
 pub mod sudo;
 pub mod support;
+pub mod terraform_init;
 pub mod touch;
+pub mod vagrant_up;
 
 #[cfg(test)]
 mod test_support;
