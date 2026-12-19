@@ -76,7 +76,6 @@ mod tests {
     use std::path::PathBuf;
 
     use super::{corrections, matches};
-    use crate::support::expanduser;
     use crate::test_support::{TestContext, TestFiles, command, context_with};
 
     fn setup() -> TestContext {
@@ -138,13 +137,5 @@ mod tests {
                 vec!["cd /opt/java"]
             );
         });
-    }
-
-    #[test]
-    fn expands_the_home_prefix() {
-        if let Some(home) = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")) {
-            assert_eq!(expanduser("~/work"), PathBuf::from(home).join("work"));
-        }
-        assert_eq!(expanduser("/absolute"), PathBuf::from("/absolute"));
     }
 }

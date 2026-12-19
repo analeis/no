@@ -6,7 +6,6 @@ pub mod cd_parent;
 pub mod docker_login;
 pub mod dry;
 pub mod fix_alt_space;
-pub mod git;
 pub mod git_bisect_usage;
 pub mod git_branch_0flag;
 pub mod git_branch_exists;

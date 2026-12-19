@@ -1,83 +1,5 @@
 use std::collections::HashMap;
 
-use std::path::PathBuf;
-
-use no_core::{Command, Context};
-
-/// Expands a leading `~` with the user's home directory.
-#[must_use]
-pub fn expanduser(path: &str) -> PathBuf {
-    if let Some(rest) = path.strip_prefix('~') {
-        if let Some(home) = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")) {
-            return PathBuf::from(home).join(rest.trim_start_matches(['/', '\\']));
-        }
-    }
-    PathBuf::from(path)
-}
-
-/// Returns true when the first part of the command is one of `apps`.
-#[must_use]
-pub fn is_app(command: &Command, apps: &[&str]) -> bool {
-    command.first_part().is_some_and(|part| {
-        let name = part.rsplit(['/', '\\']).next().unwrap_or(part);
-        apps.contains(&name)
-    })
-}
-
-/// Removes a leading `sudo` and reports whether it was there.
-#[must_use]
-pub fn strip_sudo(command: &Command, context: &Context) -> (Command, bool) {
-    match command.script.strip_prefix("sudo ") {
-        Some(rest) => {
-            let parts = context.shell.split(rest);
-            (command.with_script(rest, parts), true)
-        }
-        None => (command.clone(), false),
-    }
-}
-
-/// Puts `sudo` back in front of every correction.
-#[must_use]
-pub fn restore_sudo(corrections: Vec<String>, had_sudo: bool) -> Vec<String> {
-    if had_sudo {
-        corrections
-            .into_iter()
-            .map(|correction| format!("sudo {correction}"))
-            .collect()
-    } else {
-        corrections
-    }
-}
-
-/// Replaces one argument in a command line.
-#[must_use]
-pub fn replace_argument(script: &str, from: &str, to: &str) -> String {
-    let at_end = format!(" {from}");
-    if let Some(stripped) = script.strip_suffix(&at_end) {
-        return format!("{stripped} {to}");
-    }
-
-    let pattern = format!(" {from} ");
-    script.replacen(&pattern, &format!(" {to} "), 1)
-}
-
-/// Returns the suggestion lines that follow a separator in the output.
-#[must_use]
-pub fn get_all_matched_commands(output: &str, separators: &[&str]) -> Vec<String> {
-    let mut commands = Vec::new();
-    let mut should_yield = false;
-
-    for line in output.split('\n') {
-        if separators.iter().any(|separator| line.contains(separator)) {
-            should_yield = true;
-        } else if should_yield && !line.is_empty() {
-            commands.push(line.trim().to_string());
-        }
-    }
-
-    commands
-}
-
 /// Returns the closest matches for `word`, best first.
 #[must_use]
 pub fn get_close_matches(
@@ -119,63 +41,6 @@ pub fn get_closest(
         None if fallback_to_first => possibilities.first().cloned(),
         None => None,
     }
-}
-
-/// Replaces an argument with the closest suggestions for it.
-#[must_use]
-pub fn replace_command(
-    script: &str,
-    broken: &str,
-    matched: &[String],
-    limit: usize,
-) -> Vec<String> {
-    get_close_matches(broken, matched, limit, 0.1)
-        .into_iter()
-        .map(|new_command| replace_argument(script, broken, new_command.trim()))
-        .collect()
-}
-
-/// Every command name the shell can run: executables plus aliases.
-#[must_use]
-pub fn get_all_executables(context: &Context) -> Vec<String> {
-    let mut executables: Vec<String> = context.resolver.executables().to_vec();
-    executables.extend(context.aliases.keys().cloned());
-    executables
-}
-
-/// History lines that are worth reusing for a correction.
-#[must_use]
-pub fn get_valid_history_without_current(command: &Command, context: &Context) -> Vec<String> {
-    let alias = std::env::var("NO_ALIAS").unwrap_or_else(|_| String::from("no"));
-    let executables = get_all_executables(context);
-    let builtins = context.shell.builtins();
-    let history = context.history.lines();
-
-    let mut valid = Vec::new();
-    let mut previous: Option<&str> = None;
-    for line in history {
-        if let Some(previous) = previous {
-            if line != &alias {
-                valid.push(previous.to_string());
-            }
-        }
-        previous = Some(line);
-    }
-    if let Some(last) = previous {
-        valid.push(last.to_string());
-    }
-
-    valid
-        .into_iter()
-        .filter(|line| {
-            !line.starts_with(&alias)
-                && line != &command.script
-                && line.split(' ').next().is_some_and(|first| {
-                    executables.iter().any(|executable| executable == first)
-                        || builtins.contains(&first)
-                })
-        })
-        .collect()
 }
 
 /// Ratio used by the reference `difflib.SequenceMatcher`, without its
@@ -274,9 +139,7 @@ fn find_longest_match(
 
 #[cfg(test)]
 mod tests {
-    use super::{
-        get_all_matched_commands, get_close_matches, get_closest, ratio, replace_argument,
-    };
+    use super::{get_close_matches, get_closest, ratio};
 
     fn possibilities(values: &[&str]) -> Vec<String> {
         values.iter().map(|value| (*value).to_string()).collect()
@@ -330,25 +193,6 @@ mod tests {
         assert_eq!(
             get_closest("zzz", &possibilities(&["alpha", "beta"]), 0.6, false),
             None
-        );
-    }
-
-    #[test]
-    fn replaces_one_argument() {
-        assert_eq!(replace_argument("git psuh", "psuh", "push"), "git push");
-        assert_eq!(
-            replace_argument("git psuh origin", "psuh", "push"),
-            "git push origin"
-        );
-        assert_eq!(replace_argument("echo a b a", "a", "x"), "echo a b x");
-    }
-
-    #[test]
-    fn collects_commands_after_a_separator() {
-        let output = "git: 'psuh' is not a git command. See 'git --help'.\n\nThe most similar command is\n\tpush\n";
-        assert_eq!(
-            get_all_matched_commands(output, &["The most similar command", "Did you mean"]),
-            vec!["push"]
         );
     }
 }

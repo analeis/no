@@ -3,7 +3,7 @@ use std::sync::LazyLock;
 use no_core::{Command, Context, RuleDef};
 use regex_lite::Regex;
 
-use crate::git::git_support;
+use crate::support::git::git_support;
 use crate::support::replace_argument;
 
 static UPSTREAM: LazyLock<Regex> =
