@@ -29,6 +29,22 @@ pub trait Shell: Send + Sync {
         POSIX_BUILTINS
     }
 
+    /// The history file for this shell, when one is known.
+    fn history_file(&self) -> Option<std::path::PathBuf> {
+        std::env::var_os("NO_HISTFILE")
+            .or_else(|| std::env::var_os("HISTFILE"))
+            .map(std::path::PathBuf::from)
+    }
+
+    /// Turns raw history file content into command lines.
+    fn history_lines(&self, text: &str) -> Vec<String> {
+        text.lines()
+            .map(str::trim)
+            .filter(|line| !line.is_empty())
+            .map(String::from)
+            .collect()
+    }
+
     /// Parses the output of the shell's `alias` command.
     fn parse_aliases(&self, raw: &str) -> HashMap<String, String> {
         raw.lines()

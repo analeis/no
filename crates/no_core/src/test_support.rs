@@ -1,4 +1,4 @@
-use crate::{Resolver, Shell};
+use crate::{History, Resolver, Shell};
 
 pub struct TestShell;
 
@@ -33,5 +33,13 @@ pub struct TestResolver(pub Vec<&'static str>);
 impl Resolver for TestResolver {
     fn resolves(&self, command: &str) -> bool {
         self.0.contains(&command)
+    }
+}
+
+pub struct TestHistory;
+
+impl History for TestHistory {
+    fn lines(&self) -> &[String] {
+        &[]
     }
 }

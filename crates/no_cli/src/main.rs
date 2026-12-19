@@ -7,7 +7,7 @@ use std::process::ExitCode;
 use std::time::Duration;
 
 use clap::Parser;
-use no_core::{Command, Config, Context, Correction, Resolver, Shell};
+use no_core::{Command, Config, Context, Correction, History, Resolver, Shell};
 use no_shells::detect;
 
 use crate::args::{Cli, Mode, command_line};
@@ -102,13 +102,27 @@ fn collect_corrections(
     let command = Command::new(script, output, parts);
     let aliases = shell.parse_aliases(&std::env::var("NO_SHELL_ALIASES").unwrap_or_default());
     let resolver = SystemResolver;
+    let history = ShellHistory {
+        lines: no_shells::read_history(shell, config.general.history_limit),
+    };
     let context = Context {
         shell,
         config,
         resolver: &resolver,
         aliases: &aliases,
+        history: &history,
     };
     no_core::pipeline::correct(&command, no_rules::rules(), &context)
+}
+
+struct ShellHistory {
+    lines: Vec<String>,
+}
+
+impl History for ShellHistory {
+    fn lines(&self) -> &[String] {
+        &self.lines
+    }
 }
 
 struct SystemResolver;

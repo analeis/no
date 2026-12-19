@@ -58,13 +58,14 @@ mod tests {
     use std::collections::HashMap;
 
     use super::is_valid;
-    use crate::test_support::{TestResolver, TestShell};
+    use crate::test_support::{TestHistory, TestResolver, TestShell};
     use crate::{Config, Context};
 
     fn check(correction: &str, executables: &[&'static str], aliases: &[&str]) -> bool {
         let shell = TestShell;
         let config = Config::default();
         let resolver = TestResolver(executables.to_vec());
+        let history = TestHistory;
         let aliases: HashMap<String, String> = aliases
             .iter()
             .map(|value| ((*value).to_string(), String::new()))
@@ -74,6 +75,7 @@ mod tests {
             config: &config,
             resolver: &resolver,
             aliases: &aliases,
+            history: &history,
         };
         is_valid(correction, &context)
     }

@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use crate::{Config, Shell};
+use crate::{Config, History, Shell};
 
 /// Answers whether a command name can run.
 pub trait Resolver {
@@ -13,4 +13,5 @@ pub struct Context<'a> {
     pub config: &'a Config,
     pub resolver: &'a dyn Resolver,
     pub aliases: &'a HashMap<String, String>,
+    pub history: &'a dyn History,
 }

@@ -43,7 +43,7 @@ pub fn correct(command: &Command, rules: &[RuleDef], context: &Context) -> Vec<C
 #[cfg(test)]
 mod tests {
     use super::correct;
-    use crate::test_support::{TestResolver, TestShell};
+    use crate::test_support::{TestHistory, TestResolver, TestShell};
     use crate::{Command, Config, Context, RuleDef};
 
     fn command(script: &str, output: Option<&str>) -> Command {
@@ -78,11 +78,13 @@ mod tests {
         let shell = TestShell;
         let resolver = TestResolver(Vec::new());
         let aliases = std::collections::HashMap::new();
+        let history = TestHistory;
         f(&Context {
             shell: &shell,
             config,
             resolver: &resolver,
             aliases: &aliases,
+            history: &history,
         })
     }
 
@@ -135,11 +137,13 @@ mod tests {
         let config = Config::default();
         let resolver = TestResolver(vec!["a"]);
         let aliases = std::collections::HashMap::new();
+        let history = TestHistory;
         let context = Context {
             shell: &shell,
             config: &config,
             resolver: &resolver,
             aliases: &aliases,
+            history: &history,
         };
         let rules = [rule("first", 1000, false, first)];
         let corrections = correct(&command("x", None), &rules, &context);

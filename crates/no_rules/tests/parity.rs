@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 
-use no_core::{Command, Config, Context, Resolver, RuleDef, Shell};
+use no_core::{Command, Config, Context, History, Resolver, RuleDef, Shell};
 use no_shells::bash::Bash;
 use serde::Deserialize;
 use serde_json::Value;
@@ -27,6 +27,14 @@ struct AcceptAll;
 impl Resolver for AcceptAll {
     fn resolves(&self, _: &str) -> bool {
         true
+    }
+}
+
+struct EmptyHistory;
+
+impl History for EmptyHistory {
+    fn lines(&self) -> &[String] {
+        &[]
     }
 }
 
@@ -77,11 +85,13 @@ fn replays_the_reference_fixtures() {
     let config = Config::default();
     let resolver = AcceptAll;
     let aliases = HashMap::new();
+    let history = EmptyHistory;
     let context = Context {
         shell: &shell,
         config: &config,
         resolver: &resolver,
         aliases: &aliases,
+        history: &history,
     };
 
     let mut checked = 0;
