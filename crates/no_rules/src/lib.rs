@@ -1,4 +1,5 @@
 pub mod apt_get_search;
+pub mod cd_correction;
 pub mod cd_cs;
 pub mod cd_mkdir;
 pub mod cd_parent;

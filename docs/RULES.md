@@ -5,10 +5,11 @@ ported.
 
 ## Implemented
 
-38 of 169 reference rules.
+39 of 169 reference rules.
 
 ### Shell and parsing
 
+* `cd_correction`
 * `cd_cs`
 * `cd_mkdir`
 * `cd_parent`
@@ -62,6 +63,6 @@ ported.
 
 ## Pending
 
-131 reference rules remain, mostly app specific corrections for package
+130 reference rules remain, mostly app specific corrections for package
 managers, cloud tools, containers and language tooling. This page is updated
 with each rule wave.
