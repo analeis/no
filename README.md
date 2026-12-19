@@ -17,18 +17,17 @@ catalog of rules, and suggests a corrected command you can run right away.
 
 ## Status
 
-Early development. Nothing is released yet. The plan runs from v0.1, with
-bash and zsh on Linux, to v0.6, with every shell and every rule. Rule coverage
-is tracked in [docs/RULES.md](docs/RULES.md).
+v0.1.0 is the first release. Rule coverage is tracked in
+[docs/RULES.md](docs/RULES.md).
 
 ## Roadmap
 
-* v0.1: bash and zsh on Linux, around 10 rules
-* v0.2: fish, macOS, around 30 rules
-* v0.3: nushell, Windows CI, around 60 rules
-* v0.4: pwsh and the Windows runtime, around 100 rules
-* v0.5: tcsh and csh, around 140 rules
-* v0.6: all shells, all platforms, 169 rules
+* v0.1: engine, bash and zsh, 26 rules, output sources and inline mode
+* v0.2: command not found handler and declarative TOML rules
+* v0.3: fish and nushell
+* v0.4: PowerShell and the Windows runtime
+* v0.5: tcsh and csh
+* v0.6: all 169 reference rules and a parity audit
 
 ## Shells
 
