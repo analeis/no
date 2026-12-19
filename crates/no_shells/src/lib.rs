@@ -1,5 +1,6 @@
 pub mod bash;
 pub mod generic;
+pub mod posix;
 pub mod shell;
 pub mod template;
 pub mod zsh;

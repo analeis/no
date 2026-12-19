@@ -12,14 +12,7 @@ impl Shell for Bash {
     }
 
     fn split(&self, script: &str) -> Vec<String> {
-        let prepared = script.replace("\\ ", "\u{0}");
-        match shell_words::split(&prepared) {
-            Ok(parts) => parts
-                .into_iter()
-                .map(|part| part.replace('\u{0}', " "))
-                .collect(),
-            Err(_) => script.split_whitespace().map(String::from).collect(),
-        }
+        crate::posix::split(script)
     }
 
     fn quote(&self, value: &str) -> String {
@@ -53,16 +46,6 @@ mod tests {
 
     fn shell() -> Bash {
         Bash
-    }
-
-    #[test]
-    fn splits_quoted_arguments() {
-        assert_eq!(shell().split("echo 'a b' c"), vec!["echo", "a b", "c"]);
-    }
-
-    #[test]
-    fn keeps_escaped_spaces() {
-        assert_eq!(shell().split("cd a\\ b"), vec!["cd", "a b"]);
     }
 
     #[test]
