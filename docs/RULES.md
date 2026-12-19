@@ -5,7 +5,7 @@ ported.
 
 ## Implemented
 
-42 of 169 reference rules.
+45 of 169 reference rules.
 
 ### Shell and parsing
 
@@ -32,10 +32,13 @@ ported.
 * `git_commit_amend`
 * `git_commit_reset`
 * `git_diff_staged`
+* `git_hook_bypass`
 * `git_main_master`
 * `git_merge_unrelated`
 * `git_not_command`
 * `git_push`
+* `git_push_force`
+* `git_push_pull`
 * `git_remote_delete`
 * `git_rm_recursive`
 * `git_two_dashes`
@@ -66,6 +69,6 @@ ported.
 
 ## Pending
 
-127 reference rules remain, mostly app specific corrections for package
+124 reference rules remain, mostly app specific corrections for package
 managers, cloud tools, containers and language tooling. This page is updated
 with each rule wave.
