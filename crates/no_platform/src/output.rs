@@ -114,9 +114,40 @@ fn invocation(shell: &str) -> (&str, &'static str) {
 }
 
 fn is_slow(parts: &[String], slow_commands: &[String]) -> bool {
-    parts
-        .first()
-        .is_some_and(|part| slow_commands.iter().any(|command| command == part))
+    executable(parts)
+        .is_some_and(|executable| slow_commands.iter().any(|command| command == executable))
+}
+
+const PREFIXES: &[&str] = &[
+    "sudo", "doas", "env", "time", "command", "builtin", "nohup", "nice",
+];
+
+fn executable_index(parts: &[String]) -> Option<usize> {
+    let mut index = 0;
+    while index < parts.len() {
+        let part = parts[index].as_str();
+        if is_env_assignment(part) || PREFIXES.contains(&part) {
+            index += 1;
+            continue;
+        }
+        return Some(index);
+    }
+    None
+}
+
+fn executable(parts: &[String]) -> Option<&str> {
+    executable_index(parts).map(|index| parts[index].as_str())
+}
+
+fn is_env_assignment(part: &str) -> bool {
+    let Some((name, _)) = part.split_once('=') else {
+        return false;
+    };
+    !name.is_empty()
+        && name.starts_with(|character: char| character.is_ascii_alphabetic() || character == '_')
+        && name
+            .chars()
+            .all(|character| character.is_ascii_alphanumeric() || character == '_')
 }
 
 const ALWAYS_BLOCKING: &[&str] = &[
@@ -130,9 +161,10 @@ const INTERACTIVE_WITHOUT_ARGS: &[&str] = &[
 ];
 
 fn is_blocking(parts: &[String], blocking_commands: &[String]) -> bool {
-    let Some(executable) = parts.first().map(String::as_str) else {
+    let Some(index) = executable_index(parts) else {
         return false;
     };
+    let executable = parts[index].as_str();
     if blocking_commands
         .iter()
         .any(|command| command == executable)
@@ -140,7 +172,7 @@ fn is_blocking(parts: &[String], blocking_commands: &[String]) -> bool {
         return true;
     }
     ALWAYS_BLOCKING.contains(&executable)
-        || (parts.len() == 1 && INTERACTIVE_WITHOUT_ARGS.contains(&executable))
+        || (parts.len() == index + 1 && INTERACTIVE_WITHOUT_ARGS.contains(&executable))
 }
 
 fn default_invocation() -> (&'static str, &'static str) {
@@ -207,7 +239,15 @@ mod tests {
     #[test]
     fn detects_blocking_commands() {
         assert!(is_blocking(&[String::from("vim")], &[]));
+        assert!(is_blocking(
+            &[String::from("sudo"), String::from("vim")],
+            &[]
+        ));
         assert!(is_blocking(&[String::from("python")], &[]));
+        assert!(is_blocking(
+            &[String::from("sudo"), String::from("python")],
+            &[]
+        ));
         assert!(!is_blocking(
             &[String::from("python"), String::from("script.py")],
             &[]
@@ -217,6 +257,23 @@ mod tests {
             &[String::from("my-editor")]
         ));
         assert!(!is_blocking(&[], &[]));
+    }
+
+    #[test]
+    fn looks_past_prefixes_for_slow_commands() {
+        let slow = vec![String::from("gradle")];
+        assert!(is_slow(
+            &[
+                String::from("sudo"),
+                String::from("gradle"),
+                String::from("build")
+            ],
+            &slow
+        ));
+        assert!(is_slow(
+            &[String::from("FOO=bar"), String::from("gradle")],
+            &slow
+        ));
     }
 
     #[test]
