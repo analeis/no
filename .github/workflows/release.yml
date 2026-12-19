@@ -1,4 +1,4 @@
-name: release
+name: Release
 
 on:
   push:
@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
   verify:
+    name: Verify tag
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -30,32 +31,43 @@ jobs:
         run: cargo test --workspace --all-features --locked
 
   build:
+    name: Build (${{ matrix.label }})
     needs: verify
     strategy:
       fail-fast: false
       matrix:
         include:
           - target: x86_64-unknown-linux-musl
+            label: Linux x64
+            slug: linux-x86_64
             os: ubuntu-latest
             binary: no
             archive: tar.gz
             cross: false
           - target: aarch64-unknown-linux-musl
+            label: Linux arm64
+            slug: linux-aarch64
             os: ubuntu-latest
             binary: no
             archive: tar.gz
             cross: true
           - target: x86_64-apple-darwin
+            label: macOS x64
+            slug: macos-x86_64
             os: macos-latest
             binary: no
             archive: tar.gz
             cross: false
           - target: aarch64-apple-darwin
+            label: macOS arm64
+            slug: macos-aarch64
             os: macos-latest
             binary: no
             archive: tar.gz
             cross: false
           - target: x86_64-pc-windows-msvc
+            label: Windows x64
+            slug: windows-x86_64
             os: windows-latest
             binary: no.exe
             archive: zip
@@ -82,7 +94,7 @@ jobs:
       - name: Package
         shell: bash
         run: |
-          name="no-${GITHUB_REF_NAME}-${{ matrix.target }}"
+          name="no-${GITHUB_REF_NAME}-${{ matrix.slug }}"
           mkdir -p "dist/$name"
           cp "target/${{ matrix.target }}/release/${{ matrix.binary }}" "dist/$name/"
           cp README.md LICENSE "dist/$name/"
@@ -93,11 +105,12 @@ jobs:
           fi
       - uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.target }}
+          name: ${{ matrix.slug }}
           path: dist/*
           if-no-files-found: error
 
   publish:
+    name: Publish
     needs: build
     runs-on: ubuntu-latest
     permissions:
