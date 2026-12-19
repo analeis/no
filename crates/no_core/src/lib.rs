@@ -13,3 +13,6 @@ pub use context::Context;
 pub use correction::Correction;
 pub use rule::RuleDef;
 pub use shell::Shell;
+
+#[cfg(test)]
+mod test_support;
