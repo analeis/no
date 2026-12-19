@@ -71,13 +71,6 @@ When the shell or a terminal multiplexer already has the error text, `no` reads
 it instead of running the command again. Set `NO_ERROR_MSG` to pass it in
 directly, or rely on the tmux, screen and zellij capture.
 
-## Development
-
-```bash
-cargo build
-cargo test
-```
-
 ## License
 
 MIT. See [LICENSE](LICENSE).

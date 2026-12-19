@@ -20,14 +20,21 @@ cargo build --release
 ls -l target/release/no
 ```
 
+6. Review `docs/RELEASE_NOTES.md`, which is appended to the release body.
+
 ## Tagging
+
+Tags are signed with the SSH signing key configured for this repository.
 
 ```bash
 git switch main
 git pull
-git tag -a v0.1.0 -m "v0.1.0"
+git tag -s v0.1.0 -m "v0.1.0"
 git push origin v0.1.0
 ```
+
+The signing key must be registered on GitHub as a signing key, otherwise the
+tag shows as unverified.
 
 The tag starts `release.yml`, which:
 
