@@ -5,7 +5,7 @@ ported.
 
 ## Implemented
 
-45 of 169 reference rules.
+50 of 169 reference rules.
 
 ### Shell and parsing
 
@@ -24,14 +24,18 @@ ported.
 
 ### Git
 
+* `git_bisect_usage`
 * `git_branch_0flag`
 * `git_branch_exists`
 * `git_branch_list`
 * `git_clone_git_clone`
 * `git_clone_missing`
+* `git_commit_add`
 * `git_commit_amend`
 * `git_commit_reset`
 * `git_diff_staged`
+* `git_fix_stash`
+* `git_flag_after_filename`
 * `git_hook_bypass`
 * `git_main_master`
 * `git_merge_unrelated`
@@ -40,6 +44,7 @@ ported.
 * `git_push_force`
 * `git_push_pull`
 * `git_remote_delete`
+* `git_remote_seturl_add`
 * `git_rm_recursive`
 * `git_two_dashes`
 
@@ -69,6 +74,6 @@ ported.
 
 ## Pending
 
-124 reference rules remain, mostly app specific corrections for package
+119 reference rules remain, mostly app specific corrections for package
 managers, cloud tools, containers and language tooling. This page is updated
 with each rule wave.
