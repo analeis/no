@@ -31,7 +31,8 @@ v0.1.0 is the first release. Rule coverage is tracked in
 
 ## Shells
 
-bash, zsh, fish, nushell, PowerShell and pwsh, tcsh, csh.
+bash, zsh and fish are supported today. nushell, PowerShell and pwsh, tcsh
+and csh are planned.
 
 ## Platforms
 
