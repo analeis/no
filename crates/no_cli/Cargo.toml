@@ -22,6 +22,7 @@ no_core.workspace = true
 no_platform.workspace = true
 no_rules.workspace = true
 no_shells.workspace = true
+which.workspace = true
 
 [dev-dependencies]
 assert_cmd.workspace = true

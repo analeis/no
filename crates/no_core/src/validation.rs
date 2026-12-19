@@ -19,7 +19,7 @@ pub fn is_valid(correction: &str, context: &Context) -> bool {
         return Path::new(executable).exists();
     }
 
-    context.executables.contains(executable)
+    context.resolver.resolves(executable)
         || context.shell.builtins().contains(&executable)
         || context.aliases.contains_key(executable)
 }
@@ -55,19 +55,16 @@ fn is_operator(part: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use std::collections::{HashMap, HashSet};
+    use std::collections::HashMap;
 
     use super::is_valid;
-    use crate::test_support::TestShell;
+    use crate::test_support::{TestResolver, TestShell};
     use crate::{Config, Context};
 
-    fn check(correction: &str, executables: &[&str], aliases: &[&str]) -> bool {
+    fn check(correction: &str, executables: &[&'static str], aliases: &[&str]) -> bool {
         let shell = TestShell;
         let config = Config::default();
-        let executables: HashSet<String> = executables
-            .iter()
-            .map(|value| (*value).to_string())
-            .collect();
+        let resolver = TestResolver(executables.to_vec());
         let aliases: HashMap<String, String> = aliases
             .iter()
             .map(|value| ((*value).to_string(), String::new()))
@@ -75,7 +72,7 @@ mod tests {
         let context = Context {
             shell: &shell,
             config: &config,
-            executables: &executables,
+            resolver: &resolver,
             aliases: &aliases,
         };
         is_valid(correction, &context)
