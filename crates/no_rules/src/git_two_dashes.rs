@@ -1,6 +1,6 @@
 use no_core::{Command, Context, RuleDef};
 
-use crate::git::git_support;
+use crate::support::git::git_support;
 use crate::support::replace_argument;
 
 pub const RULE: RuleDef = RuleDef::new("git_two_dashes", 1000, true, true, matches, corrections);

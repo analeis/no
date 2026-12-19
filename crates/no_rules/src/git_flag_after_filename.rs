@@ -3,7 +3,7 @@ use std::sync::LazyLock;
 use no_core::{Command, Context, RuleDef};
 use regex_lite::Regex;
 
-use crate::git::git_support;
+use crate::support::git::git_support;
 
 static BAD_FLAG: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"fatal: bad flag '(.*?)' used after filename").expect("valid pattern")

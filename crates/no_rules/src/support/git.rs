@@ -3,7 +3,7 @@ use std::sync::LazyLock;
 use no_core::{Command, Context};
 use regex_lite::Regex;
 
-use crate::support::is_app;
+use super::apps::is_app;
 
 static ALIAS: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"trace: alias expansion: ([^ ]*) => ([^\n]*)").expect("valid pattern")

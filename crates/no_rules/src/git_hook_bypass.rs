@@ -1,6 +1,6 @@
 use no_core::{Command, Context, RuleDef};
 
-use crate::git::git_support;
+use crate::support::git::git_support;
 use crate::support::replace_argument;
 
 const HOOKED_COMMANDS: [&str; 3] = ["am", "commit", "push"];

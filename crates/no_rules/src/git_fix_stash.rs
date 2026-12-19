@@ -1,6 +1,6 @@
 use no_core::{Command, Context, RuleDef};
 
-use crate::git::git_support;
+use crate::support::git::git_support;
 use crate::support::{get_closest, replace_argument};
 
 const STASH_COMMANDS: &[&str] = &[
