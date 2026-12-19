@@ -2,7 +2,9 @@ use std::path::Path;
 
 use crate::Context;
 
-const PRIVILEGE_PREFIXES: &[&str] = &["sudo", "doas"];
+const PREFIXES: &[&str] = &[
+    "sudo", "doas", "env", "time", "command", "builtin", "nohup", "nice", "!",
+];
 
 /// Returns true when the first executable of the correction can run in the
 /// current context.
@@ -25,7 +27,7 @@ pub fn is_valid(correction: &str, context: &Context) -> bool {
 fn first_executable(parts: &[String]) -> Option<&str> {
     for part in parts {
         let part = part.as_str();
-        if is_env_assignment(part) || PRIVILEGE_PREFIXES.contains(&part) {
+        if is_env_assignment(part) || PREFIXES.contains(&part) {
             continue;
         }
         if is_operator(part) {
@@ -104,6 +106,10 @@ mod tests {
     fn looks_past_prefixes() {
         assert!(check("sudo cargo test", &["cargo"], &[]));
         assert!(check("FOO=bar cargo test", &["cargo"], &[]));
+        assert!(check("env FOO=bar cargo test", &["cargo"], &[]));
+        assert!(check("time cargo test", &["cargo"], &[]));
+        assert!(check("nohup cargo test", &["cargo"], &[]));
+        assert!(check("! cargo test", &["cargo"], &[]));
         assert!(!check("sudo missing", &["cargo"], &[]));
     }
 
