@@ -1,6 +1,8 @@
+pub mod apt_get_search;
 pub mod cd_cs;
 pub mod cd_mkdir;
 pub mod cd_parent;
+pub mod docker_login;
 pub mod dry;
 pub mod fix_alt_space;
 pub mod git;
@@ -14,6 +16,7 @@ pub mod git_not_command;
 pub mod git_push;
 pub mod git_remote_delete;
 pub mod git_two_dashes;
+pub mod grep_recursive;
 pub mod has_exists_script;
 pub mod ls_lah;
 pub mod man_no_space;
