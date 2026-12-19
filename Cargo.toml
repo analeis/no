@@ -45,3 +45,9 @@ all = { level = "warn", priority = -1 }
 
 [workspace.lints.cargo]
 unused_workspace_dependencies = "allow"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
