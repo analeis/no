@@ -54,8 +54,16 @@ pub fn capture_with_env(
         command.process_group(0);
     }
 
+    #[cfg(windows)]
+    let job = job::Job::create();
+
     let mut child = command.spawn()?;
     drop(command);
+
+    #[cfg(windows)]
+    if let Some(job) = &job {
+        job.assign(&child);
+    }
 
     #[cfg(unix)]
     let read = {
@@ -91,6 +99,10 @@ pub fn capture_with_env(
     };
 
     if !finished {
+        #[cfg(windows)]
+        if let Some(job) = &job {
+            job.terminate();
+        }
         terminate(&mut child);
     }
     let _ = child.wait();
@@ -127,6 +139,105 @@ fn terminate(child: &mut Child) {
 #[cfg(not(unix))]
 fn terminate(child: &mut Child) {
     let _ = child.kill();
+}
+
+#[cfg(windows)]
+#[allow(unsafe_code)]
+mod job {
+    use std::process::Child;
+
+    use windows_sys::Win32::Foundation::{CloseHandle, HANDLE};
+    use windows_sys::Win32::System::JobObjects::{
+        AssignProcessToJobObject, CreateJobObjectW, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+        JOBOBJECT_EXTENDED_LIMIT_INFORMATION, JobObjectExtendedLimitInformation,
+        SetInformationJobObject, TerminateJobObject,
+    };
+    use windows_sys::Win32::System::Threading::{
+        OpenProcess, PROCESS_SET_QUOTA, PROCESS_TERMINATE,
+    };
+
+    /// A Job Object that kills every process in it when the handle closes.
+    pub struct Job(HANDLE);
+
+    impl Job {
+        pub fn create() -> Option<Self> {
+            // SAFETY: the returned handle is owned by this value and closed on
+            // drop. The information struct is a plain FFI value.
+            unsafe {
+                let handle = CreateJobObjectW(std::ptr::null(), std::ptr::null());
+                if handle.is_null() {
+                    return None;
+                }
+
+                let mut info: JOBOBJECT_EXTENDED_LIMIT_INFORMATION = std::mem::zeroed();
+                info.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+                let size =
+                    u32::try_from(std::mem::size_of::<JOBOBJECT_EXTENDED_LIMIT_INFORMATION>())
+                        .ok()?;
+                let result = SetInformationJobObject(
+                    handle,
+                    JobObjectExtendedLimitInformation,
+                    (&raw const info).cast(),
+                    size,
+                );
+                if result == 0 {
+                    CloseHandle(handle);
+                    return None;
+                }
+
+                Some(Self(handle))
+            }
+        }
+
+        pub fn assign(&self, child: &Child) -> bool {
+            // SAFETY: the job handle is valid and the process handle is closed
+            // before returning.
+            unsafe {
+                let process = OpenProcess(PROCESS_SET_QUOTA | PROCESS_TERMINATE, 0, child.id());
+                if process.is_null() {
+                    return false;
+                }
+                let result = AssignProcessToJobObject(self.0, process);
+                CloseHandle(process);
+                result != 0
+            }
+        }
+
+        pub fn terminate(&self) {
+            // SAFETY: the job handle is valid.
+            unsafe {
+                TerminateJobObject(self.0, 1);
+            }
+        }
+    }
+
+    impl Drop for Job {
+        fn drop(&mut self) {
+            // SAFETY: the handle is closed exactly once.
+            unsafe {
+                CloseHandle(self.0);
+            }
+        }
+    }
+}
+
+#[cfg(all(test, windows))]
+mod windows_tests {
+    use super::capture;
+    use std::time::{Duration, Instant};
+
+    #[test]
+    fn kills_the_process_tree_on_timeout() {
+        let started = Instant::now();
+        let output = capture(
+            "cmd",
+            &["/C", "ping -n 30 127.0.0.1"],
+            Duration::from_millis(300),
+        )
+        .unwrap();
+        assert!(output.is_none());
+        assert!(started.elapsed() < Duration::from_secs(10));
+    }
 }
 
 #[cfg(all(test, unix))]

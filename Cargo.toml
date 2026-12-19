@@ -30,6 +30,7 @@ tempfile = "3"
 thiserror = "2"
 toml = "1"
 which = "8"
+windows-sys = "0.101"
 
 no_core = { path = "crates/no_core" }
 no_platform = { path = "crates/no_platform" }
@@ -37,7 +38,7 @@ no_rules = { path = "crates/no_rules" }
 no_shells = { path = "crates/no_shells" }
 
 [workspace.lints.rust]
-unsafe_code = "forbid"
+unsafe_code = "deny"
 
 [workspace.lints.clippy]
 all = { level = "warn", priority = -1 }
