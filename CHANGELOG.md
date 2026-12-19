@@ -14,6 +14,7 @@
 ### Changed
 
 * reruns use the detected shell and honor slow and blocking commands
+* executable resolution is on demand, rules use regex-lite, and the release profile is tuned for size
 
 ### Fixed
 
