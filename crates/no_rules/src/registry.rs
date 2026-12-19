@@ -41,3 +41,34 @@ static RULES: &[RuleDef] = &[
 pub fn rules() -> &'static [RuleDef] {
     RULES
 }
+
+#[cfg(test)]
+mod tests {
+    use super::rules;
+
+    #[test]
+    fn the_rule_matrix_matches_the_registry() {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../docs/RULES.md");
+        let document = std::fs::read_to_string(path).expect("the rule matrix exists");
+
+        for rule in rules() {
+            assert!(
+                document.contains(&format!("`{}`", rule.name)),
+                "{} is missing from docs/RULES.md",
+                rule.name
+            );
+        }
+        assert!(
+            document.contains(&format!("{} of 169 reference rules", rules().len())),
+            "the rule count in docs/RULES.md is stale"
+        );
+    }
+
+    #[test]
+    fn rule_names_are_unique() {
+        let mut names: Vec<&str> = rules().iter().map(|rule| rule.name).collect();
+        names.sort_unstable();
+        names.dedup();
+        assert_eq!(names.len(), rules().len());
+    }
+}
