@@ -22,11 +22,11 @@ struct Case {
     shell: Option<String>,
 }
 
-struct AcceptAll;
+struct NoExecutables;
 
-impl Resolver for AcceptAll {
+impl Resolver for NoExecutables {
     fn resolves(&self, _: &str) -> bool {
-        true
+        false
     }
 }
 
@@ -108,7 +108,7 @@ fn every_ported_rule_has_a_fixture() {
 fn replays_the_reference_fixtures() {
     let shell = Bash;
     let config = Config::default();
-    let resolver = AcceptAll;
+    let resolver = NoExecutables;
     let aliases = HashMap::new();
     let history = EmptyHistory;
     let files = EmptyFiles;
