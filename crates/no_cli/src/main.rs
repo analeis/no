@@ -103,7 +103,7 @@ fn collect_corrections(
 
     let command = Command::new(script, output, parts);
     let aliases = shell.parse_aliases(&std::env::var("NO_SHELL_ALIASES").unwrap_or_default());
-    let resolver = SystemResolver;
+    let resolver = SystemResolver::new();
     let history = ShellHistory {
         lines: no_shells::read_history(shell, config.general.history_limit),
     };

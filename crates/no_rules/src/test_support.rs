@@ -9,11 +9,15 @@ pub fn command(script: &str, output: &str) -> Command {
     Command::new(script, Some(output.to_string()), shell.split(script))
 }
 
-struct NoResolver;
+pub struct TestResolver(pub Vec<String>);
 
-impl Resolver for NoResolver {
-    fn resolves(&self, _: &str) -> bool {
-        false
+impl Resolver for TestResolver {
+    fn resolves(&self, command: &str) -> bool {
+        self.0.iter().any(|candidate| candidate == command)
+    }
+
+    fn executables(&self) -> &[String] {
+        &self.0
     }
 }
 
@@ -29,6 +33,16 @@ pub struct TestFiles {
     pub dirs: HashMap<PathBuf, Vec<String>>,
     pub files: HashSet<PathBuf>,
     pub cwd: PathBuf,
+}
+
+impl Default for TestFiles {
+    fn default() -> Self {
+        Self {
+            dirs: HashMap::new(),
+            files: HashSet::new(),
+            cwd: PathBuf::from("/"),
+        }
+    }
 }
 
 impl Files for TestFiles {
@@ -49,42 +63,29 @@ impl Files for TestFiles {
     }
 }
 
-fn empty_files() -> TestFiles {
-    TestFiles {
-        dirs: HashMap::new(),
-        files: HashSet::new(),
-        cwd: PathBuf::from("/"),
-    }
+#[derive(Default)]
+pub struct TestContext {
+    pub history: Vec<String>,
+    pub executables: Vec<String>,
+    pub files: TestFiles,
 }
 
 pub fn with_context<R>(f: impl FnOnce(&Context) -> R) -> R {
-    let files = empty_files();
-    context_with(Vec::new(), &files, f)
+    context_with(&TestContext::default(), f)
 }
 
-#[allow(dead_code)]
-pub fn context_with_history<R>(lines: Vec<String>, f: impl FnOnce(&Context) -> R) -> R {
-    let files = empty_files();
-    context_with(lines, &files, f)
-}
-
-#[allow(dead_code)]
-pub fn context_with_files<R>(files: &TestFiles, f: impl FnOnce(&Context) -> R) -> R {
-    context_with(Vec::new(), files, f)
-}
-
-fn context_with<R>(lines: Vec<String>, files: &TestFiles, f: impl FnOnce(&Context) -> R) -> R {
+pub fn context_with<R>(setup: &TestContext, f: impl FnOnce(&Context) -> R) -> R {
     let shell = Bash;
     let config = Config::default();
-    let resolver = NoResolver;
+    let resolver = TestResolver(setup.executables.clone());
     let aliases = HashMap::new();
-    let history = TestHistory(lines);
+    let history = TestHistory(setup.history.clone());
     f(&Context {
         shell: &shell,
         config: &config,
         resolver: &resolver,
         aliases: &aliases,
         history: &history,
-        files,
+        files: &setup.files,
     })
 }

@@ -5,6 +5,11 @@ use crate::{Config, Files, History, Shell};
 /// Answers whether a command name can run.
 pub trait Resolver {
     fn resolves(&self, command: &str) -> bool;
+
+    /// Every executable name, when the implementation can enumerate them.
+    fn executables(&self) -> &[String] {
+        &[]
+    }
 }
 
 /// Everything a rule may read besides the command itself.

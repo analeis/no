@@ -1,12 +1,31 @@
 use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
 
 use no_core::{Files, History, Resolver};
 
-pub struct SystemResolver;
+pub struct SystemResolver {
+    executables: OnceLock<Vec<String>>,
+}
+
+impl SystemResolver {
+    pub fn new() -> Self {
+        Self {
+            executables: OnceLock::new(),
+        }
+    }
+}
 
 impl Resolver for SystemResolver {
     fn resolves(&self, command: &str) -> bool {
         which::which(command).is_ok()
+    }
+
+    fn executables(&self) -> &[String] {
+        self.executables.get_or_init(|| {
+            let mut names: Vec<String> = no_platform::executables().into_iter().collect();
+            names.sort_unstable();
+            names
+        })
     }
 }
 

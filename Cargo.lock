@@ -373,6 +373,7 @@ name = "no_platform"
 version = "0.1.0"
 dependencies = [
  "nix",
+ "tempfile",
  "windows-sys 0.101.0",
 ]
 
