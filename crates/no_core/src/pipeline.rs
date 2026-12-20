@@ -24,7 +24,11 @@ pub fn correct(command: &Command, rules: &[RuleDef], context: &Context) -> Vec<C
                 continue;
             }
             let multiplier = i32::try_from(index + 1).unwrap_or(i32::MAX);
-            corrections.push(Correction::new(script, multiplier.saturating_mul(priority)));
+            corrections.push(Correction::new(
+                script,
+                multiplier.saturating_mul(priority),
+                rule.name,
+            ));
         }
     }
 
