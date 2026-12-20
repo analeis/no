@@ -37,8 +37,7 @@ pub fn git_support(command: &Command, context: &Context) -> Option<Command> {
     let Some(script) = replace_alias(&command.script, alias.as_str(), &expansion) else {
         return Some(command.clone());
     };
-    let parts = context.shell.split(&script);
-    Some(command.with_script(script, parts))
+    Some(command.with_script(script, context.shell))
 }
 
 fn is_word(character: char) -> bool {

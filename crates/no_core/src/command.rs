@@ -1,3 +1,5 @@
+use crate::shell::Shell;
+
 /// A command that failed, with its captured output and parsed parts.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Command {
@@ -30,11 +32,14 @@ impl Command {
         self.parts.first().map(String::as_str)
     }
 
+    /// Returns a copy with a new script, keeping the output and re-splitting
+    /// the script with `shell`.
     #[must_use]
-    /// Returns a copy with a new script and parts, keeping the output.
-    pub fn with_script(&self, script: impl Into<String>, parts: Vec<String>) -> Self {
+    pub fn with_script(&self, script: impl Into<String>, shell: &dyn Shell) -> Self {
+        let script = script.into();
+        let parts = shell.split(&script);
         Self {
-            script: script.into(),
+            script,
             output: self.output.clone(),
             parts,
         }
@@ -44,6 +49,7 @@ impl Command {
 #[cfg(test)]
 mod tests {
     use super::Command;
+    use crate::test_support::TestShell;
 
     #[test]
     fn exposes_the_script_and_parts() {
@@ -55,7 +61,7 @@ mod tests {
     #[test]
     fn keeps_the_output_when_the_script_changes() {
         let command = Command::new("cd..", Some("not found".into()), vec!["cd..".into()]);
-        let updated = command.with_script("cd ..", vec!["cd".into(), "..".into()]);
+        let updated = command.with_script("cd ..", &TestShell);
         assert_eq!(updated.script, "cd ..");
         assert_eq!(updated.output.as_deref(), Some("not found"));
     }
