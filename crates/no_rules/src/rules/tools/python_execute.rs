@@ -1,7 +1,10 @@
+//! Adds the `.py` extension when running a module.
+
 use no_core::{Command, Context, RuleDef};
 
 use crate::support::is_app;
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("python_execute", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, _: &Context) -> bool {

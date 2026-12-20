@@ -1,5 +1,8 @@
+//! Adds the missing space in `mandiff`.
+
 use no_core::{Command, Context, RuleDef};
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("man_no_space", 2000, true, true, matches, corrections);
 
 fn matches(command: &Command, _: &Context) -> bool {

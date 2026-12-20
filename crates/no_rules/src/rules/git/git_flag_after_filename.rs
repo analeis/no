@@ -1,3 +1,5 @@
+//! Moves a flag before the filename.
+
 use std::sync::LazyLock;
 
 use no_core::{Command, Context, RuleDef};
@@ -13,6 +15,7 @@ static BAD_OPTION: LazyLock<Regex> = LazyLock::new(|| {
         .expect("valid pattern")
 });
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new(
     "git_flag_after_filename",
     1000,

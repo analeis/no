@@ -1,3 +1,5 @@
+//! Path helpers.
+
 use std::path::{Path, PathBuf};
 
 /// Expands a leading `~` with the user's home directory.

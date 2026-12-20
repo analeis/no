@@ -1,3 +1,5 @@
+//! Sets the upstream when `git push` has none.
+
 use std::sync::LazyLock;
 
 use no_core::{Command, Context, RuleDef};
@@ -9,6 +11,7 @@ use crate::support::replace_argument;
 static UPSTREAM: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"git push (.*)").expect("valid pattern"));
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("git_push", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, context: &Context) -> bool {

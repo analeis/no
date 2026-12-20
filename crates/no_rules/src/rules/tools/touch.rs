@@ -1,3 +1,5 @@
+//! Creates the parent directory before touching a file.
+
 use std::sync::LazyLock;
 
 use no_core::{Command, Context, RuleDef};
@@ -8,6 +10,7 @@ use crate::support::is_app;
 static TOUCH: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"touch: (?:cannot touch ')?(.+)/.+'?:").expect("valid pattern"));
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("touch", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, _: &Context) -> bool {

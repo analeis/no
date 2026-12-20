@@ -1,3 +1,5 @@
+//! Shell and command line corrections.
+
 pub mod cd_correction;
 pub mod cd_cs;
 pub mod cd_mkdir;

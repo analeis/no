@@ -1,3 +1,5 @@
+//! Adds `--no-verify` to hooked commands.
+
 use no_core::{Command, Context, RuleDef};
 
 use crate::support::git::git_support;
@@ -5,6 +7,7 @@ use crate::support::replace_argument;
 
 const HOOKED_COMMANDS: [&str; 3] = ["am", "commit", "push"];
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("git_hook_bypass", 1100, true, false, matches, corrections);
 
 fn matches(command: &Command, context: &Context) -> bool {

@@ -1,3 +1,5 @@
+//! Helpers for reading command history.
+
 use no_core::{Command, Context};
 
 /// Every command name the shell can run: executables plus aliases.

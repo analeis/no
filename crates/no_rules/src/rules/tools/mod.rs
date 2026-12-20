@@ -1,3 +1,5 @@
+//! Corrections for specific programs.
+
 pub mod apt_get_search;
 pub mod docker_login;
 pub mod go_run;

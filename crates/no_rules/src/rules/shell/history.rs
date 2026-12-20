@@ -1,7 +1,10 @@
+//! Suggests a similar command from history.
+
 use no_core::{Command, Context, RuleDef};
 
 use crate::support::{get_close_matches, get_closest, get_valid_history_without_current};
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("history", 9999, true, true, matches, corrections);
 
 fn matches(command: &Command, context: &Context) -> bool {

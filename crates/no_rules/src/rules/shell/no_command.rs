@@ -1,9 +1,12 @@
+//! Suggests the closest program for an unknown command.
+
 use no_core::{Command, Context, RuleDef};
 
 use crate::support::{
     get_all_executables, get_close_matches, get_closest, get_valid_history_without_current,
 };
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("no_command", 3000, true, true, matches, corrections);
 
 fn matches(command: &Command, context: &Context) -> bool {

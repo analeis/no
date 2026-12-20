@@ -1,5 +1,8 @@
+//! Adds the missing space in `cd..`.
+
 use no_core::{Command, Context, RuleDef};
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("cd_parent", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, _: &Context) -> bool {

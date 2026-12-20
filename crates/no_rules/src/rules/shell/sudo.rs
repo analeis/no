@@ -1,5 +1,8 @@
+//! Prepends `sudo` after a permission error.
+
 use no_core::{Command, Context, RuleDef};
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("sudo", 1000, true, true, matches, corrections);
 
 const PATTERNS: &[&str] = &[

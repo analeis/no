@@ -1,5 +1,8 @@
+//! Turns the `cs` typo into `cd`.
+
 use no_core::{Command, Context, RuleDef};
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("cd_cs", 900, true, true, matches, corrections);
 
 fn matches(command: &Command, _: &Context) -> bool {

@@ -1,7 +1,10 @@
+//! Swaps `main` and `master` after a pathspec error.
+
 use no_core::{Command, Context, RuleDef};
 
 use crate::support::git::git_support;
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("git_main_master", 1200, true, true, matches, corrections);
 
 fn matches(command: &Command, context: &Context) -> bool {

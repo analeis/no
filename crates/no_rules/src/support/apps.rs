@@ -1,3 +1,5 @@
+//! Checks for the program a command calls.
+
 use no_core::Command;
 
 /// Returns true when the first part of the command is one of `apps`.

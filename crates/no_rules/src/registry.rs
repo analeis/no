@@ -1,3 +1,5 @@
+//! The ordered list of every rule.
+
 use no_core::RuleDef;
 
 use crate::rules::{git, shell, tools};

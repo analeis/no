@@ -1,3 +1,5 @@
+//! Helpers for rewriting command arguments.
+
 use super::difflib::get_close_matches;
 
 /// Replaces one argument in a command line.

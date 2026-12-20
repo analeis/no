@@ -1,5 +1,8 @@
+//! Removes a repeated first word.
+
 use no_core::{Command, Context, RuleDef};
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("dry", 900, true, true, matches, corrections);
 
 fn matches(command: &Command, _: &Context) -> bool {

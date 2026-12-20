@@ -1,3 +1,5 @@
+//! Suggests the closest git subcommand.
+
 use std::sync::LazyLock;
 
 use no_core::{Command, Context, RuleDef};
@@ -9,6 +11,7 @@ use crate::support::{get_all_matched_commands, replace_command};
 static BROKEN: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"git: '([^']*)' is not a git command").expect("valid pattern"));
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("git_not_command", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, context: &Context) -> bool {

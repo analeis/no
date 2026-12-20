@@ -1,3 +1,5 @@
+//! Reuses an absolute path from history.
+
 use std::sync::LazyLock;
 
 use no_core::{Command, Context, RuleDef};
@@ -17,6 +19,7 @@ static PATTERNS: LazyLock<Vec<Regex>> = LazyLock::new(|| {
     .collect()
 });
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("path_from_history", 800, true, true, matches, corrections);
 
 fn destination(command: &Command) -> Option<&str> {

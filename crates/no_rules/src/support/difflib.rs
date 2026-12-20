@@ -1,3 +1,5 @@
+//! A port of the reference fuzzy matching.
+
 use std::collections::HashMap;
 
 /// Returns the closest matches for `word`, best first.

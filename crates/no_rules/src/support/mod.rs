@@ -1,3 +1,5 @@
+//! Shared helpers for the rule catalog.
+
 pub mod apps;
 pub mod commands;
 pub mod difflib;

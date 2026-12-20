@@ -1,5 +1,8 @@
+//! Removes a trailing cedilla.
+
 use no_core::{Command, Context, RuleDef};
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new(
     "remove_trailing_cedilla",
     1000,

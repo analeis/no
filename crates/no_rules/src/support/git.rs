@@ -1,3 +1,5 @@
+//! Shared behavior for git rules.
+
 use std::sync::LazyLock;
 
 use no_core::{Command, Context};

@@ -1,3 +1,5 @@
+//! Spellchecks each component of a failed `cd`.
+
 use std::path::{Path, PathBuf};
 
 use no_core::{Command, Context, Files, RuleDef};
@@ -7,6 +9,7 @@ use crate::support::{get_close_matches, is_app, restore_sudo, strip_sudo};
 
 const MAX_ALLOWED_DIFF: f64 = 0.6;
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("cd_correction", 1000, true, true, matches, corrections);
 
 fn sub_dirs(files: &dyn Files, parent: &Path) -> Vec<String> {

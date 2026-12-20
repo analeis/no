@@ -1,3 +1,5 @@
+//! Helpers for commands that need sudo.
+
 use no_core::{Command, Context};
 
 /// Removes a leading `sudo` and reports whether it was there.

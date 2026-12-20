@@ -1,3 +1,5 @@
+//! Removes a copied `$` prompt.
+
 use std::sync::LazyLock;
 
 use no_core::{Command, Context, RuleDef};
@@ -6,6 +8,7 @@ use regex_lite::Regex;
 static PROMPT: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^[\s]*\$ [\S]+").expect("valid pattern"));
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new(
     "remove_shell_prompt_literal",
     1000,
