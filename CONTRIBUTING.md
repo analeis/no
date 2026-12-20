@@ -32,10 +32,10 @@ contribute a pull request.
 
 ## Rust version
 
-The workspace targets Rust 1.86, declared in `Cargo.toml` as `rust-version`.
-Edition 2024 needs 1.85, and trait upcasting used by the shell integration
-needs 1.86. Keep new code compatible with the declared version, and bump it
-deliberately with a changelog note.
+The workspace targets Rust 1.88, declared in `Cargo.toml` as `rust-version`.
+Edition 2024 needs 1.85, trait upcasting needs 1.86, `std::io::pipe` needs 1.87
+and let chains need 1.88. Keep new code compatible with the declared version,
+and bump it deliberately with a changelog note.
 
 ## Checks
 
