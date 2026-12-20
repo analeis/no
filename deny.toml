@@ -9,6 +9,9 @@ allow = [
     "Unlicense",
 ]
 
+# Known duplicates, all transitive and none in the release binary:
+# * syn 2 and 3 from proc macro crates (derive_more, clap_derive, serde_derive)
+# * getrandom 0.3 and 0.4 from development dependencies (proptest, tempfile)
 [bans]
 multiple-versions = "warn"
 
