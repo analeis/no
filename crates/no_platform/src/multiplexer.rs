@@ -77,15 +77,29 @@ pub fn parse_pane(text: &str, script: &str, prefix: Option<&str>) -> Option<Stri
             .trim_end()
             .to_string()
     });
+    let marker = prompt.as_deref().and_then(|prompt| {
+        prompt
+            .chars()
+            .rev()
+            .find(|character| !character.is_whitespace())
+    });
 
     let start = lines
         .iter()
         .rposition(|line| line.contains(script) && is_prompt(line, prompt.as_deref()))
         .or_else(|| lines.iter().rposition(|line| line.contains(script)))?;
 
+    let after = &lines[start + 1..];
+    let exact_prompt = after.iter().any(|line| is_prompt(line, prompt.as_deref()));
+
     let mut output: Vec<&str> = Vec::new();
-    for line in &lines[start + 1..] {
-        if is_prompt(line, prompt.as_deref()) {
+    for line in after {
+        let finished = if exact_prompt {
+            is_prompt(line, prompt.as_deref())
+        } else {
+            is_marker(line, marker)
+        };
+        if finished {
             break;
         }
         output.push(line);
@@ -100,6 +114,12 @@ pub fn parse_pane(text: &str, script: &str, prefix: Option<&str>) -> Option<Stri
 
 fn is_prompt(line: &str, prompt: Option<&str>) -> bool {
     prompt.is_some_and(|prompt| !prompt.is_empty() && line.trim_end().starts_with(prompt))
+}
+
+/// Prompts usually end with the marker, so a line that does is treated as a
+/// new prompt when the exact prompt text changed.
+fn is_marker(line: &str, marker: Option<char>) -> bool {
+    marker.is_some_and(|marker| line.trim_end().ends_with(marker))
 }
 
 fn strip_ansi(text: &str) -> String {
@@ -199,6 +219,24 @@ mod tests {
         assert_eq!(
             parse_pane(pane, "git psuh", None),
             Some(String::from("fatal: nope"))
+        );
+    }
+
+    #[test]
+    fn falls_back_to_the_marker_when_the_prompt_changed() {
+        let pane = "newhost ~ % git psuh\nfatal: nope\nnewhost ~ % ";
+        assert_eq!(
+            parse_pane(pane, "git psuh", Some("oldhost ~ % ")),
+            Some(String::from("fatal: nope"))
+        );
+    }
+
+    #[test]
+    fn keeps_output_lines_that_only_contain_the_marker() {
+        let pane = "newhost ~ % git psuh\nfatal: 100% broken\nnewhost ~ % ";
+        assert_eq!(
+            parse_pane(pane, "git psuh", Some("oldhost ~ % ")),
+            Some(String::from("fatal: 100% broken"))
         );
     }
 
