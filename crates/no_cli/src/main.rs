@@ -74,7 +74,8 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
             Ok(ExitCode::SUCCESS)
         }
         Mode::Suggest | Mode::NoConfirm => choose(cli, &config, &script, &corrections),
-        Mode::CommandNotFound => unreachable!("handled before the pipeline"),
+        // Handled before the pipeline.
+        Mode::CommandNotFound => Ok(ExitCode::from(2)),
     }
 }
 
