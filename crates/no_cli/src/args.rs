@@ -13,6 +13,8 @@ pub enum Mode {
     NoConfirm,
     /// Suggest from the command not found handler
     CommandNotFound,
+    /// Emit ranked corrections for shell recovery
+    Recover,
 }
 
 #[derive(Debug, Parser)]

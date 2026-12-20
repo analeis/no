@@ -90,3 +90,47 @@ fn corrects_a_repeated_word() {
         .success()
         .stdout("cd foo\n");
 }
+
+#[test]
+fn recover_mode_emits_a_confident_candidate() {
+    let config = tempfile::tempdir().unwrap();
+    Command::cargo_bin("no")
+        .unwrap()
+        .env("NO_SHELL", "bash")
+        .env("NO_HISTFILE", "/definitely/missing/history")
+        .env("NO_ERROR_MSG", "nothing to see")
+        .env("XDG_CONFIG_HOME", config.path())
+        .args(["--mode", "recover", "--", "cd", "cd", "/tmp"])
+        .assert()
+        .success()
+        .stdout(predicate::eq("high\0cd /tmp\0"));
+}
+
+#[test]
+fn recover_mode_reports_several_candidates() {
+    let config = tempfile::tempdir().unwrap();
+    Command::cargo_bin("no")
+        .unwrap()
+        .env("NO_SHELL", "bash")
+        .env("NO_HISTFILE", "/definitely/missing/history")
+        .env("NO_ERROR_MSG", "no changes added to commit")
+        .env("XDG_CONFIG_HOME", config.path())
+        .args(["--mode", "recover", "--", "git", "commit"])
+        .assert()
+        .success()
+        .stdout(predicate::str::starts_with("medium\0"));
+}
+
+#[test]
+fn recover_mode_reports_nothing() {
+    let config = tempfile::tempdir().unwrap();
+    Command::cargo_bin("no")
+        .unwrap()
+        .env("NO_SHELL", "bash")
+        .env("NO_HISTFILE", "/definitely/missing/history")
+        .env("XDG_CONFIG_HOME", config.path())
+        .args(["--mode", "recover", "--", "echo", "hello"])
+        .assert()
+        .success()
+        .stdout("low\0");
+}

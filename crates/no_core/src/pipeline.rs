@@ -44,11 +44,30 @@ pub fn correct(command: &Command, rules: &[RuleDef], context: &Context) -> Vec<C
     corrections
 }
 
+/// Reorders corrections by how often their command appears in history.
+/// Priority always wins; history only breaks ties.
+#[must_use]
+pub fn rank_by_history(mut corrections: Vec<Correction>, context: &Context) -> Vec<Correction> {
+    let history = context.probes.history.lines();
+    corrections.sort_by_key(|correction| {
+        let head: Vec<&str> = correction.script.split(' ').take(2).collect();
+        let hits = history
+            .iter()
+            .filter(|line| {
+                let mut words = line.split(' ');
+                head.iter().all(|word| words.next() == Some(*word))
+            })
+            .count();
+        (correction.priority, std::cmp::Reverse(hits))
+    });
+    corrections
+}
+
 #[cfg(test)]
 mod tests {
-    use super::correct;
+    use super::{correct, rank_by_history};
     use crate::test_support::{TestFiles, TestHistory, TestResolver, TestShell};
-    use crate::{Command, Config, Context, Probes, RuleDef};
+    use crate::{Command, Config, Context, Correction, Probes, RuleDef};
 
     fn command(script: &str, output: Option<&str>) -> Command {
         Command::new(
@@ -167,5 +186,57 @@ mod tests {
         let corrections = correct(&command("x", None), &rules, &context);
         let scripts: Vec<&str> = corrections.iter().map(|c| c.script.as_str()).collect();
         assert_eq!(scripts, vec!["a"]);
+    }
+
+    fn with_history<R>(lines: Vec<String>, f: impl FnOnce(&Context) -> R) -> R {
+        let shell = TestShell;
+        let config = Config::default();
+        let resolver = TestResolver(Vec::new());
+        let aliases = std::collections::HashMap::new();
+        let history = TestHistory(lines);
+        let files = TestFiles::default();
+        f(&Context {
+            shell: &shell,
+            config: &config,
+            probes: Probes {
+                resolver: &resolver,
+                aliases: &aliases,
+                history: &history,
+                history_cache: &crate::HistoryCache::default(),
+                files: &files,
+            },
+        })
+    }
+
+    fn correction(script: &str, priority: i32) -> Correction {
+        Correction::new(script, priority, "test")
+    }
+
+    #[test]
+    fn history_breaks_priority_ties() {
+        with_history(
+            vec![String::from("git pull"), String::from("git pull")],
+            |context| {
+                let ranked = rank_by_history(
+                    vec![correction("git push", 1000), correction("git pull", 1000)],
+                    context,
+                );
+                assert_eq!(ranked[0].script, "git pull");
+            },
+        );
+    }
+
+    #[test]
+    fn priority_beats_history() {
+        with_history(
+            vec![String::from("git push"), String::from("git push")],
+            |context| {
+                let ranked = rank_by_history(
+                    vec![correction("git push", 2000), correction("git pull", 1000)],
+                    context,
+                );
+                assert_eq!(ranked[0].script, "git pull");
+            },
+        );
     }
 }

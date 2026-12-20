@@ -11,7 +11,7 @@ use std::process::ExitCode;
 use std::time::Duration;
 
 use clap::Parser;
-use no_core::{Command, Config, Context, Correction, Probes, Shell};
+use no_core::{Command, Confidence, Config, Context, Correction, Probes, Shell};
 use no_shells::{Integration, detect};
 
 use crate::args::{Cli, Mode, command_line};
@@ -54,7 +54,7 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
     };
 
     let corrections = collect_corrections(cli, &config, shell.as_ref(), &script);
-    if corrections.is_empty() {
+    if corrections.is_empty() && cli.mode != Mode::Recover {
         if cli.mode != Mode::Inline {
             eprintln!("no: no corrections found");
         }
@@ -76,10 +76,26 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
             println!("{}", corrections[0].script);
             Ok(ExitCode::SUCCESS)
         }
+        Mode::Recover => {
+            let confidence = Confidence::assess(&corrections);
+            print!("{}", encode(confidence, &corrections));
+            Ok(ExitCode::SUCCESS)
+        }
         Mode::Suggest | Mode::NoConfirm => choose(cli, &config, &script, &corrections),
         // Handled before the pipeline.
         Mode::CommandNotFound => Ok(ExitCode::from(2)),
     }
+}
+
+/// Encodes the recovery protocol: confidence and commands, NUL separated.
+fn encode(confidence: Confidence, corrections: &[Correction]) -> String {
+    let mut encoded = String::from(confidence.as_str());
+    for correction in corrections {
+        encoded.push('\0');
+        encoded.push_str(&correction.script);
+    }
+    encoded.push('\0');
+    encoded
 }
 
 fn collect_corrections(
@@ -128,6 +144,11 @@ fn collect_corrections(
         },
     };
     let corrections = no_core::pipeline::correct(&command, no_rules::rules(), &context);
+    let corrections = if cli.mode == Mode::Recover {
+        no_core::pipeline::rank_by_history(corrections, &context)
+    } else {
+        corrections
+    };
     if cli.debug {
         for correction in &corrections {
             eprintln!("no: {} -> {}", correction.rule, correction.script);
@@ -230,10 +251,17 @@ fn script_from_args(args: &[String], shell: &dyn Shell) -> String {
 
 #[cfg(test)]
 mod tests {
-    use no_core::Shell;
+    use no_core::{Confidence, Correction, Shell};
     use no_shells::bash::Bash;
 
-    use super::script_from_args;
+    use super::{encode, script_from_args};
+
+    #[test]
+    fn encodes_the_recovery_protocol() {
+        let corrections = vec![Correction::new("git push", 1000, "git_push")];
+        assert_eq!(encode(Confidence::High, &corrections), "high\0git push\0");
+        assert_eq!(encode(Confidence::Low, &[]), "low\0");
+    }
 
     #[test]
     fn keeps_the_quoting_of_multiple_arguments() {
