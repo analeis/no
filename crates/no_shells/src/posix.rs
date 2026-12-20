@@ -14,7 +14,7 @@ pub fn split(script: &str) -> Vec<String> {
         |parts| {
             parts
                 .into_iter()
-                .map(|part| part.replace('\u{0}', " "))
+                .map(|part| part.replace('\u{0}', "\\ "))
                 .collect()
         },
     )
@@ -37,7 +37,7 @@ mod tests {
 
     #[test]
     fn keeps_escaped_spaces() {
-        assert_eq!(split("cd a\\ b"), vec!["cd", "a b"]);
+        assert_eq!(split("cd a\\ b"), vec!["cd", "a\\ b"]);
     }
 
     #[test]
