@@ -28,7 +28,7 @@ pub mod validation;
 pub use command::Command;
 pub use config::Config;
 pub use context::{Context, Probes, Resolver};
-pub use correction::Correction;
+pub use correction::{Confidence, Correction};
 pub use files::Files;
 pub use history::{History, HistoryCache};
 pub use rule::RuleDef;
