@@ -22,6 +22,19 @@ jobs:
       - name: Format
         run: cargo fmt --all -- --check
 
+  msrv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install toolchain
+        run: rustup toolchain install 1.88 --profile minimal
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: msrv
+      - name: Check
+        run: cargo +1.88 check --workspace --all-targets --locked
+
   rust:
     strategy:
       fail-fast: false
