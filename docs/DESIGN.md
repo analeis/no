@@ -11,7 +11,7 @@ the acceptance bar. Architecture parity is explicitly not a goal.
 2. Fast by construction. Rules are compiled in. There is no interpreter
    startup and no dynamic loading.
 3. Pure rules by default. Matching receives the command and a context with
-   cached probes. Every probe has a timeout and can be disabled.
+   cached probes. External probes have timeouts and can be disabled.
 4. Typed suggestions. Corrections and side effects are data that can be
    inspected, displayed and tested.
 5. Safe defaults. Confirmation is on. Nothing runs without a selection or an
@@ -29,12 +29,25 @@ scripts and from an interactive shell.
 
 The workspace is split into small crates:
 
-* `no_core`: command model, rule registry, pipeline, configuration, probes
-* `no_platform`: process control, pseudo terminals, paths, key input
-* `no_shells`: shell integration for bash, zsh, fish, nushell, PowerShell,
-  tcsh and csh, rendered from templates
-* `no_rules`: the rule catalog, grouped by domain
-* `no_cli`: the `no` binary, argument parsing and the selector
+* `no_core`: command model, context and probes, rule definitions, pipeline,
+  configuration and validation
+* `no_platform`: output capture, multiplexer parsing, executable enumeration
+  and process control for Unix and Windows
+* `no_shells`: shell style and integration for bash, zsh and fish, plus the
+  generic fallback, rendered from templates
+* `no_rules`: the rule catalog in `rules/git`, `rules/shell` and `rules/tools`,
+  with shared helpers in `support`
+* `no_cli`: the `no` binary, arguments, system probes, the selector and modes
+
+## Probes
+
+Rules never touch the environment directly. `Context` carries the shell, the
+configuration, and `Probes` for executable resolution, aliases, history and
+files. The command line interface provides the real implementations and tests
+provide fakes.
+
+History is read lazily, filtered once per invocation, and capped at 1000 lines
+by default. Set `history_limit = 0` for no cap.
 
 ## Platforms
 
