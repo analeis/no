@@ -1,7 +1,10 @@
+//! Prefixes an existing script with `./`.
+
 use no_core::{Command, Context, RuleDef};
 
 use crate::support::{restore_sudo, strip_sudo};
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("has_exists_script", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, context: &Context) -> bool {

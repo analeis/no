@@ -1,3 +1,5 @@
+//! Git corrections, one module per rule.
+
 pub mod git_bisect_usage;
 pub mod git_branch_0flag;
 pub mod git_branch_exists;

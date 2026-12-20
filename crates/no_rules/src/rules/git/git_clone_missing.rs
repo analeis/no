@@ -1,5 +1,8 @@
+//! Adds `git clone` to a pasted repository URL.
+
 use no_core::{Command, Context, RuleDef};
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("git_clone_missing", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, context: &Context) -> bool {

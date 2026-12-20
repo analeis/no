@@ -1,3 +1,5 @@
+//! Adds `-p` when a parent directory is missing.
+
 use std::sync::LazyLock;
 
 use no_core::{Command, Context, RuleDef};
@@ -8,6 +10,7 @@ use crate::support::{restore_sudo, strip_sudo};
 static MKDIR: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\bmkdir (.*)").expect("valid pattern"));
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("mkdir_p", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, context: &Context) -> bool {

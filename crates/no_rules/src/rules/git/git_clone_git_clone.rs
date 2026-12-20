@@ -1,7 +1,10 @@
+//! Collapses a duplicated `git clone`.
+
 use no_core::{Command, Context, RuleDef};
 
 use crate::support::git::git_support;
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new(
     "git_clone_git_clone",
     1000,

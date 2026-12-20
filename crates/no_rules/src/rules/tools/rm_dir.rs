@@ -1,3 +1,5 @@
+//! Adds `-rf` when removing a directory.
+
 use std::sync::LazyLock;
 
 use no_core::{Command, Context, RuleDef};
@@ -7,6 +9,7 @@ use crate::support::{restore_sudo, strip_sudo};
 
 static RM: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\brm (.*)").expect("valid pattern"));
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("rm_dir", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, context: &Context) -> bool {

@@ -1,7 +1,10 @@
+//! Runs a script with `python` when it cannot execute.
+
 use no_core::{Command, Context, RuleDef};
 
 use crate::support::{restore_sudo, strip_sudo};
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("python_command", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, context: &Context) -> bool {

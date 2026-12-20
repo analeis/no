@@ -1,7 +1,10 @@
+//! Creates the directory a failed `cd` wanted.
+
 use no_core::{Command, Context, RuleDef};
 
 use crate::support::{is_app, restore_sudo, strip_sudo};
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("cd_mkdir", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, context: &Context) -> bool {

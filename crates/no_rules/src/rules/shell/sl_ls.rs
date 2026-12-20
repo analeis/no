@@ -1,5 +1,8 @@
+//! Turns `sl` into `ls`.
+
 use no_core::{Command, Context, RuleDef};
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("sl_ls", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, _: &Context) -> bool {

@@ -1,3 +1,5 @@
+//! Uses `apt-cache search` instead of `apt-get search`.
+
 use std::sync::LazyLock;
 
 use no_core::{Command, Context, RuleDef};
@@ -7,6 +9,7 @@ use crate::support::is_app;
 
 static APT_GET: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^apt-get").expect("valid pattern"));
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("apt_get_search", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, _: &Context) -> bool {

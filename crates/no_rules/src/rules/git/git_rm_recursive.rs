@@ -1,7 +1,10 @@
+//! Adds `-r` when removing a directory.
+
 use no_core::{Command, Context, RuleDef};
 
 use crate::support::git::git_support;
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("git_rm_recursive", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, context: &Context) -> bool {

@@ -1,3 +1,5 @@
+//! Suggests bisect subcommands from the usage line.
+
 use std::sync::LazyLock;
 
 use no_core::{Command, Context, RuleDef};
@@ -11,6 +13,7 @@ static BROKEN: LazyLock<Regex> =
 static USAGE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"usage: git bisect \[([^\]]+)\]").expect("valid pattern"));
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("git_bisect_usage", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, context: &Context) -> bool {

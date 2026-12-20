@@ -1,7 +1,10 @@
+//! Adds `-lah` to a plain `ls`.
+
 use no_core::{Command, Context, RuleDef};
 
 use crate::support::is_app;
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("ls_lah", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, _: &Context) -> bool {

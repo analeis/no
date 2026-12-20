@@ -1,7 +1,10 @@
+//! Turns a mistyped `0` branch flag into `-`.
+
 use no_core::{Command, Context, RuleDef};
 
 use crate::support::git::git_support;
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("git_branch_0flag", 1000, true, true, matches, corrections);
 
 fn first_0flag(parts: &[String]) -> Option<&str> {

@@ -1,3 +1,7 @@
+//! The rule catalog for `no`.
+
+#![warn(missing_docs)]
+
 pub mod registry;
 pub mod rules;
 pub mod support;

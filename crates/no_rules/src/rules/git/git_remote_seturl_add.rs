@@ -1,8 +1,11 @@
+//! Adds a remote that `set-url` could not find.
+
 use no_core::{Command, Context, RuleDef};
 
 use crate::support::git::git_support;
 use crate::support::replace_argument;
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new(
     "git_remote_seturl_add",
     1000,

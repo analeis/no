@@ -1,3 +1,5 @@
+//! Fixes a mistyped stash subcommand.
+
 use no_core::{Command, Context, RuleDef};
 
 use crate::support::git::git_support;
@@ -7,6 +9,7 @@ const STASH_COMMANDS: &[&str] = &[
     "apply", "branch", "clear", "drop", "list", "pop", "save", "show",
 ];
 
+/// The rule definition.
 pub const RULE: RuleDef = RuleDef::new("git_fix_stash", 1000, true, true, matches, corrections);
 
 fn matches(command: &Command, context: &Context) -> bool {
