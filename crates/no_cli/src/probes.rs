@@ -8,7 +8,7 @@ pub struct SystemResolver {
 }
 
 impl SystemResolver {
-    pub fn new() -> Self {
+    pub const fn new() -> Self {
         Self {
             executables: OnceLock::new(),
         }

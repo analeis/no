@@ -38,12 +38,11 @@ fn capture_with_fallback(
     timeout: Duration,
     env: &[(String, String)],
 ) -> Option<String> {
-    match capture_with_env(primary.0, &[primary.1, script], timeout, env) {
-        Ok(output) => output,
-        Err(_) => capture_with_env(fallback.0, &[fallback.1, script], timeout, env)
+    capture_with_env(primary.0, &[primary.1, script], timeout, env).unwrap_or_else(|_| {
+        capture_with_env(fallback.0, &[fallback.1, script], timeout, env)
             .ok()
-            .flatten(),
-    }
+            .flatten()
+    })
 }
 
 fn invocation(shell: &str) -> (&str, &'static str) {
@@ -54,7 +53,7 @@ fn invocation(shell: &str) -> (&str, &'static str) {
     }
 }
 
-fn default_invocation() -> (&'static str, &'static str) {
+const fn default_invocation() -> (&'static str, &'static str) {
     #[cfg(windows)]
     {
         ("cmd", "/C")

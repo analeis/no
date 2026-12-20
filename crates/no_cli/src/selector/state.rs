@@ -44,15 +44,15 @@ impl<'a> SelectorState<'a> {
         }
     }
 
-    pub fn page_up(&mut self, page: usize) {
+    pub const fn page_up(&mut self, page: usize) {
         self.selected = self.selected.saturating_sub(page);
     }
 
-    pub fn start_filter(&mut self) {
+    pub const fn start_filter(&mut self) {
         self.filtering = true;
     }
 
-    pub fn stop_filter(&mut self) {
+    pub const fn stop_filter(&mut self) {
         self.filtering = false;
     }
 
@@ -92,7 +92,7 @@ impl<'a> SelectorState<'a> {
     }
 
     #[must_use]
-    pub fn corrections(&self) -> &'a [Correction] {
+    pub const fn corrections(&self) -> &'a [Correction] {
         self.corrections
     }
 
@@ -102,7 +102,7 @@ impl<'a> SelectorState<'a> {
     }
 
     #[must_use]
-    pub fn selected(&self) -> usize {
+    pub const fn selected(&self) -> usize {
         self.selected
     }
 
@@ -112,7 +112,7 @@ impl<'a> SelectorState<'a> {
     }
 
     #[must_use]
-    pub fn is_filtering(&self) -> bool {
+    pub const fn is_filtering(&self) -> bool {
         self.filtering
     }
 

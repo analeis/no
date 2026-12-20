@@ -36,16 +36,16 @@ fn corrections(command: &Command, context: &Context) -> Vec<String> {
     };
 
     let mut commands: Vec<String> = [
-        ("git branch -d {branch}", "git branch {branch}"),
-        ("git branch -d {branch}", "git checkout -b {branch}"),
-        ("git branch -D {branch}", "git branch {branch}"),
-        ("git branch -D {branch}", "git checkout -b {branch}"),
+        ("git branch -d @branch@", "git branch @branch@"),
+        ("git branch -d @branch@", "git checkout -b @branch@"),
+        ("git branch -D @branch@", "git branch @branch@"),
+        ("git branch -D @branch@", "git checkout -b @branch@"),
     ]
     .iter()
     .map(|(first, second)| {
         context.shell.and(
-            &first.replace("{branch}", &branch),
-            &second.replace("{branch}", &branch),
+            &first.replace("@branch@", &branch),
+            &second.replace("@branch@", &branch),
         )
     })
     .collect();
