@@ -17,13 +17,13 @@ catalog of rules, and suggests a corrected command you can run right away.
 
 ## Status
 
-v0.1.0 is the first release. Rule coverage is tracked in
+v0.2.0 is the current release. Rule coverage is tracked in
 [docs/RULES.md](docs/RULES.md).
 
 ## Roadmap
 
 * v0.1: engine, bash and zsh, selector, output sources (released)
-* v0.2: parity harness, fish, rule waves, selector polish
+* v0.2: parity harness, fish, rule waves, selector polish (released)
 * v0.3: command not found handler and declarative TOML rules
 * v0.4: nushell, PowerShell and the Windows runtime
 * v0.5: tcsh and csh, optional Lua rules

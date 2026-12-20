@@ -1,20 +1,33 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (December 20, 2026)
 
 ### Added
 
-* fish shell support
-* the reference parity harness with harvested rule fixtures
-* nine app rules, including `docker_login`, `terraform_init` and `vagrant_up`
+* fish shell support with history parsing, inline binding and templates
+* the reference parity harness with harvested rule fixtures and a replay test
+* a Pay Respects comparison tool that stays local
+* nine app rules, including `apt_get_search`, `docker_login`, `terraform_init` and `vagrant_up`
 * eleven git rules, including `git_clone_missing`, `git_push_pull` and `git_bisect_usage`
 * command intelligence with history, executable and file probes, adding `no_command`, `history`, `path_from_history` and `cd_correction`
-* `tools/rule_backlog.py` and `tools/compare_pay_respects.py`
+* a selector with paging, filtering, diff highlighting and key hints
+* property tests for the pure helpers and tests for the developer tools
+* coverage, license and MSRV jobs in CI, plus build provenance for releases
 
 ### Changed
 
-* the rule modules are grouped by family and the context probes share one struct
+* the rule modules are grouped by family, the support helpers are split by concern and the context probes share one struct
+* `Shell` covers only shell style, while `Integration` owns scripts, history and aliases
+* the minimum Rust version is 1.88, with standard pipes and no `dirs` dependency
 * release builds are smaller and faster with on demand executable resolution and regex-lite
+* history is read lazily, filtered once and capped at 1000 lines by default
+
+### Fixed
+
+* escaped spaces survive command splitting
+* output keeps its stream order on every platform
+* the rule matrix is checked against the registry
+* `touch` matches errors without the command prefix
 
 ## 0.1.0 (December 19, 2026)
 
