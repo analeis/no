@@ -4,7 +4,7 @@ mod state;
 use std::io::{self, Write};
 
 use crossterm::cursor;
-use crossterm::event::{self, Event, KeyCode, KeyEventKind, KeyModifiers};
+use crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
 use crossterm::style::{Attribute, Color, Print, ResetColor, SetAttribute, SetForegroundColor};
 use crossterm::terminal::{self, Clear, ClearType};
 use crossterm::{execute, queue};
@@ -37,29 +37,19 @@ pub fn choose(script: &str, corrections: &[Correction]) -> io::Result<Option<usi
             continue;
         }
 
-        if state.is_filtering() {
-            match key.code {
-                KeyCode::Enter => state.stop_filter(),
-                KeyCode::Esc => state.clear_filter(),
-                KeyCode::Backspace => state.pop_query(),
-                KeyCode::Char(character) => state.push_query(character),
-                _ => {}
-            }
-            continue;
-        }
-
-        match key.code {
-            KeyCode::Enter => return Ok(state.selected_index()),
-            KeyCode::Up | KeyCode::Char('k') => state.previous(),
-            KeyCode::Down | KeyCode::Char('j') => state.next(),
-            KeyCode::PageUp => state.page_up(list_height),
-            KeyCode::PageDown => state.page_down(list_height),
-            KeyCode::Char('/') => state.start_filter(),
-            KeyCode::Esc | KeyCode::Char('q') => return Ok(None),
-            KeyCode::Char('c') if key.modifiers.contains(KeyModifiers::CONTROL) => {
-                return Ok(None);
-            }
-            _ => {}
+        match action_for(key, state.is_filtering()) {
+            Action::FilterAccept => state.stop_filter(),
+            Action::FilterClear => state.clear_filter(),
+            Action::FilterBackspace => state.pop_query(),
+            Action::FilterPush(character) => state.push_query(character),
+            Action::Select => return Ok(state.selected_index()),
+            Action::Previous => state.previous(),
+            Action::Next => state.next(),
+            Action::PageUp => state.page_up(list_height),
+            Action::PageDown => state.page_down(list_height),
+            Action::StartFilter => state.start_filter(),
+            Action::Abort => return Ok(None),
+            Action::None => {}
         }
     }
 }
@@ -121,4 +111,103 @@ fn paint(lines: &[Line], drawn: usize) -> io::Result<usize> {
 
     out.flush()?;
     Ok(lines.len())
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Action {
+    Select,
+    Abort,
+    Previous,
+    Next,
+    PageUp,
+    PageDown,
+    StartFilter,
+    FilterAccept,
+    FilterClear,
+    FilterBackspace,
+    FilterPush(char),
+    None,
+}
+
+fn action_for(key: KeyEvent, filtering: bool) -> Action {
+    if filtering {
+        return match key.code {
+            KeyCode::Enter => Action::FilterAccept,
+            KeyCode::Esc => Action::FilterClear,
+            KeyCode::Backspace => Action::FilterBackspace,
+            KeyCode::Char(character) => Action::FilterPush(character),
+            _ => Action::None,
+        };
+    }
+
+    match key.code {
+        KeyCode::Enter => Action::Select,
+        KeyCode::Up | KeyCode::Char('k') => Action::Previous,
+        KeyCode::Down | KeyCode::Char('j') => Action::Next,
+        KeyCode::PageUp => Action::PageUp,
+        KeyCode::PageDown => Action::PageDown,
+        KeyCode::Char('/') => Action::StartFilter,
+        KeyCode::Esc | KeyCode::Char('q') => Action::Abort,
+        KeyCode::Char('c') if key.modifiers.contains(KeyModifiers::CONTROL) => Action::Abort,
+        _ => Action::None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
+
+    use super::{Action, action_for};
+
+    fn key(code: KeyCode) -> KeyEvent {
+        KeyEvent::new(code, KeyModifiers::NONE)
+    }
+
+    #[test]
+    fn maps_navigation_keys() {
+        assert_eq!(action_for(key(KeyCode::Enter), false), Action::Select);
+        assert_eq!(action_for(key(KeyCode::Up), false), Action::Previous);
+        assert_eq!(action_for(key(KeyCode::Char('k')), false), Action::Previous);
+        assert_eq!(action_for(key(KeyCode::Down), false), Action::Next);
+        assert_eq!(action_for(key(KeyCode::Char('j')), false), Action::Next);
+        assert_eq!(action_for(key(KeyCode::PageUp), false), Action::PageUp);
+        assert_eq!(action_for(key(KeyCode::PageDown), false), Action::PageDown);
+        assert_eq!(
+            action_for(key(KeyCode::Char('/')), false),
+            Action::StartFilter
+        );
+        assert_eq!(action_for(key(KeyCode::Esc), false), Action::Abort);
+        assert_eq!(action_for(key(KeyCode::Char('q')), false), Action::Abort);
+        assert_eq!(action_for(key(KeyCode::Char('x')), false), Action::None);
+    }
+
+    #[test]
+    fn ctrl_c_aborts() {
+        assert_eq!(
+            action_for(
+                KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL),
+                false
+            ),
+            Action::Abort
+        );
+        assert_eq!(
+            action_for(KeyEvent::new(KeyCode::Char('c'), KeyModifiers::NONE), false),
+            Action::None
+        );
+    }
+
+    #[test]
+    fn maps_filter_keys() {
+        assert_eq!(action_for(key(KeyCode::Enter), true), Action::FilterAccept);
+        assert_eq!(action_for(key(KeyCode::Esc), true), Action::FilterClear);
+        assert_eq!(
+            action_for(key(KeyCode::Backspace), true),
+            Action::FilterBackspace
+        );
+        assert_eq!(
+            action_for(key(KeyCode::Char('g')), true),
+            Action::FilterPush('g')
+        );
+        assert_eq!(action_for(key(KeyCode::Down), true), Action::None);
+    }
 }
