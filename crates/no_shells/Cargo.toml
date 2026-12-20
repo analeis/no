@@ -18,4 +18,5 @@ no_core.workspace = true
 shell-words.workspace = true
 
 [dev-dependencies]
+proptest.workspace = true
 tempfile.workspace = true

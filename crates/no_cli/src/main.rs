@@ -253,3 +253,21 @@ mod tests {
         assert_eq!(script_from_args(&args, &shell), "cd cd foo");
     }
 }
+
+#[cfg(test)]
+mod property_tests {
+    use no_core::Shell;
+    use no_shells::bash::Bash;
+    use proptest::prelude::*;
+
+    use super::script_from_args;
+
+    proptest! {
+        #[test]
+        fn quoted_arguments_round_trip(args in proptest::collection::vec("[ -~]{0,12}", 2..5)) {
+            let shell = Bash;
+            let script = script_from_args(&args, &shell);
+            prop_assert_eq!(shell.split(&script), args);
+        }
+    }
+}
