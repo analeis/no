@@ -1,3 +1,9 @@
+/// Quotes a value for a POSIX shell.
+#[must_use]
+pub fn quote(value: &str) -> String {
+    shell_words::quote(value).into_owned()
+}
+
 /// Splits a command with POSIX shell quoting rules, keeping escaped spaces
 /// inside a single argument.
 #[must_use]
@@ -16,7 +22,13 @@ pub fn split(script: &str) -> Vec<String> {
 
 #[cfg(test)]
 mod tests {
-    use super::split;
+    use super::{quote, split};
+
+    #[test]
+    fn quotes_values() {
+        assert_eq!(quote("a b"), "'a b'");
+        assert_eq!(quote("plain"), "plain");
+    }
 
     #[test]
     fn splits_quoted_arguments() {
