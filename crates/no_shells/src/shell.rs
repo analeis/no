@@ -75,12 +75,7 @@ pub fn detect() -> Box<dyn Integration> {
 }
 
 /// The user's home directory from the environment.
-#[must_use]
-pub fn home_dir() -> Option<PathBuf> {
-    std::env::var_os("HOME")
-        .or_else(|| std::env::var_os("USERPROFILE"))
-        .map(PathBuf::from)
-}
+pub use no_core::paths::home_dir;
 
 /// Reads the history file of `shell`, limited to the last `limit` lines.
 #[must_use]
