@@ -49,6 +49,20 @@ provide fakes.
 History is read lazily, filtered once per invocation, and capped at 1000 lines
 by default. Set `history_limit = 0` for no cap.
 
+## Recovery
+
+The `recover` mode is the machine readable form of a correction, used by the
+shell integrations:
+
+```
+<confidence>\0<command>\0<command>\0
+```
+
+`confidence` is `high`, `medium` or `low`. Commands are raw shell text,
+separated by NUL bytes so quoting and pipelines survive. History only breaks
+priority ties when ranking, and a list is decisive when the best correction is
+alone or at least twice as strong as the runner up.
+
 ## Platforms
 
 Linux, macOS and Windows. Process control uses process groups on Unix and job
