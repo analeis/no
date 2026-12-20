@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 
-use crate::shell::{Shell, home_dir};
+use crate::shell::{Integration, Shell, home_dir};
 use crate::template::render;
 
 const INIT: &str = include_str!("../templates/fish/init.fish");
@@ -112,7 +112,9 @@ impl Shell for Fish {
     fn builtins(&self) -> &'static [&'static str] {
         FISH_BUILTINS
     }
+}
 
+impl Integration for Fish {
     fn parse_aliases(&self, raw: &str) -> HashMap<String, String> {
         raw.lines()
             .filter_map(|line| {
@@ -169,7 +171,7 @@ mod tests {
     use std::process::{Command, Stdio};
 
     use super::Fish;
-    use crate::shell::Shell;
+    use crate::shell::{Integration, Shell};
 
     fn shell() -> Fish {
         Fish

@@ -20,14 +20,6 @@ impl Shell for TestShell {
     fn and(&self, left: &str, right: &str) -> String {
         format!("{left} && {right}")
     }
-
-    fn init_script(&self, _binary: &str, _alias: &str, _alter_history: bool) -> String {
-        String::new()
-    }
-
-    fn inline_script(&self, _binary: &str) -> String {
-        String::new()
-    }
 }
 
 pub struct TestResolver(pub Vec<&'static str>);

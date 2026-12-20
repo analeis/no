@@ -1,4 +1,4 @@
-use crate::shell::Shell;
+use crate::shell::{Integration, Shell};
 use crate::template::render;
 
 const INIT: &str = include_str!("../templates/bash/init.sh");
@@ -23,7 +23,9 @@ impl Shell for Bash {
     fn and(&self, left: &str, right: &str) -> String {
         format!("{left} && {right}")
     }
+}
 
+impl Integration for Bash {
     fn history_file(&self) -> Option<std::path::PathBuf> {
         std::env::var_os("NO_HISTFILE")
             .or_else(|| std::env::var_os("HISTFILE"))
@@ -56,7 +58,7 @@ impl Shell for Bash {
 #[cfg(test)]
 mod tests {
     use super::Bash;
-    use crate::shell::Shell;
+    use crate::shell::{Integration, Shell};
 
     fn shell() -> Bash {
         Bash

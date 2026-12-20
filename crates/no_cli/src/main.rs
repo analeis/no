@@ -12,7 +12,7 @@ use std::time::Duration;
 
 use clap::Parser;
 use no_core::{Command, Config, Context, Correction, Probes, Shell};
-use no_shells::detect;
+use no_shells::{Integration, detect};
 
 use crate::args::{Cli, Mode, command_line};
 use crate::probes::{ShellHistory, SystemFiles, SystemResolver};
@@ -85,7 +85,7 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
 fn collect_corrections(
     cli: &Cli,
     config: &Config,
-    shell: &dyn Shell,
+    shell: &dyn Integration,
     script: &str,
 ) -> Vec<Correction> {
     if cli.debug {
