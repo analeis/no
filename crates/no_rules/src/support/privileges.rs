@@ -5,10 +5,7 @@ use no_core::{Command, Context};
 pub fn strip_sudo(command: &Command, context: &Context) -> (Command, bool) {
     command.script.strip_prefix("sudo ").map_or_else(
         || (command.clone(), false),
-        |rest| {
-            let parts = context.shell.split(rest);
-            (command.with_script(rest, parts), true)
-        },
+        |rest| (command.with_script(rest, context.shell), true),
     )
 }
 
