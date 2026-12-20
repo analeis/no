@@ -30,6 +30,13 @@ contribute a pull request.
 * Keep prose in the README and docs free of hyphens.
 * Run the checks below before opening the pull request.
 
+## Rust version
+
+The workspace targets Rust 1.86, declared in `Cargo.toml` as `rust-version`.
+Edition 2024 needs 1.85, and trait upcasting used by the shell integration
+needs 1.86. Keep new code compatible with the declared version, and bump it
+deliberately with a changelog note.
+
 ## Checks
 
 The CI runs on Linux, macOS and Windows:
