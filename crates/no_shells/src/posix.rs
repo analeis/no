@@ -3,13 +3,15 @@
 #[must_use]
 pub fn split(script: &str) -> Vec<String> {
     let prepared = script.replace("\\ ", "\u{0}");
-    match shell_words::split(&prepared) {
-        Ok(parts) => parts
-            .into_iter()
-            .map(|part| part.replace('\u{0}', " "))
-            .collect(),
-        Err(_) => script.split_whitespace().map(String::from).collect(),
-    }
+    shell_words::split(&prepared).map_or_else(
+        |_| script.split_whitespace().map(String::from).collect(),
+        |parts| {
+            parts
+                .into_iter()
+                .map(|part| part.replace('\u{0}', " "))
+                .collect()
+        },
+    )
 }
 
 #[cfg(test)]

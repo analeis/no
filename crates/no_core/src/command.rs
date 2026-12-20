@@ -16,7 +16,7 @@ impl Command {
     }
 
     #[must_use]
-    pub fn has_output(&self) -> bool {
+    pub const fn has_output(&self) -> bool {
         self.output.is_some()
     }
 

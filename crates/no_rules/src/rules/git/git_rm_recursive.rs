@@ -18,7 +18,7 @@ fn corrections(command: &Command, context: &Context) -> Vec<String> {
     let Some(command) = git_support(command, context) else {
         return Vec::new();
     };
-    let mut parts = command.parts.clone();
+    let mut parts = command.parts;
     if let Some(index) = parts.iter().position(|part| part == "rm") {
         parts.insert(index + 1, String::from("-r"));
     }

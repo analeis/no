@@ -47,12 +47,12 @@ pub struct Line {
 
 impl Line {
     #[must_use]
-    pub fn new(spans: Vec<Span>) -> Self {
+    pub const fn new(spans: Vec<Span>) -> Self {
         Self { spans, bold: false }
     }
 
     #[must_use]
-    pub fn bold_if(mut self, bold: bool) -> Self {
+    pub const fn bold_if(mut self, bold: bool) -> Self {
         self.bold = bold;
         self
     }

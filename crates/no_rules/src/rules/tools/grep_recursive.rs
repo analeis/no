@@ -13,10 +13,10 @@ fn matches(command: &Command, _: &Context) -> bool {
 }
 
 fn corrections(command: &Command, _: &Context) -> Vec<String> {
-    match command.script.strip_prefix("grep ") {
-        Some(rest) => vec![format!("grep -r {rest}")],
-        None => Vec::new(),
-    }
+    command
+        .script
+        .strip_prefix("grep ")
+        .map_or_else(Vec::new, |rest| vec![format!("grep -r {rest}")])
 }
 
 #[cfg(test)]
