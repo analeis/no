@@ -5,6 +5,9 @@ edition.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
+description = "The no command line interface"
+keywords = ["cli", "shell", "correction"]
+categories = ["command-line-utilities"]
 rust-version.workspace = true
 
 [lints]

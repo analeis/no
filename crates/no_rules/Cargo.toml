@@ -5,6 +5,9 @@ edition.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
+description = "The rule catalog for no"
+keywords = ["cli", "shell", "rules"]
+categories = ["command-line-utilities"]
 rust-version.workspace = true
 
 [lints]
