@@ -12,10 +12,10 @@ pub fn expanduser(path: &str) -> PathBuf {
 }
 
 fn expanduser_with(path: &str, home: Option<&Path>) -> PathBuf {
-    if let Some(rest) = path.strip_prefix('~') {
-        if let Some(home) = home {
-            return home.join(rest.trim_start_matches(['/', '\\']));
-        }
+    if let Some(rest) = path.strip_prefix('~')
+        && let Some(home) = home
+    {
+        return home.join(rest.trim_start_matches(['/', '\\']));
     }
     PathBuf::from(path)
 }

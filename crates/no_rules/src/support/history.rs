@@ -43,10 +43,10 @@ fn compute_valid_history(command: &Command, context: &Context) -> Vec<String> {
     let mut valid = Vec::new();
     let mut previous: Option<&str> = None;
     for line in history {
-        if let Some(previous) = previous {
-            if line != &alias {
-                valid.push(previous.to_string());
-            }
+        if let Some(previous) = previous
+            && line != &alias
+        {
+            valid.push(previous.to_string());
         }
         previous = Some(line);
     }
