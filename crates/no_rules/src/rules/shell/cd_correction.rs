@@ -2,7 +2,7 @@ use std::path::{Path, PathBuf};
 
 use no_core::{Command, Context, Files, RuleDef};
 
-use crate::cd_mkdir;
+use crate::rules::shell::cd_mkdir;
 use crate::support::{get_close_matches, is_app, restore_sudo, strip_sudo};
 
 const MAX_ALLOWED_DIFF: f64 = 0.6;
