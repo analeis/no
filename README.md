@@ -22,11 +22,11 @@ v0.1.0 is the first release. Rule coverage is tracked in
 
 ## Roadmap
 
-* v0.1: engine, bash and zsh, 26 rules, output sources and inline mode
-* v0.2: command not found handler and declarative TOML rules
-* v0.3: fish and nushell
-* v0.4: PowerShell and the Windows runtime
-* v0.5: tcsh and csh
+* v0.1: engine, bash and zsh, selector, output sources (released)
+* v0.2: parity harness, fish, rule waves, selector polish
+* v0.3: command not found handler and declarative TOML rules
+* v0.4: nushell, PowerShell and the Windows runtime
+* v0.5: tcsh and csh, optional Lua rules
 * v0.6: all 169 reference rules and a parity audit
 
 ## Shells
