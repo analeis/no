@@ -14,6 +14,8 @@ pub mod correction;
 pub mod files;
 /// Command history available to rules.
 pub mod history;
+/// Path helpers.
+pub mod paths;
 /// Rule evaluation and correction ordering.
 pub mod pipeline;
 /// Rule definitions and their function types.
