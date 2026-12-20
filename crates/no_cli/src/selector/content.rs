@@ -205,3 +205,21 @@ mod tests {
         assert!(lines.iter().any(|line| line.text().contains("no matches")));
     }
 }
+
+#[cfg(test)]
+mod property_tests {
+    use proptest::prelude::*;
+
+    use super::changed_span;
+
+    proptest! {
+        #[test]
+        fn changed_span_stays_on_boundaries(original in ".*", suggestion in ".*") {
+            let (start, end) = changed_span(&original, &suggestion);
+            prop_assert!(start <= end);
+            prop_assert!(end <= suggestion.len());
+            prop_assert!(suggestion.is_char_boundary(start));
+            prop_assert!(suggestion.is_char_boundary(end));
+        }
+    }
+}

@@ -45,3 +45,23 @@ mod tests {
         assert_eq!(split("echo 'unterminated"), vec!["echo", "'unterminated"]);
     }
 }
+
+#[cfg(test)]
+mod property_tests {
+    use proptest::prelude::*;
+
+    use super::{quote, split};
+
+    proptest! {
+        #[test]
+        fn split_never_panics(script in ".*") {
+            let _ = split(&script);
+        }
+
+        #[test]
+        fn quoted_parts_round_trip(parts in proptest::collection::vec("[ -~]{0,16}", 0..5)) {
+            let script = parts.iter().map(|part| quote(part)).collect::<Vec<_>>().join(" ");
+            prop_assert_eq!(split(&script), parts);
+        }
+    }
+}

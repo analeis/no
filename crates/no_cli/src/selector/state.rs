@@ -220,3 +220,29 @@ mod tests {
         assert_eq!(SelectorState::new(&empty).window(2), 0..0);
     }
 }
+
+#[cfg(test)]
+mod property_tests {
+    use no_core::Correction;
+    use proptest::prelude::*;
+
+    use super::SelectorState;
+
+    proptest! {
+        #[test]
+        fn window_contains_the_selection(total in 0usize..40, height in 1usize..8, page in 0usize..50) {
+            let corrections: Vec<Correction> = (0..total)
+                .map(|index| Correction::new(format!("cmd {index}"), 1000, "test"))
+                .collect();
+            let mut state = SelectorState::new(&corrections);
+            state.page_down(page);
+            if total > 0 {
+                let window = state.window(height);
+                prop_assert!(window.start <= state.selected());
+                prop_assert!(state.selected() < window.end);
+                prop_assert!(window.end <= total);
+                prop_assert!(window.len() <= height);
+            }
+        }
+    }
+}
