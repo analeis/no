@@ -88,7 +88,7 @@ impl Default for General {
                 String::from("vagrant"),
             ],
             blocking_commands: Vec::new(),
-            history_limit: None,
+            history_limit: Some(1000),
             alter_history: true,
             validate: true,
             num_close_matches: 3,
@@ -169,13 +169,24 @@ impl Config {
                         self.general.num_close_matches = limit;
                     }
                 }
+                "NO_HISTORY_LIMIT" => {
+                    if let Ok(limit) = value.parse() {
+                        self.general.history_limit = Some(limit);
+                    }
+                }
                 _ => {}
             }
         }
     }
 
+    /// Returns the effective history limit, where `0` means unlimited.
     #[must_use]
+    pub fn history_limit(&self) -> Option<usize> {
+        self.general.history_limit.filter(|limit| *limit > 0)
+    }
+
     /// Returns true when the rule is enabled by the configuration.
+    #[must_use]
     pub fn is_rule_enabled(&self, rule: &RuleDef) -> bool {
         if self.rules.excluded.iter().any(|name| name == rule.name) {
             return false;
@@ -225,6 +236,7 @@ mod tests {
         assert!(config.general.require_confirmation);
         assert_eq!(config.general.wait_command, 3);
         assert_eq!(config.general.wait_slow_command, 15);
+        assert_eq!(config.history_limit(), Some(1000));
         assert_eq!(config.general.slow_commands[0], "lein");
         assert_eq!(config.general.blocking_commands, Vec::<String>::new());
         assert_eq!(
@@ -281,6 +293,7 @@ mod tests {
             ("NO_WAIT_SLOW_COMMAND".into(), "21".into()),
             ("NO_SLOW_COMMANDS".into(), "gradle:cargo".into()),
             ("NO_BLOCKING_COMMANDS".into(), "vim:ssh".into()),
+            ("NO_HISTORY_LIMIT".into(), "0".into()),
             ("NO_VALIDATE".into(), "false".into()),
         ]);
         assert_eq!(config.rules.enabled, vec!["sudo", "dry"]);
@@ -290,6 +303,7 @@ mod tests {
         assert_eq!(config.general.wait_slow_command, 21);
         assert_eq!(config.general.slow_commands, vec!["gradle", "cargo"]);
         assert_eq!(config.general.blocking_commands, vec!["vim", "ssh"]);
+        assert_eq!(config.history_limit(), None);
         assert!(!config.general.validate);
     }
 
