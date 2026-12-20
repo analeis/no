@@ -1,13 +1,55 @@
 pub use no_core::Shell;
 
+use std::collections::HashMap;
+use std::path::PathBuf;
+
 use crate::bash::Bash;
 use crate::fish::Fish;
 use crate::generic::Generic;
 use crate::zsh::Zsh;
 
+/// Shell behavior that only the command line interface needs.
+pub trait Integration: Shell {
+    /// The shell function that runs `no` and evaluates its output.
+    fn init_script(&self, binary: &str, alias: &str, alter_history: bool) -> String;
+
+    /// The binding that corrects the command in the prompt buffer.
+    fn inline_script(&self, binary: &str) -> String;
+
+    /// The history file for this shell, when one is known.
+    fn history_file(&self) -> Option<PathBuf> {
+        std::env::var_os("NO_HISTFILE")
+            .or_else(|| std::env::var_os("HISTFILE"))
+            .map(PathBuf::from)
+    }
+
+    /// Turns raw history file content into command lines.
+    fn history_lines(&self, text: &str) -> Vec<String> {
+        text.lines()
+            .map(str::trim)
+            .filter(|line| !line.is_empty())
+            .map(String::from)
+            .collect()
+    }
+
+    /// Parses the output of the shell's `alias` command.
+    fn parse_aliases(&self, raw: &str) -> HashMap<String, String> {
+        raw.lines()
+            .filter_map(|line| {
+                let line = line.strip_prefix("alias ").unwrap_or(line);
+                let (name, value) = line.split_once('=')?;
+                let value = value
+                    .trim()
+                    .trim_matches(|character| character == '\'' || character == '"');
+                Some((name.trim().to_string(), value.to_string()))
+            })
+            .collect()
+    }
+}
+
 /// Returns the shell for `name`, when it is supported.
 #[must_use]
-pub fn get(name: &str) -> Option<Box<dyn Shell>> {
+pub fn get(name: &str) -> Option<Box<dyn Integration>> {
     match name {
         "bash" => Some(Box::new(Bash)),
         "zsh" => Some(Box::new(Zsh)),
@@ -19,7 +61,7 @@ pub fn get(name: &str) -> Option<Box<dyn Shell>> {
 /// Detects the current shell from `NO_SHELL` or `SHELL`, falling back to a
 /// generic implementation.
 #[must_use]
-pub fn detect() -> Box<dyn Shell> {
+pub fn detect() -> Box<dyn Integration> {
     let name = std::env::var("NO_SHELL")
         .ok()
         .or_else(|| {
@@ -34,15 +76,15 @@ pub fn detect() -> Box<dyn Shell> {
 
 /// The user's home directory from the environment.
 #[must_use]
-pub fn home_dir() -> Option<std::path::PathBuf> {
+pub fn home_dir() -> Option<PathBuf> {
     std::env::var_os("HOME")
         .or_else(|| std::env::var_os("USERPROFILE"))
-        .map(std::path::PathBuf::from)
+        .map(PathBuf::from)
 }
 
 /// Reads the history file of `shell`, limited to the last `limit` lines.
 #[must_use]
-pub fn read_history(shell: &dyn Shell, limit: Option<usize>) -> Vec<String> {
+pub fn read_history(shell: &dyn Integration, limit: Option<usize>) -> Vec<String> {
     let Some(path) = shell.history_file() else {
         return Vec::new();
     };
@@ -52,18 +94,52 @@ pub fn read_history(shell: &dyn Shell, limit: Option<usize>) -> Vec<String> {
 /// Reads `path` as history for `shell`, limited to the last `limit` lines.
 #[must_use]
 pub fn read_history_from(
-    shell: &dyn Shell,
+    shell: &dyn Integration,
     path: &std::path::Path,
     limit: Option<usize>,
 ) -> Vec<String> {
-    let Ok(text) = std::fs::read_to_string(path) else {
-        return Vec::new();
+    let text = match limit {
+        Some(limit) => match read_tail(path, limit.saturating_mul(4)) {
+            Ok(text) => text,
+            Err(_) => return Vec::new(),
+        },
+        None => match std::fs::read_to_string(path) {
+            Ok(text) => text,
+            Err(_) => return Vec::new(),
+        },
     };
+
     let mut lines = shell.history_lines(&text);
     if let Some(limit) = limit {
         lines = lines.split_off(lines.len().saturating_sub(limit));
     }
     lines
+}
+
+/// Reads the end of a file until it holds `lines` newlines or starts.
+fn read_tail(path: &std::path::Path, lines: usize) -> std::io::Result<String> {
+    use std::io::{Read, Seek, SeekFrom};
+
+    const CHUNK: u64 = 32 * 1024;
+
+    let mut file = std::fs::File::open(path)?;
+    let mut position = file.metadata()?.len();
+    let mut buffer = Vec::new();
+
+    // Counting newlines by hand is fine here: a tail read is a few chunks,
+    // and a byte counting dependency is not worth it.
+    #[allow(clippy::naive_bytecount)]
+    while position > 0 && buffer.iter().filter(|byte| **byte == b'\n').count() <= lines {
+        let size = CHUNK.min(position);
+        position -= size;
+        file.seek(SeekFrom::Start(position))?;
+        let mut part = vec![0; usize::try_from(size).unwrap_or(0)];
+        file.read_exact(&mut part)?;
+        part.extend(buffer);
+        buffer = part;
+    }
+
+    Ok(String::from_utf8_lossy(&buffer).into_owned())
 }
 
 #[cfg(test)]

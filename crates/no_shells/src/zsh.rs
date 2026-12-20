@@ -1,4 +1,4 @@
-use crate::shell::Shell;
+use crate::shell::{Integration, Shell};
 use crate::template::render;
 
 const INIT: &str = include_str!("../templates/zsh/init.sh");
@@ -23,7 +23,9 @@ impl Shell for Zsh {
     fn and(&self, left: &str, right: &str) -> String {
         format!("{left} && {right}")
     }
+}
 
+impl Integration for Zsh {
     fn history_file(&self) -> Option<std::path::PathBuf> {
         std::env::var_os("NO_HISTFILE")
             .or_else(|| std::env::var_os("HISTFILE"))
@@ -67,7 +69,7 @@ impl Shell for Zsh {
 #[cfg(test)]
 mod tests {
     use super::Zsh;
-    use crate::shell::Shell;
+    use crate::shell::{Integration, Shell};
 
     fn shell() -> Zsh {
         Zsh
