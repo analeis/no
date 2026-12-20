@@ -23,6 +23,12 @@ from pathlib import Path
 import pytest
 
 
+def current_shell_name():
+    from thefuck.shells import shell
+
+    return type(shell).__name__
+
+
 class Recorder:
     def __init__(self):
         self.cases = defaultdict(lambda: {"match": [], "get_new_command": []})
@@ -39,8 +45,6 @@ class Recorder:
         return wrapped
 
     def record(self, rule, function_name, command, result):
-        from thefuck.shells import shell
-
         value = bool(result) if function_name == "match" else normalize(result)
         key = (command.script, command.output, json.dumps(value, sort_keys=True))
         if key in self.seen[rule]:
@@ -51,7 +55,7 @@ class Recorder:
                 "script": command.script,
                 "output": command.output,
                 "result": value,
-                "shell": type(shell).__name__,
+                "shell": current_shell_name(),
             }
         )
 
