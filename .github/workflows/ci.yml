@@ -15,6 +15,7 @@ concurrency:
 jobs:
   format:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - name: Install toolchain
@@ -41,6 +42,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - name: Install toolchain
@@ -58,6 +60,7 @@ jobs:
 
   coverage:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - name: Install toolchain
@@ -72,7 +75,7 @@ jobs:
       - name: Install cargo llvm cov
         run: cargo install cargo-llvm-cov --locked
       - name: Report coverage
-        run: cargo llvm-cov --workspace --all-features --summary-only
+        run: cargo llvm-cov --workspace --all-features --locked --summary-only
       - name: Write the coverage report
         run: cargo llvm-cov report --lcov --output-path lcov.info
       - uses: actions/upload-artifact@v7
