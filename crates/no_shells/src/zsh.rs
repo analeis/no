@@ -110,5 +110,11 @@ mod tests {
             vec!["git status", "ls"]
         );
         assert_eq!(shell().history_lines("plain line\n"), Vec::<String>::new());
+        assert_eq!(shell().history_lines(": 1:0;\n: 2:0;ls\n"), vec!["ls"]);
+    }
+
+    #[test]
+    fn joins_with_and() {
+        assert_eq!(shell().and("one", "two"), "one && two");
     }
 }

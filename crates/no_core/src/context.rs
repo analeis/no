@@ -36,3 +36,21 @@ pub struct Context<'a> {
     /// Read only environment access.
     pub probes: Probes<'a>,
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Resolver;
+
+    struct Minimal;
+
+    impl Resolver for Minimal {
+        fn resolves(&self, _: &str) -> bool {
+            false
+        }
+    }
+
+    #[test]
+    fn executables_default_to_empty() {
+        assert_eq!(Minimal.executables(), &[] as &[String]);
+    }
+}

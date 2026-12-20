@@ -37,7 +37,14 @@ impl Integration for Generic {
 #[cfg(test)]
 mod tests {
     use super::Generic;
-    use crate::shell::Integration;
+    use crate::shell::{Integration, Shell};
+
+    #[test]
+    fn splits_and_quotes_like_posix() {
+        assert_eq!(Generic.split("echo 'a b'"), vec!["echo", "a b"]);
+        assert_eq!(Generic.quote("a b"), "'a b'");
+        assert_eq!(Generic.and("one", "two"), "one && two");
+    }
 
     #[test]
     fn reports_unsupported_shells() {

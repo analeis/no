@@ -68,3 +68,36 @@ impl Files for SystemFiles {
         std::env::current_dir().unwrap_or_else(|_| PathBuf::from("/"))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use no_core::{Files, Resolver};
+
+    use super::{SystemFiles, SystemResolver};
+
+    #[test]
+    fn resolves_known_commands() {
+        let resolver = SystemResolver::new();
+        assert!(resolver.resolves("sh") || resolver.resolves("cmd"));
+        assert!(!resolver.resolves("definitely_missing_command_xyz"));
+        assert_ne!(resolver.executables(), &[] as &[String]);
+    }
+
+    #[test]
+    fn reads_the_file_system() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("file");
+        std::fs::write(&file, "").unwrap();
+        std::fs::create_dir(dir.path().join("sub")).unwrap();
+
+        let files = SystemFiles;
+        assert!(files.exists(&file));
+        assert!(files.is_dir(&dir.path().join("sub")));
+        assert!(!files.is_dir(&file));
+
+        let mut entries = files.read_dir(dir.path());
+        entries.sort();
+        assert_eq!(entries, vec!["file", "sub"]);
+        assert!(files.current_dir().exists());
+    }
+}
