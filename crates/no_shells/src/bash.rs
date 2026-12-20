@@ -4,6 +4,7 @@ use crate::template::render;
 const INIT: &str = include_str!("../templates/bash/init.sh");
 const INLINE: &str = include_str!("../templates/bash/inline.sh");
 
+/// Bash shell integration.
 pub struct Bash;
 
 impl Shell for Bash {

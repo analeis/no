@@ -74,6 +74,7 @@ const FISH_BUILTINS: &[&str] = &[
     "while",
 ];
 
+/// Fish shell integration.
 pub struct Fish;
 
 impl Shell for Fish {

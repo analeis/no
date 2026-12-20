@@ -3,6 +3,7 @@ use super::request::OutputRequest;
 /// A way of obtaining the output of a command that failed.
 pub trait OutputSource {
     #[must_use]
+    /// Returns the output, or `None` when this source cannot provide it.
     fn output(&self, request: &OutputRequest) -> Option<String>;
 }
 
@@ -13,11 +14,13 @@ pub struct OutputChain {
 
 impl OutputChain {
     #[must_use]
+    /// Creates a chain from the sources in priority order.
     pub fn new(sources: Vec<Box<dyn OutputSource>>) -> Self {
         Self { sources }
     }
 
     #[must_use]
+    /// Returns the first output from the chain.
     pub fn output(&self, request: &OutputRequest) -> Option<String> {
         self.sources
             .iter()

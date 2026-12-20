@@ -1,12 +1,16 @@
 /// A command that failed, with its captured output and parsed parts.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Command {
+    /// The command as typed.
     pub script: String,
+    /// The captured output, when it was obtained.
     pub output: Option<String>,
+    /// The command split into arguments.
     pub parts: Vec<String>,
 }
 
 impl Command {
+    /// Creates a command from its script, output and parts.
     pub fn new(script: impl Into<String>, output: Option<String>, parts: Vec<String>) -> Self {
         Self {
             script: script.into(),
@@ -16,15 +20,18 @@ impl Command {
     }
 
     #[must_use]
+    /// Returns true when output was captured.
     pub const fn has_output(&self) -> bool {
         self.output.is_some()
     }
 
+    /// Returns the first argument, usually the program name.
     pub fn first_part(&self) -> Option<&str> {
         self.parts.first().map(String::as_str)
     }
 
     #[must_use]
+    /// Returns a copy with a new script and parts, keeping the output.
     pub fn with_script(&self, script: impl Into<String>, parts: Vec<String>) -> Self {
         Self {
             script: script.into(),

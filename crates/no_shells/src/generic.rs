@@ -1,5 +1,6 @@
 use crate::shell::Shell;
 
+/// Fallback integration for unsupported shells.
 pub struct Generic;
 
 impl Shell for Generic {
