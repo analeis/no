@@ -12,7 +12,6 @@ pub fn get_all_executables(context: &Context) -> Vec<String> {
 #[must_use]
 pub fn get_valid_history_without_current(command: &Command, context: &Context) -> Vec<String> {
     let alias = std::env::var("NO_ALIAS").unwrap_or_else(|_| String::from("no"));
-    let executables = get_all_executables(context);
     let builtins = context.shell.builtins();
     let history = context.probes.history.lines();
 
@@ -36,7 +35,8 @@ pub fn get_valid_history_without_current(command: &Command, context: &Context) -
             !line.starts_with(&alias)
                 && line != &command.script
                 && line.split(' ').next().is_some_and(|first| {
-                    executables.iter().any(|executable| executable == first)
+                    context.probes.resolver.resolves(first)
+                        || context.probes.aliases.contains_key(first)
                         || builtins.contains(&first)
                 })
         })
