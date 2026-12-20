@@ -59,6 +59,9 @@ cd ..
 Use `no -y` to accept the first suggestion without confirmation, and
 `no <command>` to correct an explicit command.
 
+While choosing, use `j`/`k` or the arrow keys to move, `/` to filter, enter to
+accept and ctrl+c to abort.
+
 For inline correction of the command you are typing, add the binding too:
 
 ```bash

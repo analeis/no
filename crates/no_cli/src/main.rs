@@ -73,7 +73,7 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
             println!("{}", corrections[0].script);
             Ok(ExitCode::SUCCESS)
         }
-        Mode::Suggest | Mode::NoConfirm => choose(cli, &config, &corrections),
+        Mode::Suggest | Mode::NoConfirm => choose(cli, &config, &script, &corrections),
         Mode::CommandNotFound => unreachable!("handled before the pipeline"),
     }
 }
@@ -166,6 +166,7 @@ fn output_for(
 fn choose(
     cli: &Cli,
     config: &Config,
+    script: &str,
     corrections: &[Correction],
 ) -> Result<ExitCode, Box<dyn std::error::Error>> {
     let confirm = cli.mode == Mode::Suggest
@@ -173,7 +174,7 @@ fn choose(
         && config.general.require_confirmation
         && std::io::stdin().is_terminal();
     let index = if confirm {
-        match selector::choose(corrections)? {
+        match selector::choose(script, corrections)? {
             Some(index) => index,
             None => return Ok(ExitCode::from(1)),
         }
