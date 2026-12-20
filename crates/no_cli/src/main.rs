@@ -196,7 +196,7 @@ fn choose(
 }
 
 fn config_path() -> Option<PathBuf> {
-    dirs::config_dir().map(|dir| dir.join("no").join("config.toml"))
+    no_core::paths::config_dir().map(|dir| dir.join("no").join("config.toml"))
 }
 
 fn raw_command(cli: &Cli, shell: &dyn Shell) -> Option<String> {
