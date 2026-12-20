@@ -46,7 +46,7 @@ fn corrections(command: &Command, context: &Context) -> Vec<String> {
 
     let mut paths: Vec<(String, usize)> = Vec::new();
     for line in get_valid_history_without_current(command, context) {
-        for parameter in context.shell.split(&line).into_iter().skip(1) {
+        for parameter in context.shell.split(line).into_iter().skip(1) {
             if !parameter.starts_with('/') && !parameter.starts_with('~') {
                 continue;
             }

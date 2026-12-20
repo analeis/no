@@ -10,10 +10,33 @@ pub fn get_all_executables(context: &Context) -> Vec<String> {
 
 /// History lines that are worth reusing for a correction.
 #[must_use]
-pub fn get_valid_history_without_current(command: &Command, context: &Context) -> Vec<String> {
+pub fn get_valid_history_without_current<'a>(
+    command: &Command,
+    context: &'a Context,
+) -> &'a [String] {
+    context
+        .probes
+        .history_cache
+        .valid(|| compute_valid_history(command, context))
+}
+
+fn compute_valid_history(command: &Command, context: &Context) -> Vec<String> {
     let alias = std::env::var("NO_ALIAS").unwrap_or_else(|_| String::from("no"));
     let builtins = context.shell.builtins();
     let history = context.probes.history.lines();
+
+    // Resolve each distinct program once, not once per history line.
+    let resolvable: std::collections::HashSet<&str> = history
+        .iter()
+        .filter_map(|line| line.split(' ').next())
+        .collect::<std::collections::HashSet<_>>()
+        .into_iter()
+        .filter(|first| {
+            context.probes.resolver.resolves(first)
+                || context.probes.aliases.contains_key(*first)
+                || builtins.contains(first)
+        })
+        .collect();
 
     let mut valid = Vec::new();
     let mut previous: Option<&str> = None;
@@ -34,11 +57,10 @@ pub fn get_valid_history_without_current(command: &Command, context: &Context) -
         .filter(|line| {
             !line.starts_with(&alias)
                 && line != &command.script
-                && line.split(' ').next().is_some_and(|first| {
-                    context.probes.resolver.resolves(first)
-                        || context.probes.aliases.contains_key(first)
-                        || builtins.contains(&first)
-                })
+                && line
+                    .split(' ')
+                    .next()
+                    .is_some_and(|first| resolvable.contains(first))
         })
         .collect()
 }

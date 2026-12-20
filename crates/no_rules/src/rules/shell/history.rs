@@ -8,7 +8,7 @@ fn matches(command: &Command, context: &Context) -> bool {
     let history = get_valid_history_without_current(command, context);
     !get_close_matches(
         &command.script,
-        &history,
+        history,
         context.config.general.num_close_matches,
         0.6,
     )
@@ -17,7 +17,7 @@ fn matches(command: &Command, context: &Context) -> bool {
 
 fn corrections(command: &Command, context: &Context) -> Vec<String> {
     let history = get_valid_history_without_current(command, context);
-    get_closest(&command.script, &history, 0.6, true)
+    get_closest(&command.script, history, 0.6, true)
         .into_iter()
         .collect()
 }

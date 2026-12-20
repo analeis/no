@@ -31,7 +31,7 @@ fn corrections(command: &Command, context: &Context) -> Vec<String> {
     };
     let all = get_all_executables(context);
     let used: Vec<String> = get_valid_history_without_current(command, context)
-        .into_iter()
+        .iter()
         .filter_map(|line| line.split(' ').next().map(String::from))
         .collect();
 
