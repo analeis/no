@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Install toolchain
-        run: rustup toolchain install stable --profile minimal && rustup component add rustfmt
+        run: rustup update stable && rustup component add rustfmt
       - name: Format
         run: cargo fmt --all -- --check
 
@@ -46,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Install toolchain
-        run: rustup toolchain install stable --profile minimal && rustup component add clippy
+        run: rustup update stable && rustup component add clippy
       - uses: Swatinem/rust-cache@v2
       - name: Lint
         run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
@@ -64,7 +64,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Install toolchain
-        run: rustup toolchain install stable --profile minimal && rustup component add llvm-tools-preview
+        run: rustup update stable && rustup component add llvm-tools-preview
       - uses: Swatinem/rust-cache@v2
         with:
           key: coverage
@@ -90,6 +90,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          rust-version: stable
 
   tools:
     runs-on: ubuntu-latest
