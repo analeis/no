@@ -1,6 +1,14 @@
+#![warn(missing_docs)]
+
+//! Process, terminal and output handling for `no`.
+
+/// Capturing a command output with a timeout.
 pub mod capture;
+/// Enumerating executable names on the search path.
 pub mod executables;
+/// Reading output from terminal multiplexers.
 pub mod multiplexer;
+/// The output source chain.
 pub mod output;
 
 pub use capture::{capture, capture_with_env};

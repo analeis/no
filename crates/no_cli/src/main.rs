@@ -1,3 +1,6 @@
+#![warn(missing_docs)]
+
+//! The `no` command line interface.
 mod args;
 mod probes;
 mod selector;

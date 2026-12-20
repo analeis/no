@@ -4,6 +4,7 @@ use crate::template::render;
 const INIT: &str = include_str!("../templates/zsh/init.sh");
 const INLINE: &str = include_str!("../templates/zsh/inline.sh");
 
+/// Zsh shell integration.
 pub struct Zsh;
 
 impl Shell for Zsh {

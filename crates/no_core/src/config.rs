@@ -7,39 +7,60 @@ use crate::RuleDef;
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
 #[serde(default)]
+/// The complete configuration.
 pub struct Config {
+    /// Rule selection and priorities.
     pub rules: Rules,
+    /// General behavior.
     pub general: General,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(default)]
+/// Rule selection and priorities.
 pub struct Rules {
+    /// Rules to enable, or `*` for all defaults.
     pub enabled: Vec<String>,
+    /// Rules to disable.
     pub excluded: Vec<String>,
+    /// Priority overrides by rule name.
     pub priority: BTreeMap<String, i32>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(default)]
+/// General behavior.
 pub struct General {
+    /// Whether to ask before running a correction.
     pub require_confirmation: bool,
+    /// Seconds to wait for a command output.
     pub wait_command: u64,
+    /// Seconds to wait for a slow command output.
     pub wait_slow_command: u64,
+    /// Commands that get the slow timeout.
     pub slow_commands: Vec<String>,
+    /// Commands that are never rerun.
     pub blocking_commands: Vec<String>,
+    /// How many history lines to read.
     pub history_limit: Option<usize>,
+    /// Whether to add corrections to the shell history.
     pub alter_history: bool,
+    /// Whether to drop corrections that cannot run.
     pub validate: bool,
+    /// Maximum number of close matches per rule.
     pub num_close_matches: usize,
+    /// Environment variables for reruns.
     pub env: BTreeMap<String, String>,
 }
 
 #[derive(Debug, thiserror::Error)]
+/// Errors from loading configuration.
 pub enum ConfigError {
     #[error("could not read the configuration: {0}")]
+    /// The configuration file could not be read.
     Io(#[from] std::io::Error),
     #[error("could not parse the configuration: {0}")]
+    /// The configuration file is not valid TOML.
     Parse(#[from] toml::de::Error),
 }
 
@@ -107,10 +128,12 @@ impl Config {
         Ok(config)
     }
 
+    /// Applies the `NO_*` environment overrides.
     pub fn apply_env(&mut self) {
         self.apply_env_pairs(std::env::vars());
     }
 
+    /// Applies overrides from an iterator of variables.
     pub fn apply_env_pairs<I>(&mut self, pairs: I)
     where
         I: IntoIterator<Item = (String, String)>,
@@ -152,6 +175,7 @@ impl Config {
     }
 
     #[must_use]
+    /// Returns true when the rule is enabled by the configuration.
     pub fn is_rule_enabled(&self, rule: &RuleDef) -> bool {
         if self.rules.excluded.iter().any(|name| name == rule.name) {
             return false;
@@ -162,6 +186,7 @@ impl Config {
     }
 
     #[must_use]
+    /// Returns the configured priority for a rule.
     pub fn priority(&self, rule: &RuleDef) -> i32 {
         self.rules
             .priority

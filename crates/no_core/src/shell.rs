@@ -13,9 +13,13 @@ pub const POSIX_BUILTINS: &[&str] = &[
 
 /// Shell behavior that rules and the command pipeline need.
 pub trait Shell: Send + Sync {
+    /// The shell name, as used by `NO_SHELL`.
     fn name(&self) -> &'static str;
+    /// Splits a command into arguments using the shell quoting rules.
     fn split(&self, script: &str) -> Vec<String>;
+    /// Quotes a value so the shell reads it as one argument.
     fn quote(&self, value: &str) -> String;
+    /// Joins two commands with the shell and operator.
     fn and(&self, left: &str, right: &str) -> String;
 
     /// The shell function that runs `no` and evaluates its output.
