@@ -50,9 +50,7 @@ unsafe_code = "deny"
 
 [workspace.lints.clippy]
 all = { level = "warn", priority = -1 }
-
-[workspace.lints.cargo]
-unused_workspace_dependencies = "allow"
+pedantic = "warn"
 
 [profile.release]
 opt-level = "s"
