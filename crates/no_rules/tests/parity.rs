@@ -1,7 +1,8 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 
-use no_core::{Command, Config, Context, Files, History, Probes, Resolver, RuleDef, Shell};
+use no_core::test_support::{TestFiles, TestHistory, TestResolver};
+use no_core::{Command, Config, Context, Probes, RuleDef, Shell};
 use no_shells::bash::Bash;
 use serde::Deserialize;
 use serde_json::Value;
@@ -20,42 +21,6 @@ struct Case {
     output: Option<String>,
     result: Value,
     shell: Option<String>,
-}
-
-struct NoExecutables;
-
-impl Resolver for NoExecutables {
-    fn resolves(&self, _: &str) -> bool {
-        false
-    }
-}
-
-struct EmptyHistory;
-
-impl History for EmptyHistory {
-    fn lines(&self) -> &[String] {
-        &[]
-    }
-}
-
-struct EmptyFiles;
-
-impl Files for EmptyFiles {
-    fn exists(&self, _: &std::path::Path) -> bool {
-        false
-    }
-
-    fn is_dir(&self, _: &std::path::Path) -> bool {
-        false
-    }
-
-    fn read_dir(&self, _: &std::path::Path) -> Vec<String> {
-        Vec::new()
-    }
-
-    fn current_dir(&self) -> std::path::PathBuf {
-        std::path::PathBuf::from("/")
-    }
 }
 
 fn fixtures() -> PathBuf {
@@ -108,11 +73,11 @@ fn every_ported_rule_has_a_fixture() {
 fn replays_the_reference_fixtures() {
     let shell = Bash;
     let config = Config::default();
-    let resolver = NoExecutables;
+    let resolver = TestResolver(Vec::new());
     let aliases = HashMap::new();
-    let history = EmptyHistory;
+    let history = TestHistory(Vec::new());
     let history_cache = no_core::HistoryCache::default();
-    let files = EmptyFiles;
+    let files = TestFiles::default();
     let context = Context {
         shell: &shell,
         config: &config,

@@ -34,5 +34,5 @@ pub use history::{History, HistoryCache};
 pub use rule::RuleDef;
 pub use shell::Shell;
 
-#[cfg(test)]
-mod test_support;
+#[cfg(any(test, feature = "testing"))]
+pub mod test_support;

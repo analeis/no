@@ -18,6 +18,7 @@ no_core.workspace = true
 regex-lite.workspace = true
 
 [dev-dependencies]
+no_core = { workspace = true, features = ["testing"] }
 no_shells.workspace = true
 serde.workspace = true
 serde_json.workspace = true

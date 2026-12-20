@@ -82,11 +82,9 @@ mod tests {
         let shell = TestShell;
         let resolver = TestResolver(Vec::new());
         let aliases = std::collections::HashMap::new();
-        let history = TestHistory;
+        let history = TestHistory(Vec::new());
         let history_cache = crate::HistoryCache::default();
-        let files = TestFiles {
-            existing: Vec::new(),
-        };
+        let files = TestFiles::default();
         f(&Context {
             shell: &shell,
             config,
@@ -148,13 +146,11 @@ mod tests {
     fn drops_corrections_that_cannot_run() {
         let shell = TestShell;
         let config = Config::default();
-        let resolver = TestResolver(vec!["a"]);
+        let resolver = TestResolver(vec![String::from("a")]);
         let aliases = std::collections::HashMap::new();
-        let history = TestHistory;
+        let history = TestHistory(Vec::new());
         let history_cache = crate::HistoryCache::default();
-        let files = TestFiles {
-            existing: Vec::new(),
-        };
+        let files = TestFiles::default();
         let context = Context {
             shell: &shell,
             config: &config,

@@ -64,11 +64,17 @@ mod tests {
     fn check(correction: &str, executables: &[&'static str], aliases: &[&str]) -> bool {
         let shell = TestShell;
         let config = Config::default();
-        let resolver = TestResolver(executables.to_vec());
-        let history = TestHistory;
+        let resolver = TestResolver(
+            executables
+                .iter()
+                .map(|value| (*value).to_string())
+                .collect(),
+        );
+        let history = TestHistory(Vec::new());
         let history_cache = crate::HistoryCache::default();
         let files = TestFiles {
-            existing: vec!["./Cargo.toml"],
+            files: std::collections::HashSet::from([std::path::PathBuf::from("./Cargo.toml")]),
+            ..TestFiles::default()
         };
         let aliases: HashMap<String, String> = aliases
             .iter()
