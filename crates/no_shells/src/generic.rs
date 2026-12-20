@@ -13,7 +13,7 @@ impl Shell for Generic {
     }
 
     fn quote(&self, value: &str) -> String {
-        shell_words::quote(value).into_owned()
+        crate::posix::quote(value)
     }
 
     fn and(&self, left: &str, right: &str) -> String {
