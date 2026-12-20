@@ -159,6 +159,7 @@ mod tests {
             vec!["ls", "cd /tmp"]
         );
         assert_eq!(read_history_from(&shell, &path, None).len(), 3);
+        assert_eq!(read_history_from(&shell, &path, Some(10)).len(), 3);
         assert_eq!(
             read_history_from(&shell, &dir.path().join("missing"), None),
             Vec::<String>::new()
