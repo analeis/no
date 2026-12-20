@@ -36,17 +36,10 @@ pub fn capture_with_env(
         )
         .stdin(Stdio::null());
 
-    #[cfg(unix)]
-    let read_end = {
-        let (read_end, write_end) = nix::unistd::pipe()?;
-        let write_clone = write_end.try_clone()?;
-        command.stdout(Stdio::from(write_end));
-        command.stderr(Stdio::from(write_clone));
-        read_end
-    };
-
-    #[cfg(not(unix))]
-    command.stdout(Stdio::piped()).stderr(Stdio::piped());
+    let (reader, writer) = std::io::pipe()?;
+    let writer_clone = writer.try_clone()?;
+    command.stdout(Stdio::from(writer));
+    command.stderr(Stdio::from(writer_clone));
 
     #[cfg(unix)]
     {
@@ -65,27 +58,7 @@ pub fn capture_with_env(
         job.assign(&child);
     }
 
-    #[cfg(unix)]
-    let read = {
-        let read_end = std::fs::File::from(read_end);
-        thread::spawn(move || read_all(read_end))
-    };
-
-    #[cfg(not(unix))]
-    let (read_stdout, read_stderr) = {
-        let stdout = child
-            .stdout
-            .take()
-            .ok_or_else(|| std::io::Error::other("stdout is not piped"))?;
-        let stderr = child
-            .stderr
-            .take()
-            .ok_or_else(|| std::io::Error::other("stderr is not piped"))?;
-        (
-            thread::spawn(move || read_all(stdout)),
-            thread::spawn(move || read_all(stderr)),
-        )
-    };
+    let read = thread::spawn(move || read_all(reader));
 
     let deadline = Instant::now() + timeout;
     let finished = loop {
@@ -107,10 +80,7 @@ pub fn capture_with_env(
     }
     let _ = child.wait();
 
-    #[cfg(unix)]
     let output = join(read);
-    #[cfg(not(unix))]
-    let output = format!("{}{}", join(read_stdout), join(read_stderr));
 
     Ok(finished.then_some(output))
 }
@@ -225,6 +195,23 @@ mod job {
 mod windows_tests {
     use super::capture;
     use std::time::{Duration, Instant};
+
+    #[test]
+    fn keeps_the_stream_order() {
+        let output = capture(
+            "cmd",
+            &["/C", "echo out & echo err 1>&2 & echo out2"],
+            Duration::from_secs(5),
+        )
+        .unwrap()
+        .unwrap();
+        let lines: Vec<&str> = output
+            .lines()
+            .map(str::trim)
+            .filter(|line| !line.is_empty())
+            .collect();
+        assert_eq!(lines, vec!["out", "err", "out2"]);
+    }
 
     #[test]
     fn kills_the_process_tree_on_timeout() {
