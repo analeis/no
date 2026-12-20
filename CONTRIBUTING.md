@@ -49,6 +49,15 @@ The CI adds the three OS matrix, a documentation build, a coverage report, a
 `cargo deny` license and advisory check, and a check against the minimum Rust
 version declared in `Cargo.toml`.
 
+## Tooling
+
+The scripts under `tools` are development only and never ship. They are tested
+with uv:
+
+```bash
+uv run --no-project --with pytest pytest tools
+```
+
 ## Commits
 
 Use a conventional prefix and a colon: `feat:`, `fix:`, `docs:`, `test:`,
