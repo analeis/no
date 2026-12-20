@@ -1,7 +1,7 @@
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
-use no_core::{Command, Config, Context, Files, History, Probes, Resolver, Shell};
+use no_core::{Command, Config, Context, Files, History, HistoryCache, Probes, Resolver, Shell};
 use no_shells::bash::Bash;
 
 pub fn command(script: &str, output: &str) -> Command {
@@ -80,6 +80,7 @@ pub fn context_with<R>(setup: &TestContext, f: impl FnOnce(&Context) -> R) -> R 
     let resolver = TestResolver(setup.executables.clone());
     let aliases = HashMap::new();
     let history = TestHistory(setup.history.clone());
+    let history_cache = HistoryCache::default();
     f(&Context {
         shell: &shell,
         config: &config,
@@ -87,6 +88,8 @@ pub fn context_with<R>(setup: &TestContext, f: impl FnOnce(&Context) -> R) -> R 
             resolver: &resolver,
             aliases: &aliases,
             history: &history,
+
+            history_cache: &history_cache,
             files: &setup.files,
         },
     })

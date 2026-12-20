@@ -113,6 +113,7 @@ fn collect_corrections(
         limit: config.history_limit(),
         lines: std::sync::OnceLock::new(),
     };
+    let history_cache = no_core::HistoryCache::default();
     let files = SystemFiles;
     let context = Context {
         shell,
@@ -121,6 +122,8 @@ fn collect_corrections(
             resolver: &resolver,
             aliases: &aliases,
             history: &history,
+
+            history_cache: &history_cache,
             files: &files,
         },
     };

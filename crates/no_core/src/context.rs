@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use crate::{Config, Files, History, Shell};
+use crate::{Config, Files, History, HistoryCache, Shell};
 
 /// Answers whether a command name can run.
 pub trait Resolver {
@@ -21,6 +21,8 @@ pub struct Probes<'a> {
     pub aliases: &'a HashMap<String, String>,
     /// Previous commands.
     pub history: &'a dyn History,
+    /// Shared cache for the filtered history.
+    pub history_cache: &'a HistoryCache,
     /// File system access.
     pub files: &'a dyn Files,
 }

@@ -66,6 +66,7 @@ mod tests {
         let config = Config::default();
         let resolver = TestResolver(executables.to_vec());
         let history = TestHistory;
+        let history_cache = crate::HistoryCache::default();
         let files = TestFiles {
             existing: vec!["./Cargo.toml"],
         };
@@ -80,6 +81,8 @@ mod tests {
                 resolver: &resolver,
                 aliases: &aliases,
                 history: &history,
+
+                history_cache: &history_cache,
                 files: &files,
             },
         };

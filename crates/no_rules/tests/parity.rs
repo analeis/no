@@ -111,6 +111,7 @@ fn replays_the_reference_fixtures() {
     let resolver = NoExecutables;
     let aliases = HashMap::new();
     let history = EmptyHistory;
+    let history_cache = no_core::HistoryCache::default();
     let files = EmptyFiles;
     let context = Context {
         shell: &shell,
@@ -119,6 +120,8 @@ fn replays_the_reference_fixtures() {
             resolver: &resolver,
             aliases: &aliases,
             history: &history,
+
+            history_cache: &history_cache,
             files: &files,
         },
     };

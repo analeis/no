@@ -83,6 +83,7 @@ mod tests {
         let resolver = TestResolver(Vec::new());
         let aliases = std::collections::HashMap::new();
         let history = TestHistory;
+        let history_cache = crate::HistoryCache::default();
         let files = TestFiles {
             existing: Vec::new(),
         };
@@ -93,6 +94,8 @@ mod tests {
                 resolver: &resolver,
                 aliases: &aliases,
                 history: &history,
+
+                history_cache: &history_cache,
                 files: &files,
             },
         })
@@ -148,6 +151,7 @@ mod tests {
         let resolver = TestResolver(vec!["a"]);
         let aliases = std::collections::HashMap::new();
         let history = TestHistory;
+        let history_cache = crate::HistoryCache::default();
         let files = TestFiles {
             existing: Vec::new(),
         };
@@ -158,6 +162,8 @@ mod tests {
                 resolver: &resolver,
                 aliases: &aliases,
                 history: &history,
+
+                history_cache: &history_cache,
                 files: &files,
             },
         };
