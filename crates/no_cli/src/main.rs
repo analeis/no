@@ -109,7 +109,9 @@ fn collect_corrections(
     let aliases = shell.parse_aliases(&std::env::var("NO_SHELL_ALIASES").unwrap_or_default());
     let resolver = SystemResolver::new();
     let history = ShellHistory {
-        lines: no_shells::read_history(shell, config.history_limit()),
+        shell,
+        limit: config.history_limit(),
+        lines: std::sync::OnceLock::new(),
     };
     let files = SystemFiles;
     let context = Context {

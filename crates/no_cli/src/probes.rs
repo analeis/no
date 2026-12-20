@@ -29,13 +29,16 @@ impl Resolver for SystemResolver {
     }
 }
 
-pub struct ShellHistory {
-    pub lines: Vec<String>,
+pub struct ShellHistory<'a> {
+    pub shell: &'a dyn no_shells::Integration,
+    pub limit: Option<usize>,
+    pub lines: OnceLock<Vec<String>>,
 }
 
-impl History for ShellHistory {
+impl History for ShellHistory<'_> {
     fn lines(&self) -> &[String] {
-        &self.lines
+        self.lines
+            .get_or_init(|| no_shells::read_history(self.shell, self.limit))
     }
 }
 
