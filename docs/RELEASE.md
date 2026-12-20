@@ -50,6 +50,12 @@ gh release download v0.1.0
 sha256sum --check SHA256SUMS
 ```
 
+Each archive also carries build provenance:
+
+```bash
+gh attestation verify no-v0.1.0-linux-x86_64.tar.gz --repo analeis/no
+```
+
 ## Rolling back
 
 Delete the release, the tag and the local tag:

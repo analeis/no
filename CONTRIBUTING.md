@@ -39,11 +39,15 @@ and bump it deliberately with a changelog note.
 
 ## Checks
 
-The CI runs on Linux, macOS and Windows:
+Run these before opening a pull request:
 
 * `cargo fmt --all -- --check`
 * `cargo clippy --all-targets --all-features -- -D warnings`
 * `cargo test --all-features`
+
+The CI adds the three OS matrix, a documentation build, a coverage report, a
+`cargo deny` license and advisory check, and a check against the minimum Rust
+version declared in `Cargo.toml`.
 
 ## Commits
 
