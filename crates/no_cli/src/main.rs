@@ -45,7 +45,7 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
         return Ok(ExitCode::from(2));
     }
 
-    let Some(script) = raw_command(cli) else {
+    let Some(script) = raw_command(cli, shell.as_ref()) else {
         eprintln!("no: no command to fix");
         return Ok(ExitCode::from(1));
     };
@@ -183,12 +183,12 @@ fn config_path() -> Option<PathBuf> {
     dirs::config_dir().map(|dir| dir.join("no").join("config.toml"))
 }
 
-fn raw_command(cli: &Cli) -> Option<String> {
+fn raw_command(cli: &Cli, shell: &dyn Shell) -> Option<String> {
     if let Some(command) = &cli.force_command {
         return Some(command.clone());
     }
     if !cli.command.is_empty() {
-        return Some(cli.command.join(" "));
+        return Some(script_from_args(&cli.command, shell));
     }
 
     let history = std::env::var("NO_HISTORY").ok()?;
@@ -199,4 +199,41 @@ fn raw_command(cli: &Cli) -> Option<String> {
         .map(str::trim)
         .find(|line| !line.is_empty() && *line != alias && !line.starts_with(&format!("{alias} ")))
         .map(String::from)
+}
+
+/// Rebuilds a command from its arguments, keeping the quoting.
+fn script_from_args(args: &[String], shell: &dyn Shell) -> String {
+    if args.len() == 1 {
+        return args[0].clone();
+    }
+    args.iter()
+        .map(|arg| shell.quote(arg))
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+#[cfg(test)]
+mod tests {
+    use no_core::Shell;
+    use no_shells::bash::Bash;
+
+    use super::script_from_args;
+
+    #[test]
+    fn keeps_the_quoting_of_multiple_arguments() {
+        let shell = Bash;
+        let args = ["git", "commit", "-m", "my message"]
+            .map(String::from)
+            .to_vec();
+        let script = script_from_args(&args, &shell);
+        assert_eq!(script, "git commit -m 'my message'");
+        assert_eq!(shell.split(&script), args);
+    }
+
+    #[test]
+    fn keeps_a_single_prompt_buffer_as_is() {
+        let shell = Bash;
+        let args = vec![String::from("cd cd foo")];
+        assert_eq!(script_from_args(&args, &shell), "cd cd foo");
+    }
 }
