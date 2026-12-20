@@ -118,7 +118,13 @@ fn collect_corrections(
             files: &files,
         },
     };
-    no_core::pipeline::correct(&command, no_rules::rules(), &context)
+    let corrections = no_core::pipeline::correct(&command, no_rules::rules(), &context);
+    if cli.debug {
+        for correction in &corrections {
+            eprintln!("no: {} -> {}", correction.rule, correction.script);
+        }
+    }
+    corrections
 }
 
 fn output_for(
