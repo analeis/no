@@ -129,7 +129,7 @@ enum Action {
     None,
 }
 
-fn action_for(key: KeyEvent, filtering: bool) -> Action {
+const fn action_for(key: KeyEvent, filtering: bool) -> Action {
     if filtering {
         return match key.code {
             KeyCode::Enter => Action::FilterAccept,

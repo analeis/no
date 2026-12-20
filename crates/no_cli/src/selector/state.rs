@@ -23,7 +23,7 @@ impl<'a> SelectorState<'a> {
         }
     }
 
-    pub fn next(&mut self) {
+    pub const fn next(&mut self) {
         if !self.matches.is_empty() {
             self.selected = (self.selected + 1) % self.matches.len();
         }
