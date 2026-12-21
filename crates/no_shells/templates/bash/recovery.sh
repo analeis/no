@@ -83,7 +83,7 @@ function __no_pick {
         (( drawn++ ))
 
         IFS= read -rn 1 key
-        if [[ -z $key || $key == $'\n' ]]; then
+        if [[ -z $key || $key == $'\n' || $key == $'\r' ]]; then
             __no_clear $drawn
             READLINE_LINE="${filtered[selected]}"
             READLINE_POINT=${#READLINE_LINE}
