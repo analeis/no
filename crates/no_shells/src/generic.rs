@@ -51,5 +51,10 @@ mod tests {
         let script = Generic.init_script("no", "no", true);
         assert!(script.contains("not supported"));
         assert_eq!(Generic.inline_script("no"), "");
+        assert!(
+            Generic
+                .recovery_script("no", "no", &crate::keys::KeySequence::default())
+                .is_none()
+        );
     }
 }

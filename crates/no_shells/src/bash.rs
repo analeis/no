@@ -3,6 +3,7 @@ use crate::template::render;
 
 const INIT: &str = include_str!("../templates/bash/init.sh");
 const INLINE: &str = include_str!("../templates/bash/inline.sh");
+const RECOVERY: &str = include_str!("../templates/bash/recovery.sh");
 
 /// Bash shell integration.
 pub struct Bash;
@@ -53,11 +54,31 @@ impl Integration for Bash {
     fn inline_script(&self, binary: &str) -> String {
         render(INLINE, &[("binary", binary)])
     }
+
+    fn recovery_script(
+        &self,
+        binary: &str,
+        alias: &str,
+        key: &crate::keys::KeySequence,
+    ) -> Option<String> {
+        let bash = key.bash();
+        let display = key.display();
+        Some(render(
+            RECOVERY,
+            &[
+                ("binary", binary),
+                ("alias", alias),
+                ("key_bash", &bash),
+                ("key_display", &display),
+            ],
+        ))
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::Bash;
+    use crate::keys::KeySequence;
     use crate::shell::{Integration, Shell};
 
     fn shell() -> Bash {
@@ -87,6 +108,47 @@ mod tests {
     #[test]
     fn init_script_can_skip_history() {
         assert!(!shell().init_script("no", "f", false).contains("history -s"));
+    }
+
+    #[test]
+    fn recovery_script_installs_the_hooks() {
+        let script = shell()
+            .recovery_script("no", "no", &KeySequence::default())
+            .unwrap();
+        assert!(script.contains("PROMPT_COMMAND"));
+        assert!(script.contains("__no_pick"));
+        assert!(script.contains("\\C-x\\C-r"));
+        assert!(script.contains("C-x C-r"));
+    }
+
+    #[test]
+    fn recovery_script_uses_a_custom_key() {
+        let key = KeySequence::parse("C-a C-b").unwrap();
+        let script = shell().recovery_script("no", "no", &key).unwrap();
+        assert!(script.contains("\\C-a\\C-b"));
+        assert!(script.contains("C-a C-b"));
+    }
+
+    #[test]
+    fn recovery_script_is_valid_bash() {
+        use std::io::Write;
+        use std::process::{Command, Stdio};
+
+        let Ok(mut child) = Command::new("bash").arg("-n").stdin(Stdio::piped()).spawn() else {
+            return;
+        };
+        child
+            .stdin
+            .as_mut()
+            .unwrap()
+            .write_all(
+                shell()
+                    .recovery_script("no", "no", &KeySequence::default())
+                    .unwrap()
+                    .as_bytes(),
+            )
+            .unwrap();
+        assert!(child.wait().unwrap().success());
     }
 
     #[test]

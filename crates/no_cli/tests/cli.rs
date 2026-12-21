@@ -167,11 +167,25 @@ fn rejects_unknown_init_shells() {
         .assert()
         .code(2)
         .stderr(predicate::str::contains("usage"));
+}
 
+#[test]
+fn prints_the_bash_recovery_script_with_a_custom_key() {
     Command::cargo_bin("no")
         .unwrap()
-        .args(["init", "bash"])
+        .args(["init", "bash", "--key", "C-a C-b"])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("\\C-a\\C-b"))
+        .stdout(predicate::str::contains("C-a C-b"));
+}
+
+#[test]
+fn rejects_invalid_keys() {
+    Command::cargo_bin("no")
+        .unwrap()
+        .args(["init", "bash", "--key", "C-"])
         .assert()
         .code(2)
-        .stderr(predicate::str::contains("does not support recovery"));
+        .stderr(predicate::str::contains("invalid key sequence"));
 }

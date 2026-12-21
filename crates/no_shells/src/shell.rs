@@ -18,7 +18,12 @@ pub trait Integration: Shell {
 
     /// The integration that recovers failed commands into the prompt,
     /// when this shell supports it.
-    fn recovery_script(&self, _binary: &str, _alias: &str) -> Option<String> {
+    fn recovery_script(
+        &self,
+        _binary: &str,
+        _alias: &str,
+        _key: &crate::keys::KeySequence,
+    ) -> Option<String> {
         None
     }
 

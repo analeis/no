@@ -12,6 +12,7 @@ use std::time::Duration;
 
 use clap::Parser;
 use no_core::{Command, Confidence, Config, Context, Correction, Probes, Shell};
+use no_shells::keys::KeySequence;
 use no_shells::{Integration, detect};
 
 use crate::args::{Cli, Mode, command_line};
@@ -40,7 +41,16 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
             return Ok(ExitCode::from(2));
         };
         let alias = cli.alias.as_deref().unwrap_or("no");
-        let Some(script) = shell.recovery_script("no", alias) else {
+        let key = if let Some(value) = cli.key.as_deref() {
+            let Some(key) = KeySequence::parse(value) else {
+                eprintln!("no: invalid key sequence: {value}");
+                return Ok(ExitCode::from(2));
+            };
+            key
+        } else {
+            KeySequence::default()
+        };
+        let Some(script) = shell.recovery_script("no", alias, &key) else {
             eprintln!("no: {name} does not support recovery yet");
             return Ok(ExitCode::from(2));
         };

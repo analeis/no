@@ -66,7 +66,12 @@ impl Integration for Zsh {
         render(INLINE, &[("binary", binary)])
     }
 
-    fn recovery_script(&self, binary: &str, alias: &str) -> Option<String> {
+    fn recovery_script(
+        &self,
+        binary: &str,
+        alias: &str,
+        _key: &crate::keys::KeySequence,
+    ) -> Option<String> {
         Some(render(RECOVERY, &[("binary", binary), ("alias", alias)]))
     }
 }
@@ -74,6 +79,7 @@ impl Integration for Zsh {
 #[cfg(test)]
 mod tests {
     use super::Zsh;
+    use crate::keys::KeySequence;
     use crate::shell::{Integration, Shell};
 
     fn shell() -> Zsh {
@@ -110,7 +116,9 @@ mod tests {
 
     #[test]
     fn recovery_script_installs_the_hooks() {
-        let script = shell().recovery_script("no", "no").unwrap();
+        let script = shell()
+            .recovery_script("no", "no", &KeySequence::default())
+            .unwrap();
         assert!(script.contains("precmd_functions"));
         assert!(script.contains("print -z"));
         assert!(script.contains("__no_pick"));
@@ -128,7 +136,12 @@ mod tests {
             .stdin
             .as_mut()
             .unwrap()
-            .write_all(shell().recovery_script("no", "no").unwrap().as_bytes())
+            .write_all(
+                shell()
+                    .recovery_script("no", "no", &KeySequence::default())
+                    .unwrap()
+                    .as_bytes(),
+            )
             .unwrap();
         assert!(child.wait().unwrap().success());
     }

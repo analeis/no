@@ -35,6 +35,9 @@ pub struct Cli {
     /// Include the inline correction binding with the alias
     #[arg(long = "inline")]
     pub inline: bool,
+    /// Key sequence for recovery, default C-x C-r
+    #[arg(long = "key", value_name = "keys")]
+    pub key: Option<String>,
     /// Print debug details to stderr
     #[arg(short = 'd', long = "debug")]
     pub debug: bool,
@@ -64,6 +67,20 @@ pub fn command_line() -> Vec<String> {
 /// Moves the arguments after the placeholder to the front, and protects the
 /// command arguments from the parser.
 fn prepare(args: Vec<String>) -> Vec<String> {
+    if args.first().is_some_and(|arg| arg == "init") {
+        // The trailing command argument would swallow our flags, so move a
+        // key option in front of the positional arguments.
+        if let Some(index) = args.iter().position(|arg| arg == "--key")
+            && index + 1 < args.len()
+        {
+            let mut reordered = vec![String::from("--key"), args[index + 1].clone()];
+            reordered.extend(args[..index].iter().cloned());
+            reordered.extend(args[index + 2..].iter().cloned());
+            return reordered;
+        }
+        return args;
+    }
+
     if let Some(index) = args.iter().position(|arg| arg == ARGUMENT_PLACEHOLDER) {
         let before = args[..index].to_vec();
         let after = args[index + 1..].to_vec();
@@ -105,6 +122,19 @@ mod tests {
         assert_eq!(
             prepare(vec![String::from("git"), String::from("psuh")]),
             vec!["--", "git", "psuh"]
+        );
+    }
+
+    #[test]
+    fn keeps_init_arguments_for_the_parser() {
+        assert_eq!(
+            prepare(vec![
+                String::from("init"),
+                String::from("bash"),
+                String::from("--key"),
+                String::from("C-x C-r"),
+            ]),
+            vec!["--key", "C-x C-r", "init", "bash"]
         );
     }
 
