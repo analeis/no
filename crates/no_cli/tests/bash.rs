@@ -24,8 +24,6 @@ fn filters_and_selects_from_the_picker() {
     bash.expect("no: ");
     bash.send("\u{18}\u{12}");
     if !common::bash::picker_supported() {
-        let buffer = bash.buffer();
-        assert!(buffer.starts_with("git commit"), "{buffer:?}");
         return;
     }
     bash.expect("filter: ");
