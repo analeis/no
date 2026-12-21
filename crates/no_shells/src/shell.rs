@@ -16,9 +16,10 @@ pub trait Integration: Shell {
     /// The binding that corrects the command in the prompt buffer.
     fn inline_script(&self, binary: &str) -> String;
 
-    /// The integration that recovers failed commands into the prompt.
-    fn recovery_script(&self, _binary: &str, _alias: &str) -> String {
-        String::from("no: this shell does not support recovery yet\n")
+    /// The integration that recovers failed commands into the prompt,
+    /// when this shell supports it.
+    fn recovery_script(&self, _binary: &str, _alias: &str) -> Option<String> {
+        None
     }
 
     /// The history file for this shell, when one is known.

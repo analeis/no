@@ -165,8 +165,8 @@ impl Integration for Fish {
         render(INLINE, &[("binary", binary)])
     }
 
-    fn recovery_script(&self, binary: &str, alias: &str) -> String {
-        render(RECOVERY, &[("binary", binary), ("alias", alias)])
+    fn recovery_script(&self, binary: &str, alias: &str) -> Option<String> {
+        Some(render(RECOVERY, &[("binary", binary), ("alias", alias)]))
     }
 }
 
@@ -225,7 +225,7 @@ mod tests {
 
     #[test]
     fn recovery_script_installs_the_hooks() {
-        let script = shell().recovery_script("no", "no");
+        let script = shell().recovery_script("no", "no").unwrap();
         assert!(script.contains("fish_postexec"));
         assert!(script.contains("commandline -r"));
         assert!(script.contains("__no_pick"));
@@ -236,7 +236,7 @@ mod tests {
         for script in [
             shell().init_script("no", "no", true),
             shell().inline_script("no"),
-            shell().recovery_script("no", "no"),
+            shell().recovery_script("no", "no").unwrap(),
         ] {
             let Ok(mut child) = Command::new("fish").arg("-n").stdin(Stdio::piped()).spawn() else {
                 return;
