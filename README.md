@@ -71,6 +71,24 @@ eval "$(no --alias --inline)"
 In bash and zsh, the binding corrects the current prompt buffer without
 running it.
 
+### Shell native recovery
+
+For automatic recovery, initialize the shell once:
+
+```fish
+no init fish | source
+```
+
+After a failed command, the next prompt is filled with the best correction.
+When several corrections are plausible, a filterable list opens: `j`/`k` to
+move, type to filter, enter to insert, escape to cancel. Nothing is executed
+for you. The picker needs fish 4.9 or newer; older fish inserts the best
+correction directly. bash and zsh integration is planned.
+
+`no init fish` is separate from `eval "$(no --alias)"`: the alias evaluates a
+correction, while `init` only fills the prompt for editing. Sourcing `init`
+replaces the `no` function that `--alias` defines.
+
 When the shell or a terminal multiplexer already has the error text, `no` reads
 it instead of running the command again. Set `NO_ERROR_MSG` to pass it in
 directly, or rely on the tmux, screen and zellij capture.
