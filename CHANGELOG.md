@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+* shell native recovery: `no init fish` and `no init zsh` pre-fill the next prompt and open a filterable picker
+* `docs/STATUS.md` tracks the project metrics
+
+### Changed
+
+* `no init <shell>` is explicit about shells that do not support recovery
+
 ## 0.2.0 (December 20, 2026)
 
 ### Added
