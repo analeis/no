@@ -3,6 +3,7 @@ use crate::template::render;
 
 const INIT: &str = include_str!("../templates/zsh/init.sh");
 const INLINE: &str = include_str!("../templates/zsh/inline.sh");
+const RECOVERY: &str = include_str!("../templates/zsh/recovery.zsh");
 
 /// Zsh shell integration.
 pub struct Zsh;
@@ -64,6 +65,10 @@ impl Integration for Zsh {
     fn inline_script(&self, binary: &str) -> String {
         render(INLINE, &[("binary", binary)])
     }
+
+    fn recovery_script(&self, binary: &str, alias: &str) -> String {
+        render(RECOVERY, &[("binary", binary), ("alias", alias)])
+    }
 }
 
 #[cfg(test)]
@@ -101,6 +106,31 @@ mod tests {
         assert!(script.contains("zle -N"));
         assert!(script.contains("bindkey"));
         assert!(script.contains("BUFFER"));
+    }
+
+    #[test]
+    fn recovery_script_installs_the_hooks() {
+        let script = shell().recovery_script("no", "no");
+        assert!(script.contains("precmd_functions"));
+        assert!(script.contains("print -z"));
+        assert!(script.contains("__no_pick"));
+    }
+
+    #[test]
+    fn recovery_script_is_valid_zsh() {
+        use std::io::Write;
+        use std::process::{Command, Stdio};
+
+        let Ok(mut child) = Command::new("zsh").arg("-n").stdin(Stdio::piped()).spawn() else {
+            return;
+        };
+        child
+            .stdin
+            .as_mut()
+            .unwrap()
+            .write_all(shell().recovery_script("no", "no").as_bytes())
+            .unwrap();
+        assert!(child.wait().unwrap().success());
     }
 
     #[test]
