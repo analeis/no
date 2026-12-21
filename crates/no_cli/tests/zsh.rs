@@ -135,7 +135,19 @@ impl Zsh {
     }
 
     fn assert_buffer(&mut self, expected: &str) {
-        assert_eq!(self.buffer(), expected);
+        let actual = self.buffer();
+        if actual != expected {
+            let log = std::fs::read_to_string(&self.log).unwrap_or_default();
+            let tail: String = log
+                .chars()
+                .rev()
+                .take(1500)
+                .collect::<String>()
+                .chars()
+                .rev()
+                .collect();
+            panic!("buffer {actual:?} != {expected:?}\n--- pty log tail ---\n{tail}");
+        }
     }
 }
 
