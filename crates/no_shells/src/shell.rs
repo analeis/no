@@ -16,6 +16,11 @@ pub trait Integration: Shell {
     /// The binding that corrects the command in the prompt buffer.
     fn inline_script(&self, binary: &str) -> String;
 
+    /// The integration that recovers failed commands into the prompt.
+    fn recovery_script(&self, _binary: &str, _alias: &str) -> String {
+        String::from("no: this shell does not support recovery yet\n")
+    }
+
     /// The history file for this shell, when one is known.
     fn history_file(&self) -> Option<PathBuf> {
         std::env::var_os("NO_HISTFILE")

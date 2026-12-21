@@ -6,6 +6,7 @@ use crate::template::render;
 
 const INIT: &str = include_str!("../templates/fish/init.fish");
 const INLINE: &str = include_str!("../templates/fish/inline.fish");
+const RECOVERY: &str = include_str!("../templates/fish/recovery.fish");
 
 const FISH_BUILTINS: &[&str] = &[
     "!",
@@ -163,6 +164,10 @@ impl Integration for Fish {
     fn inline_script(&self, binary: &str) -> String {
         render(INLINE, &[("binary", binary)])
     }
+
+    fn recovery_script(&self, binary: &str, alias: &str) -> String {
+        render(RECOVERY, &[("binary", binary), ("alias", alias)])
+    }
 }
 
 #[cfg(test)]
@@ -219,10 +224,19 @@ mod tests {
     }
 
     #[test]
+    fn recovery_script_installs_the_hooks() {
+        let script = shell().recovery_script("no", "no");
+        assert!(script.contains("fish_postexec"));
+        assert!(script.contains("commandline -r"));
+        assert!(script.contains("__no_pick"));
+    }
+
+    #[test]
     fn scripts_are_valid_fish() {
         for script in [
             shell().init_script("no", "no", true),
             shell().inline_script("no"),
+            shell().recovery_script("no", "no"),
         ] {
             let Ok(mut child) = Command::new("fish").arg("-n").stdin(Stdio::piped()).spawn() else {
                 return;
