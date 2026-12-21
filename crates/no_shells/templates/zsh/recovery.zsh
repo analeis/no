@@ -52,7 +52,7 @@ function __no_recover {
 
     case "$fields[1]" in
         high) __no_insert "${fields[2]}" ;;
-        medium) __no_pick "${fields[2,-1]}" ;;
+        medium) __no_pick "${(@)fields[2,-1]}" ;;
     esac
 }
 
