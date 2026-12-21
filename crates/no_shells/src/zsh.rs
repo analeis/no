@@ -66,8 +66,8 @@ impl Integration for Zsh {
         render(INLINE, &[("binary", binary)])
     }
 
-    fn recovery_script(&self, binary: &str, alias: &str) -> String {
-        render(RECOVERY, &[("binary", binary), ("alias", alias)])
+    fn recovery_script(&self, binary: &str, alias: &str) -> Option<String> {
+        Some(render(RECOVERY, &[("binary", binary), ("alias", alias)]))
     }
 }
 
@@ -110,7 +110,7 @@ mod tests {
 
     #[test]
     fn recovery_script_installs_the_hooks() {
-        let script = shell().recovery_script("no", "no");
+        let script = shell().recovery_script("no", "no").unwrap();
         assert!(script.contains("precmd_functions"));
         assert!(script.contains("print -z"));
         assert!(script.contains("__no_pick"));
@@ -128,7 +128,7 @@ mod tests {
             .stdin
             .as_mut()
             .unwrap()
-            .write_all(shell().recovery_script("no", "no").as_bytes())
+            .write_all(shell().recovery_script("no", "no").unwrap().as_bytes())
             .unwrap();
         assert!(child.wait().unwrap().success());
     }

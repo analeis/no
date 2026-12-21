@@ -160,4 +160,18 @@ fn rejects_unknown_init_shells() {
         .assert()
         .code(2)
         .stderr(predicate::str::contains("usage"));
+
+    Command::cargo_bin("no")
+        .unwrap()
+        .args(["init", "fish", "extra"])
+        .assert()
+        .code(2)
+        .stderr(predicate::str::contains("usage"));
+
+    Command::cargo_bin("no")
+        .unwrap()
+        .args(["init", "bash"])
+        .assert()
+        .code(2)
+        .stderr(predicate::str::contains("does not support recovery"));
 }
