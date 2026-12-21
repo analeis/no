@@ -165,7 +165,12 @@ impl Integration for Fish {
         render(INLINE, &[("binary", binary)])
     }
 
-    fn recovery_script(&self, binary: &str, alias: &str) -> Option<String> {
+    fn recovery_script(
+        &self,
+        binary: &str,
+        alias: &str,
+        _key: &crate::keys::KeySequence,
+    ) -> Option<String> {
         Some(render(RECOVERY, &[("binary", binary), ("alias", alias)]))
     }
 }
@@ -176,6 +181,7 @@ mod tests {
     use std::process::{Command, Stdio};
 
     use super::Fish;
+    use crate::keys::KeySequence;
     use crate::shell::{Integration, Shell};
 
     fn shell() -> Fish {
@@ -225,7 +231,9 @@ mod tests {
 
     #[test]
     fn recovery_script_installs_the_hooks() {
-        let script = shell().recovery_script("no", "no").unwrap();
+        let script = shell()
+            .recovery_script("no", "no", &KeySequence::default())
+            .unwrap();
         assert!(script.contains("fish_postexec"));
         assert!(script.contains("commandline -r"));
         assert!(script.contains("__no_pick"));
@@ -236,7 +244,9 @@ mod tests {
         for script in [
             shell().init_script("no", "no", true),
             shell().inline_script("no"),
-            shell().recovery_script("no", "no").unwrap(),
+            shell()
+                .recovery_script("no", "no", &KeySequence::default())
+                .unwrap(),
         ] {
             let Ok(mut child) = Command::new("fish").arg("-n").stdin(Stdio::piped()).spawn() else {
                 return;
