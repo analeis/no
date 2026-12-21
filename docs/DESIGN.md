@@ -63,6 +63,12 @@ separated by NUL bytes so quoting and pipelines survive. History only breaks
 priority ties when ranking, and a list is decisive when the best correction is
 alone or at least twice as strong as the runner up.
 
+The shell integrations call this mode and own the interactive parts. Fish
+pre-fills the next prompt from `fish_postexec` with `commandline` and
+implements its picker in fish itself. The picker needs fish 4.9 or newer;
+older versions insert the best correction. `no init fish` replaces the `no`
+function from the alias script. zsh and bash follow with their own mechanisms.
+
 ## Platforms
 
 Linux, macOS and Windows. Process control uses process groups on Unix and job
