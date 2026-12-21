@@ -2,7 +2,7 @@
 
 mod common;
 
-use common::Fish;
+use common::fish::Fish;
 
 #[test]
 fn inserts_a_single_confident_correction() {
