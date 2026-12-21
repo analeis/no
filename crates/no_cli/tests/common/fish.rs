@@ -100,6 +100,15 @@ impl Fish {
             "the recovery hook was not defined"
         );
 
+        let gate = fish.home.path().join("picker.txt");
+        fish.line(&format!("echo $__no_picker > {}", gate.display()));
+        wait_for(&gate);
+        assert_eq!(
+            std::fs::read_to_string(&gate).unwrap_or_default().trim() == "1",
+            supported(),
+            "the picker gate in the script disagrees with the test helper"
+        );
+
         fish.line(&format!(
             "function __no_dump; commandline > {}; end",
             fish.buffer.display()
