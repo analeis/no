@@ -27,6 +27,7 @@ clap = { version = "4", default-features = false, features = [
     "suggestions",
 ] }
 crossterm = "0.29"
+expectrl = "0.9"
 nix = "0.32"
 predicates = "3"
 proptest = "1"
