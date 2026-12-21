@@ -12,6 +12,7 @@ function no {
 }
 
 function __no_last_command {
+    # $history is not a command array in zsh, fc indexes it reliably.
     local line index=1
     while (( index <= 10 )); do
         line="$(fc -ln -$index -$index 2>/dev/null)"
@@ -25,6 +26,7 @@ function __no_last_command {
 }
 
 function __no_insert {
+    # Push onto the editing buffer stack instead of executing.
     print -z -- "$1"
 }
 
@@ -52,6 +54,8 @@ function __no_recover {
 
     case "$fields[1]" in
         high) __no_insert "${fields[2]}" ;;
+        # (@) keeps the range as separate arguments, and braces keep a
+        # single subscript from expanding to the whole array.
         medium) __no_pick "${(@)fields[2,-1]}" ;;
     esac
 }
@@ -107,6 +111,7 @@ function __no_pick {
 }
 
 function __no_precmd {
+    # status is read only in zsh, so the exit code is captured first.
     local last=$?
     (( last == 0 )) && return
     local cmdline="$(__no_last_command)"
