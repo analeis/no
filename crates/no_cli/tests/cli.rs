@@ -134,3 +134,30 @@ fn recover_mode_reports_nothing() {
         .success()
         .stdout("low\0");
 }
+
+#[test]
+fn prints_the_fish_recovery_script() {
+    Command::cargo_bin("no")
+        .unwrap()
+        .args(["init", "fish"])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("fish_postexec"));
+}
+
+#[test]
+fn rejects_unknown_init_shells() {
+    Command::cargo_bin("no")
+        .unwrap()
+        .args(["init", "nope"])
+        .assert()
+        .code(2)
+        .stderr(predicate::str::contains("unsupported shell"));
+
+    Command::cargo_bin("no")
+        .unwrap()
+        .arg("init")
+        .assert()
+        .code(2)
+        .stderr(predicate::str::contains("usage"));
+}

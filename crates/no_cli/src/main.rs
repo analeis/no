@@ -29,6 +29,20 @@ fn main() -> ExitCode {
 }
 
 fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
+    if cli.command.first().is_some_and(|part| part == "init") {
+        let Some(name) = cli.command.get(1) else {
+            eprintln!("no: usage: no init <shell>");
+            return Ok(ExitCode::from(2));
+        };
+        let Some(shell) = no_shells::get(name) else {
+            eprintln!("no: unsupported shell: {name}");
+            return Ok(ExitCode::from(2));
+        };
+        let alias = cli.alias.as_deref().unwrap_or("no");
+        print!("{}", shell.recovery_script("no", alias));
+        return Ok(ExitCode::SUCCESS);
+    }
+
     let config = Config::load(config_path().as_deref())?;
     let shell = detect();
 
