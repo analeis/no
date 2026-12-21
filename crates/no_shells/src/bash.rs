@@ -129,6 +129,7 @@ mod tests {
         assert!(script.contains("C-a C-b"));
     }
 
+    #[cfg(unix)]
     #[test]
     fn recovery_script_is_valid_bash() {
         use std::io::Write;
