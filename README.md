@@ -24,7 +24,7 @@ v0.2.0 is the current release. Rule coverage is tracked in
 
 * v0.1: engine, bash and zsh, selector, output sources (released)
 * v0.2: parity harness, fish, rule waves, selector polish (released)
-* v0.3: command not found handler and declarative TOML rules
+* v0.3: shell native recovery, command not found handler and declarative TOML rules
 * v0.4: nushell, PowerShell and the Windows runtime
 * v0.5: tcsh and csh, optional Lua rules
 * v0.6: all 169 reference rules and a parity audit
@@ -79,11 +79,16 @@ For automatic recovery, initialize the shell once:
 no init fish | source
 ```
 
+```zsh
+no init zsh | source
+```
+
 After a failed command, the next prompt is filled with the best correction.
 When several corrections are plausible, a filterable list opens: `j`/`k` to
 move, type to filter, enter to insert, escape to cancel. Nothing is executed
 for you. The picker needs fish 4.9 or newer; older fish inserts the best
-correction directly. bash and zsh integration is planned.
+correction directly. zsh inserts the best correction and opens its picker
+from the prompt. bash integration is planned.
 
 `no init fish` is separate from `eval "$(no --alias)"`: the alias evaluates a
 correction, while `init` only fills the prompt for editing. Sourcing `init`

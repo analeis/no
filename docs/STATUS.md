@@ -10,14 +10,14 @@ Metrics for the latest release line. Update this table in every release PR.
 | Comparison | Agreeing first suggestions | 13 of 36 (36%) | 20 |
 | Shells | Supported | 3 of 7 | 3 |
 | Inline mode | Shells | 2 | 3 |
-| Recovery | Shells with automatic recovery | fish | bash, zsh, fish |
+| Recovery | Shells with automatic recovery | fish, zsh | bash, zsh, fish |
 | Extensibility | User rule formats | 0 | 1, TOML |
 | Startup | Median | 1.3 ms | under 3 ms |
 | Correction | Median | 2.1 ms | under 10 ms |
 | History, 200k lines | Median with the cap | 5.6 ms | under 20 ms |
 | Binary | Release | 1.09 MiB | under 1.5 MiB |
 | Dependencies | Normal crates | 55 | under 70 |
-| Tests | Rust and tools | 269 and 8 | 350 |
+| Tests | Rust and tools | 278 and 8 | 350 |
 | Coverage | Lines | 94.6% | 95% |
 | Docs debt | Missing public docs | 0 | 0 |
 | Allowlist | Rules excluded from replay | 4 | under 10% |
