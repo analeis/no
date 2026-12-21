@@ -83,12 +83,19 @@ no init fish | source
 no init zsh | source
 ```
 
+```bash
+no init bash | source
+```
+
 After a failed command, the next prompt is filled with the best correction.
 When several corrections are plausible, a filterable list opens: `j`/`k` to
 move, type to filter, enter to insert, escape to cancel. Nothing is executed
 for you. The picker needs fish 4.9 or newer; older fish inserts the best
-correction directly. zsh inserts the best correction and opens its picker
-from the prompt. bash integration is planned.
+correction directly.
+
+Bash cannot pre-fill a prompt from a hook, so it shows the best correction
+after a failure and `C-x C-r` inserts it or opens the picker. Change the key
+with `--key 'C-a C-b'`, using the same notation for every shell.
 
 `no init fish` is separate from `eval "$(no --alias)"`: the alias evaluates a
 correction, while `init` only fills the prompt for editing. Sourcing `init`

@@ -5,6 +5,7 @@
 ### Added
 
 * shell native recovery: `no init fish` and `no init zsh` pre-fill the next prompt and open a filterable picker
+* bash recovery: `no init bash` hints the best correction and `C-x C-r` inserts it or opens the picker, with the key configurable through `--key`
 * `docs/STATUS.md` tracks the project metrics
 
 ### Changed
