@@ -51,7 +51,7 @@ function __no_recover {
     __no_running=0
 
     case "$fields[1]" in
-        high) __no_insert "$fields[2]" ;;
+        high) __no_insert "${fields[2]}" ;;
         medium) __no_pick "${fields[2,-1]}" ;;
     esac
 }
@@ -90,7 +90,7 @@ function __no_pick {
         read -s -k 1 key
         if [[ -z $key || $key == $'\n' ]]; then
             __no_clear $drawn
-            __no_insert "$filtered[selected]"
+            __no_insert "${filtered[selected]}"
             return 0
         fi
         case "$key" in

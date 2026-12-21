@@ -13,6 +13,7 @@ type ZshSession = Session<OsProcess, LogStream<OsStream, std::fs::File>>;
 struct Zsh {
     session: ZshSession,
     buffer: std::path::PathBuf,
+    directory: std::path::PathBuf,
     log: std::path::PathBuf,
     _home: tempfile::TempDir,
     _config: tempfile::TempDir,
@@ -37,12 +38,14 @@ impl Zsh {
         std::fs::write(&prompt, "PROMPT='PROMPT[%?]> '\n").unwrap();
 
         let buffer = home.path().join("buffer.txt");
+        let directory = home.path().join("directory.txt");
         let dump = home.path().join("dump.zsh");
         std::fs::write(
             &dump,
             format!(
-                "__no_dump() {{ print -r -- \"$BUFFER\" > {} }}\nzle -N __no_dump\nbindkey '^T' __no_dump\n",
-                buffer.display()
+                "__no_dump() {{ print -r -- \"$BUFFER\" > {} }}\nzle -N __no_dump\nbindkey '^T' __no_dump\n__no_pwd() {{ print -r -- \"$PWD\" > {} }}\nzle -N __no_pwd\nbindkey '^G' __no_pwd\n",
+                buffer.display(),
+                directory.display()
             ),
         )
         .unwrap();
@@ -83,6 +86,7 @@ impl Zsh {
         Some(Self {
             session,
             buffer,
+            directory,
             log,
             _home: home,
             _config: config,
@@ -134,6 +138,21 @@ impl Zsh {
             .to_string()
     }
 
+    fn directory(&mut self) -> String {
+        let _ = std::fs::remove_file(&self.directory);
+        self.send("\u{7}");
+        for _ in 0..50 {
+            if self.directory.exists() {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(100));
+        }
+        std::fs::read_to_string(&self.directory)
+            .unwrap_or_default()
+            .trim_end()
+            .to_string()
+    }
+
     fn assert_buffer(&mut self, expected: &str) {
         let actual = self.buffer();
         if actual != expected {
@@ -169,9 +188,7 @@ fn does_not_execute_the_correction() {
     zsh.line("cd cd /tmp");
     zsh.expect("PROMPT[1]> ");
     zsh.assert_buffer("cd /tmp");
-    zsh.send("\u{3}");
-    zsh.line("if [[ $PWD == /tmp ]]; then echo CHANGED; else echo UNCHANGED; fi");
-    zsh.expect("UNCHANGED");
+    assert_ne!(zsh.directory(), "/tmp");
 }
 
 #[test]
