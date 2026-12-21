@@ -81,7 +81,7 @@ function __no_pick
         printf '\e[K  [j/k] move  [enter] insert  [esc] cancel\n'
         set drawn (math $drawn + 1)
 
-        read -n 1 key
+        read -s -n 1 key
         if test -z "$key"
             __no_clear $drawn
             __no_insert $filtered[$selected]

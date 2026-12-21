@@ -48,6 +48,9 @@ jobs:
       - name: Install toolchain
         run: rustup update stable && rustup component add clippy
       - uses: Swatinem/rust-cache@v2
+      - name: Install fish
+        if: matrix.os == 'ubuntu-latest'
+        run: sudo apt-get update && sudo apt-get install -y fish
       - name: Lint
         run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
       - name: Test
