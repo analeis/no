@@ -103,8 +103,8 @@ function __no_pick {
 }
 
 function __no_precmd {
-    local status=$?
-    (( status == 0 )) && return
+    local last=$?
+    (( last == 0 )) && return
     local cmdline="$(__no_last_command)"
     [[ -n $cmdline ]] && __no_recover "$cmdline"
 }
