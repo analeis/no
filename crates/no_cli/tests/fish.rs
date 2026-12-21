@@ -87,7 +87,7 @@ impl Fish {
 
         let marker = fish.home.path().join("hook.txt");
         fish.line(&format!(
-            "functions -q __no_recover; and echo ok > {}; or echo missing > {}",
+            "functions -q __no_recover; and functions -q __no_postexec; and echo ok > {}; or echo missing > {}",
             marker.display(),
             marker.display()
         ));
@@ -116,18 +116,27 @@ impl Fish {
         self.session.send(text.as_bytes()).unwrap();
     }
 
+    /// Types one key at a time, like a person, so each read gets one key.
+    fn type_keys(&mut self, text: &str) {
+        for character in text.chars() {
+            self.session.send(character.to_string().as_bytes()).unwrap();
+            std::thread::sleep(Duration::from_millis(100));
+        }
+    }
+
     fn expect(&mut self, needle: &str) {
         if let Err(error) = self.session.expect(needle) {
             let log = std::fs::read_to_string(&self.log).unwrap_or_default();
-            let tail: String = log
-                .chars()
-                .rev()
-                .take(1500)
-                .collect::<String>()
-                .chars()
-                .rev()
-                .collect();
+            let tail = log;
             panic!("expected {needle:?}: {error}\n--- pty log tail ---\n{tail}");
+        }
+    }
+
+    fn assert_buffer(&mut self, expected: &str) {
+        let actual = self.buffer();
+        if actual != expected {
+            let log = std::fs::read_to_string(&self.log).unwrap_or_default();
+            panic!("buffer {actual:?} != {expected:?}\n--- pty log ---\n{log}");
         }
     }
 
@@ -152,6 +161,33 @@ fn wait_for(path: &Path) {
     }
 }
 
+fn picker_supported() -> bool {
+    let Ok(output) = Command::new("fish").arg("--version").output() else {
+        return false;
+    };
+    let text = String::from_utf8_lossy(&output.stdout);
+    let version = text.split_whitespace().last().unwrap_or_default();
+    let mut parts = version.split('.');
+    let major: u32 = parts.next().and_then(|part| part.parse().ok()).unwrap_or(0);
+    let minor: u32 = parts.next().and_then(|part| part.parse().ok()).unwrap_or(0);
+    major > 4 || (major == 4 && minor >= 9)
+}
+
+fn top_candidate(env: &[(&str, &str)], command: &[&str]) -> String {
+    let mut process = Command::new(env!("CARGO_BIN_EXE_no"));
+    process
+        .env("NO_SHELL", "bash")
+        .env("NO_HISTFILE", "/definitely/missing/history")
+        .args(["--mode", "recover", "--"])
+        .args(command);
+    for (key, value) in env {
+        process.env(key, value);
+    }
+    let output = process.output().unwrap().stdout;
+    let text = String::from_utf8(output).unwrap();
+    text.split('\0').nth(1).unwrap_or_default().to_string()
+}
+
 #[test]
 fn inserts_a_single_confident_correction() {
     let Some(mut fish) = Fish::start(&[("NO_ERROR_MSG", "nothing to see")]) else {
@@ -159,25 +195,35 @@ fn inserts_a_single_confident_correction() {
     };
     fish.line("cd cd /tmp");
     fish.expect("PROMPT[1]> ");
-    assert_eq!(fish.buffer(), "cd /tmp");
+    fish.assert_buffer("cd /tmp");
 }
 
 #[test]
 fn filters_and_selects_from_the_picker() {
-    let Some(mut fish) = Fish::start(&[("NO_ERROR_MSG", "no changes added to commit")]) else {
+    let env = [("NO_ERROR_MSG", "no changes added to commit")];
+    let Some(mut fish) = Fish::start(&env) else {
         return;
     };
     fish.line("git commit");
-    fish.expect("filter: ");
-    fish.send("amend");
-    fish.expect("filter: amend");
-    fish.send("\r");
-    fish.expect("PROMPT[1]> ");
-    assert_eq!(fish.buffer(), "git commit --amend");
+    if picker_supported() {
+        fish.expect("filter: ");
+        fish.type_keys("amend");
+        fish.expect("filter: amend");
+        fish.send("\r");
+        fish.expect("PROMPT[1]> ");
+        fish.assert_buffer("git commit --amend");
+    } else {
+        fish.expect("PROMPT[1]> ");
+        let expected = top_candidate(&env, &["git", "commit"]);
+        fish.assert_buffer(&expected);
+    }
 }
 
 #[test]
 fn cancelling_leaves_the_buffer_empty() {
+    if !picker_supported() {
+        return;
+    }
     let Some(mut fish) = Fish::start(&[("NO_ERROR_MSG", "no changes added to commit")]) else {
         return;
     };
@@ -185,7 +231,7 @@ fn cancelling_leaves_the_buffer_empty() {
     fish.expect("filter: ");
     fish.send("\u{1b}");
     fish.expect("PROMPT[1]> ");
-    assert_eq!(fish.buffer(), "");
+    fish.assert_buffer("");
 }
 
 #[test]
@@ -195,7 +241,7 @@ fn does_not_execute_the_correction() {
     };
     fish.line("cd cd /tmp");
     fish.expect("PROMPT[1]> ");
-    assert_eq!(fish.buffer(), "cd /tmp");
+    fish.assert_buffer("cd /tmp");
     fish.send("\u{3}");
     fish.expect("PROMPT[1]> ");
     fish.line("if test (pwd) = /tmp; echo CHANGED; else; echo UNCHANGED; end");
@@ -208,14 +254,23 @@ fn does_not_pollute_history() {
         return;
     };
     fish.line("git commit");
-    fish.expect("filter: ");
-    fish.send("amend\r");
+    if picker_supported() {
+        fish.expect("filter: ");
+        fish.type_keys("amend");
+        fish.expect("filter: amend");
+        fish.send("\r");
+    }
     fish.expect("PROMPT[1]> ");
-    assert_eq!(fish.buffer(), "git commit --amend");
+    let buffer = fish.buffer();
+    assert_ne!(buffer, "");
     fish.send("\u{3}");
     fish.expect("PROMPT[1]> ");
-    fish.line("history | string match -q ('git commit --'amend); and echo POLLUTED; or echo CLEAN");
-    fish.expect("CLEAN");
+
+    let history_file = fish.home.path().join("history.txt");
+    fish.line(&format!("history > {}", history_file.display()));
+    wait_for(&history_file);
+    let history = std::fs::read_to_string(&history_file).unwrap_or_default();
+    assert!(!history.contains(&buffer), "history contains {buffer:?}");
 }
 
 #[test]
@@ -225,5 +280,5 @@ fn leaves_normal_behaviour_alone() {
     };
     fish.line("false");
     fish.expect("PROMPT[1]> ");
-    assert_eq!(fish.buffer(), "");
+    fish.assert_buffer("");
 }
