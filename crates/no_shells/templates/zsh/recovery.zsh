@@ -12,11 +12,15 @@ function no {
 }
 
 function __no_last_command {
-    local line
-    for line in "${history[1,10]}"; do
-        [[ $line == {{alias}} || $line == {{alias}}\ * ]] && continue
-        print -r -- "$line"
-        return
+    local line index=1
+    while (( index <= 10 )); do
+        line="$(fc -ln -$index -$index 2>/dev/null)"
+        line="${line#"${line%%[![:space:]]*}"}"
+        if [[ -n $line && $line != {{alias}} && $line != {{alias}}\ * ]]; then
+            print -r -- "$line"
+            return
+        fi
+        (( index++ ))
     done
 }
 
