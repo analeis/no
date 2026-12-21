@@ -27,7 +27,7 @@ function __no_insert {
 function __no_clear {
     local count=$1
     while (( count > 0 )); do
-        printf '\e[A\e[K'
+        printf '\033[A\033[K'
         (( count-- ))
     done
 }
@@ -110,4 +110,4 @@ function __no_precmd {
 }
 
 __no_running=0
-precmd_functions+=(__no_precmd)
+precmd_functions=(__no_precmd $precmd_functions)
