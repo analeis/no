@@ -7,6 +7,7 @@ use crate::template::render;
 const INIT: &str = include_str!("../templates/fish/init.fish");
 const INLINE: &str = include_str!("../templates/fish/inline.fish");
 const RECOVERY: &str = include_str!("../templates/fish/recovery.fish");
+const CNF: &str = include_str!("../templates/fish/cnf.fish");
 
 const FISH_BUILTINS: &[&str] = &[
     "!",
@@ -165,6 +166,10 @@ impl Integration for Fish {
         render(INLINE, &[("binary", binary)])
     }
 
+    fn cnf_script(&self, binary: &str, alias: &str) -> Option<String> {
+        Some(render(CNF, &[("binary", binary), ("alias", alias)]))
+    }
+
     fn recovery_script(
         &self,
         binary: &str,
@@ -237,6 +242,14 @@ mod tests {
         assert!(script.contains("fish_postexec"));
         assert!(script.contains("commandline -r"));
         assert!(script.contains("__no_pick"));
+    }
+
+    #[test]
+    fn cnf_script_installs_the_handler() {
+        let script = shell().cnf_script("no", "no").unwrap();
+        assert!(script.contains("fish_command_not_found"));
+        assert!(script.contains("__no_previous_cnf"));
+        assert!(script.contains("commandline -r"));
     }
 
     #[test]

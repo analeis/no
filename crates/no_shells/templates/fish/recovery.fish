@@ -55,6 +55,10 @@ end
 
 if test $__no_picker -eq 1
     function __no_postexec --on-event fish_postexec
+        if set -q __no_cnf_handled
+            set -e __no_cnf_handled
+            return
+        end
         test $status -eq 0; and return
         if test (count $argv) -gt 0
             __no_recover $argv

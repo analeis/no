@@ -56,5 +56,6 @@ mod tests {
                 .recovery_script("no", "no", &crate::keys::KeySequence::default())
                 .is_none()
         );
+        assert!(Generic.cnf_script("no", "no").is_none());
     }
 }

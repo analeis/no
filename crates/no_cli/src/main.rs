@@ -50,11 +50,18 @@ fn run(cli: &Cli) -> Result<ExitCode, Box<dyn std::error::Error>> {
         } else {
             KeySequence::default()
         };
-        let Some(script) = shell.recovery_script("no", alias, &key) else {
+        let recovery = shell.recovery_script("no", alias, &key);
+        let cnf = shell.cnf_script("no", alias);
+        if recovery.is_none() && cnf.is_none() {
             eprintln!("no: {name} does not support recovery yet");
             return Ok(ExitCode::from(2));
-        };
-        print!("{script}");
+        }
+        if let Some(script) = recovery {
+            print!("{script}");
+        }
+        if let Some(script) = cnf {
+            print!("{script}");
+        }
         return Ok(ExitCode::SUCCESS);
     }
 

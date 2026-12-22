@@ -44,7 +44,12 @@ function __no_recover {
 function __no_hint {
     (( ${#__no_candidates[@]} )) || return
     printf '\033[2mno: %s  [%s]\033[0m\n' "${__no_candidates[0]}" "$__no_key_label"
-    bind -x "\"${__no_key}\":__no_pick"
+    bind -x "\"${__no_key}\":${1:-__no_pick}"
+}
+
+function __no_insert_top {
+    READLINE_LINE="${__no_candidates[0]}"
+    READLINE_POINT=${#READLINE_LINE}
 }
 
 function __no_pick {
@@ -114,6 +119,10 @@ function no {
 
 function __no_prompt {
     local last=$?
+    if (( __no_cnf_handled )); then
+        __no_cnf_handled=0
+        return
+    fi
     (( last == 0 )) && return
     local cmdline
     cmdline="$(__no_last_command)"
