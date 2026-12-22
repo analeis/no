@@ -90,8 +90,11 @@ no init bash | source
 After a failed command, the next prompt is filled with the best correction.
 When several corrections are plausible, a filterable list opens: `j`/`k` to
 move, type to filter, enter to insert, escape to cancel. Nothing is executed
-for you. The picker needs fish 4.9 or newer; older fish inserts the best
-correction directly.
+for you.
+
+Versions: fish 4.9 or newer for automatic recovery and the picker (older fish
+inserts on an explicit `no`), zsh 5.3 or newer, and bash 4 or newer for the
+picker (bash 3.2 inserts without one).
 
 Bash cannot pre-fill a prompt from a hook, so it shows the best correction
 after a failure and `C-x C-r` inserts it or opens the picker. Change the key
