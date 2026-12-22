@@ -100,6 +100,10 @@ Bash cannot pre-fill a prompt from a hook, so it shows the best correction
 after a failure and `C-x C-r` inserts it or opens the picker. Change the key
 with `--key 'C-a C-b'`, using the same notation for every shell.
 
+Unknown commands are handled too: fish inserts the best correction and falls
+back to the existing command not found handler when nothing matches. zsh and
+bash rely on the recovery hook, leaving their handlers untouched.
+
 `no init fish` is separate from `eval "$(no --alias)"`: the alias evaluates a
 correction, while `init` only fills the prompt for editing. Sourcing `init`
 replaces the `no` function that `--alias` defines.
