@@ -8,6 +8,8 @@ use std::path::Path;
 use std::process::Command;
 use std::time::Duration;
 
+use expectrl::Expect;
+
 pub fn wait_for(path: &Path) {
     for _ in 0..50 {
         if path.exists() {
@@ -15,6 +17,29 @@ pub fn wait_for(path: &Path) {
         }
         std::thread::sleep(Duration::from_millis(100));
     }
+}
+
+/// The last part of a log file, for panic messages.
+pub fn log_tail(path: &Path, limit: usize) -> String {
+    let log = std::fs::read_to_string(path).unwrap_or_default();
+    log.chars()
+        .rev()
+        .take(limit)
+        .collect::<String>()
+        .chars()
+        .rev()
+        .collect()
+}
+
+/// Sends a bound key and reads the file that binding writes.
+pub fn dump(session: &mut impl Expect, key: &str, path: &Path) -> String {
+    let _ = std::fs::remove_file(path);
+    session.send(key.as_bytes()).unwrap();
+    wait_for(path);
+    std::fs::read_to_string(path)
+        .unwrap_or_default()
+        .trim_end()
+        .to_string()
 }
 
 pub fn supported() -> bool {

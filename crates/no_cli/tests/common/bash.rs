@@ -119,52 +119,27 @@ impl Bash {
 
     pub fn expect(&mut self, needle: &str) {
         if let Err(error) = self.session.expect(needle) {
-            let log = std::fs::read_to_string(&self.log).unwrap_or_default();
-            let tail: String = log
-                .chars()
-                .rev()
-                .take(1500)
-                .collect::<String>()
-                .chars()
-                .rev()
-                .collect();
-            panic!("expected {needle:?}: {error}\n--- pty log tail ---\n{tail}");
+            panic!(
+                "expected {needle:?}: {error}\n--- pty log tail ---\n{}",
+                super::log_tail(&self.log, 1500)
+            );
         }
     }
 
     pub fn buffer(&mut self) -> String {
-        let _ = std::fs::remove_file(&self.buffer);
-        self.send("\u{14}");
-        super::wait_for(&self.buffer);
-        std::fs::read_to_string(&self.buffer)
-            .unwrap_or_default()
-            .trim_end()
-            .to_string()
+        super::dump(&mut self.session, "\u{14}", &self.buffer)
     }
 
     pub fn directory(&mut self) -> String {
-        let _ = std::fs::remove_file(&self.directory);
-        self.send("\u{7}");
-        super::wait_for(&self.directory);
-        std::fs::read_to_string(&self.directory)
-            .unwrap_or_default()
-            .trim_end()
-            .to_string()
+        super::dump(&mut self.session, "\u{7}", &self.directory)
     }
 
     pub fn assert_buffer(&mut self, expected: &str) {
         let actual = self.buffer();
-        if actual != expected {
-            let log = std::fs::read_to_string(&self.log).unwrap_or_default();
-            let tail: String = log
-                .chars()
-                .rev()
-                .take(1500)
-                .collect::<String>()
-                .chars()
-                .rev()
-                .collect();
-            panic!("buffer {actual:?} != {expected:?}\n--- pty log tail ---\n{tail}");
-        }
+        assert!(
+            actual == expected,
+            "buffer {actual:?} != {expected:?}\n--- pty log tail ---\n{}",
+            super::log_tail(&self.log, 1500)
+        );
     }
 }
