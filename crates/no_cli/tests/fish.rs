@@ -86,3 +86,13 @@ fn leaves_normal_behaviour_alone() {
     fish.expect("PROMPT[1]> ");
     fish.assert_buffer("");
 }
+
+#[test]
+fn command_not_found_inserts_a_correction() {
+    let Some(mut fish) = Fish::start(&[]) else {
+        return;
+    };
+    fish.line("gti commit");
+    let buffer = fish.buffer();
+    assert!(buffer.contains("commit"), "{buffer}");
+}
