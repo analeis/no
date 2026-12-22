@@ -53,12 +53,14 @@ function __no_recover
     end
 end
 
-function __no_postexec --on-event fish_postexec
-    test $status -eq 0; and return
-    if test (count $argv) -gt 0
-        __no_recover $argv
-    else
-        __no_recover $history[1]
+if test $__no_picker -eq 1
+    function __no_postexec --on-event fish_postexec
+        test $status -eq 0; and return
+        if test (count $argv) -gt 0
+            __no_recover $argv
+        else
+            __no_recover $history[1]
+        end
     end
 end
 
