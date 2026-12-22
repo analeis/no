@@ -137,28 +137,24 @@ impl Fish {
 
     pub fn expect(&mut self, needle: &str) {
         if let Err(error) = self.session.expect(needle) {
-            let log = std::fs::read_to_string(&self.log).unwrap_or_default();
-            let tail = log;
-            panic!("expected {needle:?}: {error}\n--- pty log tail ---\n{tail}");
+            panic!(
+                "expected {needle:?}: {error}\n--- pty log tail ---\n{}",
+                super::log_tail(&self.log, 1500)
+            );
         }
     }
 
     pub fn assert_buffer(&mut self, expected: &str) {
         let actual = self.buffer();
-        if actual != expected {
-            let log = std::fs::read_to_string(&self.log).unwrap_or_default();
-            panic!("buffer {actual:?} != {expected:?}\n--- pty log ---\n{log}");
-        }
+        assert!(
+            actual == expected,
+            "buffer {actual:?} != {expected:?}\n--- pty log tail ---\n{}",
+            super::log_tail(&self.log, 1500)
+        );
     }
 
     /// Reads the current prompt buffer through the bound key.
     pub fn buffer(&mut self) -> String {
-        let _ = std::fs::remove_file(&self.buffer);
-        self.send("\u{14}");
-        wait_for(&self.buffer);
-        std::fs::read_to_string(&self.buffer)
-            .unwrap_or_default()
-            .trim_end()
-            .to_string()
+        super::dump(&mut self.session, "\u{14}", &self.buffer)
     }
 }
