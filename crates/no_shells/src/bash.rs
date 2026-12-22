@@ -138,16 +138,14 @@ mod tests {
         let Ok(mut child) = Command::new("bash").arg("-n").stdin(Stdio::piped()).spawn() else {
             return;
         };
+        let script = shell()
+            .recovery_script("no", "no", &KeySequence::default())
+            .unwrap();
         child
             .stdin
             .as_mut()
             .unwrap()
-            .write_all(
-                shell()
-                    .recovery_script("no", "no", &KeySequence::default())
-                    .unwrap()
-                    .as_bytes(),
-            )
+            .write_all(script.as_bytes())
             .unwrap();
         assert!(child.wait().unwrap().success());
     }
