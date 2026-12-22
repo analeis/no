@@ -11,6 +11,7 @@ fn hints_and_inserts_a_correction() {
     };
     bash.line("cd cd /tmp");
     bash.expect("no: cd /tmp");
+    bash.expect("PROMPT> ");
     bash.send("\u{18}\u{12}");
     bash.assert_buffer("cd /tmp");
 }
@@ -22,6 +23,7 @@ fn filters_and_selects_from_the_picker() {
     };
     bash.line("git commit");
     bash.expect("no: ");
+    bash.expect("PROMPT> ");
     bash.send("\u{18}\u{12}");
     if !common::bash::picker_supported() {
         return;
@@ -43,6 +45,7 @@ fn cancelling_leaves_the_buffer_empty() {
     };
     bash.line("git commit");
     bash.expect("no: ");
+    bash.expect("PROMPT> ");
     bash.send("\u{18}\u{12}");
     bash.expect("filter: ");
     bash.send("\u{1b}");
@@ -56,6 +59,7 @@ fn does_not_execute_the_correction() {
     };
     bash.line("cd cd /tmp");
     bash.expect("no: cd /tmp");
+    bash.expect("PROMPT> ");
     bash.send("\u{18}\u{12}");
     bash.assert_buffer("cd /tmp");
     assert_ne!(bash.directory(), "/tmp");
@@ -69,4 +73,24 @@ fn leaves_normal_behaviour_alone() {
     bash.line("false");
     bash.send("\u{18}\u{12}");
     bash.assert_buffer("");
+}
+
+#[test]
+fn command_not_found_hints_and_inserts() {
+    let Some(mut bash) = Bash::start(&[]) else {
+        return;
+    };
+    bash.line("gti commit");
+    bash.expect("no: ");
+    bash.expect("PROMPT> ");
+    bash.send("\u{18}\u{12}");
+    if !common::bash::picker_supported() {
+        let buffer = bash.buffer();
+        assert!(buffer.contains("commit"), "{buffer}");
+        return;
+    }
+    bash.expect("filter: ");
+    bash.send("\r");
+    let buffer = bash.buffer();
+    assert!(buffer.contains("commit"), "{buffer}");
 }
