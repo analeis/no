@@ -6,16 +6,16 @@ pub struct Correction {
     /// Lower values are shown first.
     pub priority: i32,
     /// The rule that produced the correction.
-    pub rule: &'static str,
+    pub rule: String,
 }
 
 impl Correction {
     /// Creates a correction for `rule` with the given priority.
-    pub fn new(script: impl Into<String>, priority: i32, rule: &'static str) -> Self {
+    pub fn new(script: impl Into<String>, priority: i32, rule: &str) -> Self {
         Self {
             script: script.into(),
             priority,
-            rule,
+            rule: rule.to_string(),
         }
     }
 }

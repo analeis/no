@@ -11,7 +11,7 @@ use std::process::ExitCode;
 use std::time::Duration;
 
 use clap::Parser;
-use no_core::{Command, Confidence, Config, Context, Correction, Probes, Shell};
+use no_core::{Command, Confidence, Config, Context, Correction, Probes, Rule, Shell};
 use no_shells::keys::KeySequence;
 use no_shells::{Integration, detect};
 
@@ -179,7 +179,11 @@ fn collect_corrections(
             files: &files,
         },
     };
-    let corrections = no_core::pipeline::correct(&command, no_rules::rules(), &context);
+    let rules: Vec<&dyn Rule> = no_rules::rules()
+        .iter()
+        .map(|rule| rule as &dyn Rule)
+        .collect();
+    let corrections = no_core::pipeline::correct(&command, &rules, &context);
     let corrections = if cli.mode == Mode::Recover {
         no_core::pipeline::rank_by_history(corrections, &context)
     } else {
