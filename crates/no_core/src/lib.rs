@@ -31,7 +31,7 @@ pub use context::{Context, Probes, Resolver};
 pub use correction::{Confidence, Correction};
 pub use files::Files;
 pub use history::{History, HistoryCache};
-pub use rule::RuleDef;
+pub use rule::{Rule, RuleDef};
 pub use shell::Shell;
 
 #[cfg(any(test, feature = "testing"))]

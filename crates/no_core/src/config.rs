@@ -3,7 +3,7 @@ use std::path::Path;
 
 use serde::Deserialize;
 
-use crate::RuleDef;
+use crate::Rule;
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
 #[serde(default)]
@@ -187,23 +187,23 @@ impl Config {
 
     /// Returns true when the rule is enabled by the configuration.
     #[must_use]
-    pub fn is_rule_enabled(&self, rule: &RuleDef) -> bool {
-        if self.rules.excluded.iter().any(|name| name == rule.name) {
+    pub fn is_rule_enabled(&self, rule: &dyn Rule) -> bool {
+        if self.rules.excluded.iter().any(|name| name == rule.name()) {
             return false;
         }
         let all = self.rules.enabled.iter().any(|name| name == "*");
-        let named = self.rules.enabled.iter().any(|name| name == rule.name);
-        named || (all && rule.enabled_by_default)
+        let named = self.rules.enabled.iter().any(|name| name == rule.name());
+        named || (all && rule.enabled_by_default())
     }
 
     #[must_use]
     /// Returns the configured priority for a rule.
-    pub fn priority(&self, rule: &RuleDef) -> i32 {
+    pub fn priority(&self, rule: &dyn Rule) -> i32 {
         self.rules
             .priority
-            .get(rule.name)
+            .get(rule.name())
             .copied()
-            .unwrap_or(rule.priority)
+            .unwrap_or(rule.priority())
     }
 }
 
@@ -218,7 +218,7 @@ fn split_list(value: &str) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::Config;
-    use crate::RuleDef;
+    use crate::{Rule, RuleDef};
 
     fn rule(name: &'static str) -> RuleDef {
         fn matches(_: &crate::Command, _: &crate::Context) -> bool {
@@ -310,22 +310,22 @@ mod tests {
     #[test]
     fn enables_rules_by_name_or_default() {
         let mut config = Config::default();
-        assert!(config.is_rule_enabled(&rule("sudo")));
+        assert!(config.is_rule_enabled(&rule("sudo") as &dyn Rule));
 
         config.rules.enabled = vec!["sudo".into()];
-        assert!(config.is_rule_enabled(&rule("sudo")));
-        assert!(!config.is_rule_enabled(&rule("dry")));
+        assert!(config.is_rule_enabled(&rule("sudo") as &dyn Rule));
+        assert!(!config.is_rule_enabled(&rule("dry") as &dyn Rule));
 
         config.rules.enabled = vec!["*".into()];
         config.rules.excluded = vec!["sudo".into()];
-        assert!(!config.is_rule_enabled(&rule("sudo")));
+        assert!(!config.is_rule_enabled(&rule("sudo") as &dyn Rule));
     }
 
     #[test]
     fn priority_can_be_overridden() {
         let mut config = Config::default();
         config.rules.priority.insert("sudo".into(), 10);
-        assert_eq!(config.priority(&rule("sudo")), 10);
-        assert_eq!(config.priority(&rule("dry")), 1000);
+        assert_eq!(config.priority(&rule("sudo") as &dyn Rule), 10);
+        assert_eq!(config.priority(&rule("dry") as &dyn Rule), 1000);
     }
 }

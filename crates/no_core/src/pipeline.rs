@@ -1,25 +1,25 @@
 use std::collections::HashSet;
 
-use crate::{Command, Context, Correction, RuleDef};
+use crate::{Command, Context, Correction, Rule};
 
 /// Runs every enabled rule and returns the corrections in priority order,
 /// without duplicates.
 #[must_use]
-pub fn correct(command: &Command, rules: &[RuleDef], context: &Context) -> Vec<Correction> {
+pub fn correct(command: &Command, rules: &[&dyn Rule], context: &Context) -> Vec<Correction> {
     let mut corrections = Vec::new();
 
     for rule in rules {
-        if !context.config.is_rule_enabled(rule) {
+        if !context.config.is_rule_enabled(*rule) {
             continue;
         }
-        if rule.requires_output && !command.has_output() {
+        if rule.requires_output() && !command.has_output() {
             continue;
         }
-        if !(rule.matches)(command, context) {
+        if !rule.matches(command, context) {
             continue;
         }
-        let priority = context.config.priority(rule);
-        for (index, script) in (rule.corrections)(command, context).into_iter().enumerate() {
+        let priority = context.config.priority(*rule);
+        for (index, script) in rule.corrections(command, context).into_iter().enumerate() {
             if script.trim().is_empty() {
                 continue;
             }
@@ -27,7 +27,7 @@ pub fn correct(command: &Command, rules: &[RuleDef], context: &Context) -> Vec<C
             corrections.push(Correction::new(
                 script,
                 multiplier.saturating_mul(priority),
-                rule.name,
+                rule.name(),
             ));
         }
     }
@@ -68,6 +68,10 @@ mod tests {
     use super::{correct, rank_by_history};
     use crate::test_support::{TestFiles, TestHistory, TestResolver, TestShell};
     use crate::{Command, Config, Context, Correction, Probes, RuleDef};
+
+    fn refs(rules: &[RuleDef]) -> Vec<&dyn crate::Rule> {
+        rules.iter().map(|rule| rule as &dyn crate::Rule).collect()
+    }
 
     fn command(script: &str, output: Option<&str>) -> Command {
         Command::new(
@@ -132,7 +136,7 @@ mod tests {
         ];
         let config = unvalidated();
         let corrections = with_context(&config, |context| {
-            correct(&command("x", None), &rules, context)
+            correct(&command("x", None), &refs(&rules), context)
         });
         let scripts: Vec<&str> = corrections.iter().map(|c| c.script.as_str()).collect();
         assert_eq!(scripts, vec!["b", "a", "c"]);
@@ -143,9 +147,12 @@ mod tests {
         let rules = [rule("needs", 1000, true, first)];
         let config = unvalidated();
         with_context(&config, |context| {
-            assert_eq!(correct(&command("x", None), &rules, context), Vec::new());
             assert_eq!(
-                correct(&command("x", Some("out")), &rules, context).len(),
+                correct(&command("x", None), &refs(&rules), context),
+                Vec::new()
+            );
+            assert_eq!(
+                correct(&command("x", Some("out")), &refs(&rules), context).len(),
                 2
             );
         });
@@ -157,7 +164,10 @@ mod tests {
         config.rules.excluded = vec![String::from("first")];
         let rules = [rule("first", 1000, false, first)];
         with_context(&config, |context| {
-            assert_eq!(correct(&command("x", None), &rules, context), Vec::new());
+            assert_eq!(
+                correct(&command("x", None), &refs(&rules), context),
+                Vec::new()
+            );
         });
     }
 
@@ -183,7 +193,7 @@ mod tests {
             },
         };
         let rules = [rule("first", 1000, false, first)];
-        let corrections = correct(&command("x", None), &rules, &context);
+        let corrections = correct(&command("x", None), &refs(&rules), &context);
         let scripts: Vec<&str> = corrections.iter().map(|c| c.script.as_str()).collect();
         assert_eq!(scripts, vec!["a"]);
     }
