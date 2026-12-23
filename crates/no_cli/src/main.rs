@@ -4,6 +4,7 @@
 mod args;
 mod probes;
 mod selector;
+mod user_rules;
 
 use std::io::IsTerminal;
 use std::path::PathBuf;
@@ -179,10 +180,12 @@ fn collect_corrections(
             files: &files,
         },
     };
-    let rules: Vec<&dyn Rule> = no_rules::rules()
+    let user_rules = user_rules::load(rules_path().as_deref(), cli.debug);
+    let mut rules: Vec<&dyn Rule> = no_rules::rules()
         .iter()
         .map(|rule| rule as &dyn Rule)
         .collect();
+    rules.extend(user_rules.iter().map(|rule| rule as &dyn Rule));
     let corrections = no_core::pipeline::correct(&command, &rules, &context);
     let corrections = if cli.mode == Mode::Recover {
         no_core::pipeline::rank_by_history(corrections, &context)
@@ -258,6 +261,10 @@ fn choose(
 
 fn config_path() -> Option<PathBuf> {
     no_core::paths::config_dir().map(|dir| dir.join("no").join("config.toml"))
+}
+
+fn rules_path() -> Option<PathBuf> {
+    config_path().and_then(|path| path.parent().map(|dir| dir.join("rules")))
 }
 
 fn raw_command(cli: &Cli, shell: &dyn Shell) -> Option<String> {
