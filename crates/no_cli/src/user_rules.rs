@@ -64,7 +64,7 @@ mod tests {
         std::fs::write(dir.path().join("notes.txt"), "ignored").unwrap();
 
         let rules = load(Some(dir.path()), false);
-        let names: Vec<&str> = rules.iter().map(|rule| rule.name()).collect();
+        let names: Vec<&str> = rules.iter().map(Rule::name).collect();
         assert_eq!(names, vec!["a", "b"]);
     }
 
