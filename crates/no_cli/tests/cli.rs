@@ -189,3 +189,27 @@ fn rejects_invalid_keys() {
         .code(2)
         .stderr(predicate::str::contains("invalid key sequence"));
 }
+
+#[test]
+fn loads_user_rules_from_the_config_directory() {
+    let config = tempfile::tempdir().unwrap();
+    let rules = config.path().join("no").join("rules");
+    std::fs::create_dir_all(&rules).unwrap();
+    std::fs::write(
+        rules.join("custom.toml"),
+        "name = \"custom\"\npriority = 1\n[match]\napp = [\"touch\"]\nerror = [\"denied\"]\n[[suggest]]\nrun = \"echo user-rule\"\n",
+    )
+    .unwrap();
+
+    Command::cargo_bin("no")
+        .unwrap()
+        .env("NO_SHELL", "bash")
+        .env("NO_HISTFILE", "/definitely/missing/history")
+        .env("NO_ERROR_MSG", "permission denied")
+        .env("XDG_CONFIG_HOME", config.path())
+        .env("APPDATA", config.path())
+        .args(["-y", "touch", "file"])
+        .assert()
+        .success()
+        .stdout("echo user-rule\n");
+}
