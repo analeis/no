@@ -11,6 +11,7 @@
 ### Changed
 
 * `no init <shell>` is explicit about shells that do not support recovery
+* declarative TOML rules from the configuration directory, with app, error and script conditions and command templates
 
 ## 0.2.0 (December 20, 2026)
 

@@ -11,7 +11,7 @@ Metrics for the latest release line. Update this table in every release PR.
 | Shells | Supported | 3 of 7 | 3 |
 | Inline mode | Shells | 2 | 3 |
 | Recovery | Shells with automatic recovery | bash, fish, zsh | bash, zsh, fish |
-| Extensibility | User rule formats | 0 | 1, TOML |
+| Extensibility | User rule formats | 1, TOML | 2, TOML and JSON |
 | Startup | Median | 1.3 ms | under 3 ms |
 | Correction | Median | 2.1 ms | under 10 ms |
 | History, 200k lines | Median with the cap | 5.6 ms | under 20 ms |
