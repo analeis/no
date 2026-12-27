@@ -5,7 +5,7 @@ ported.
 
 ## Implemented
 
-53 of 169 reference rules.
+56 of 169 reference rules.
 
 ### Shell and parsing
 
@@ -21,6 +21,7 @@ ported.
 * `remove_shell_prompt_literal`
 * `remove_trailing_cedilla`
 * `sl_ls`
+* `switch_lang`
 
 ### Git
 
@@ -71,12 +72,14 @@ ported.
 * `apt_get_search`
 * `docker_login`
 * `go_run`
+* `grep_arguments_order`
 * `grep_recursive`
+* `man`
 * `terraform_init`
 * `vagrant_up`
 
 ## Pending
 
-116 reference rules remain, mostly app specific corrections for package
+113 reference rules remain, mostly app specific corrections for package
 managers, cloud tools, containers and language tooling. This page is updated
 with each rule wave.

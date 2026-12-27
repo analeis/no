@@ -79,17 +79,10 @@ fn replays_the_reference_fixtures() {
     let history = TestHistory(Vec::new());
     let history_cache = no_core::HistoryCache::default();
     let files = TestFiles::default();
-    let context = Context {
-        shell: &shell,
-        config: &config,
-        probes: Probes {
-            resolver: &resolver,
-            aliases: &aliases,
-            history: &history,
-
-            history_cache: &history_cache,
-            files: &files,
-        },
+    // The reference grep tests treat the first non-option operand as an existing file.
+    let grep_files = TestFiles {
+        files: [PathBuf::from("test.py"), PathBuf::from(".")].into(),
+        ..TestFiles::default()
     };
 
     let mut checked = 0;
@@ -105,6 +98,22 @@ fn replays_the_reference_fixtures() {
         if ENVIRONMENT_DEPENDENT.contains(&fixture.rule.as_str()) {
             continue;
         }
+
+        let context = Context {
+            shell: &shell,
+            config: &config,
+            probes: Probes {
+                resolver: &resolver,
+                aliases: &aliases,
+                history: &history,
+                history_cache: &history_cache,
+                files: if rule.name == "grep_arguments_order" {
+                    &grep_files
+                } else {
+                    &files
+                },
+            },
+        };
 
         for case in &fixture.match_cases {
             if !supported(case.shell.as_deref()) {
