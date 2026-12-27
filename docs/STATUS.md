@@ -4,9 +4,9 @@ Metrics for the latest release line. Update this table in every release PR.
 
 | Dimension | Metric | Now | v0.3 target |
 |---|---|---|---|
-| Rule coverage | Ported reference rules | 50 of 169 (30%) | 70 |
-| Rule families | git, shell, tools | 23, 13, 14 | more |
-| Parity | Ported rules replaying fixtures | 46 of 50 (92%) | 93% |
+| Rule coverage | Ported reference rules | 62 of 169 (37%) | 70 |
+| Rule families | git, shell, tools | 23, 13, 26 | more |
+| Parity | Ported rules replaying fixtures | 55 of 62 (89%) | 93% |
 | Comparison | Agreeing first suggestions | 13 of 36 (36%) | 20 |
 | Shells | Supported | 3 of 7 | 3 |
 | Inline mode | Shells | 2 | 3 |
@@ -20,7 +20,7 @@ Metrics for the latest release line. Update this table in every release PR.
 | Tests | Rust and tools | 293 and 8 | 350 |
 | Coverage | Lines | 94.6% | 95% |
 | Docs debt | Missing public docs | 0 | 0 |
-| Allowlist | Rules excluded from replay | 4 | under 10% |
+| Allowlist | Rules excluded from replay | 7 | under 10% |
 
 ## How to measure
 

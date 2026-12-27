@@ -20,6 +20,13 @@ starts small and grows only through review:
   such as `os.path.exists`, `which` or the history, so the recorded results
   cannot be reproduced deterministically. They are covered by unit tests with
   fake probes.
+* `ln_s_order` is excluded because identical inputs were recorded with
+  different mocked file existence results. Unit tests cover both states.
+* `gradle_no_task` is excluded because the reference tests mock the project's
+  `gradle tasks` output. `no` uses the candidates Gradle reports in the error.
+* `omnienv_no_such_command` is excluded because the reference tests mock an
+  installed pyenv command list, including plugin commands. `no` uses common
+  corrections and a built-in list of commands.
 
 ## Reference fixtures
 
