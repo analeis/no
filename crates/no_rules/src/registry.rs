@@ -6,6 +6,7 @@ use crate::rules::{git, shell, tools};
 
 static RULES: &[RuleDef] = &[
     tools::apt_get_search::RULE,
+    tools::cargo_no_command::RULE,
     shell::cd_correction::RULE,
     shell::cd_cs::RULE,
     shell::cd_mkdir::RULE,
@@ -43,6 +44,7 @@ static RULES: &[RuleDef] = &[
     tools::grep_arguments_order::RULE,
     tools::grep_recursive::RULE,
     tools::has_exists_script::RULE,
+    tools::heroku_not_command::RULE,
     shell::history::RULE,
     tools::ln_no_hard_link::RULE,
     tools::ln_s_order::RULE,
@@ -50,6 +52,7 @@ static RULES: &[RuleDef] = &[
     tools::man::RULE,
     shell::man_no_space::RULE,
     tools::mkdir_p::RULE,
+    tools::mvn_no_command::RULE,
     shell::no_command::RULE,
     tools::npm_wrong_command::RULE,
     tools::omnienv_no_such_command::RULE,
@@ -65,6 +68,7 @@ static RULES: &[RuleDef] = &[
     shell::sudo::RULE,
     tools::switch_lang::RULE,
     tools::terraform_init::RULE,
+    tools::terraform_no_command::RULE,
     tools::touch::RULE,
     tools::tsuru_not_command::RULE,
     tools::unknown_command::RULE,
