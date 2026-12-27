@@ -1,6 +1,7 @@
 //! Corrections for specific programs.
 
 pub mod apt_get_search;
+pub mod composer_not_command;
 pub mod docker_login;
 pub mod docker_not_command;
 pub mod go_run;
@@ -17,6 +18,7 @@ pub mod npm_wrong_command;
 pub mod omnienv_no_such_command;
 pub mod open;
 pub mod path_from_history;
+pub mod pip_unknown_command;
 pub mod python_command;
 pub mod python_execute;
 pub mod rm_dir;
@@ -26,3 +28,5 @@ pub mod touch;
 pub mod tsuru_not_command;
 pub mod unknown_command;
 pub mod vagrant_up;
+pub mod yarn_alias;
+pub mod yarn_command_replaced;

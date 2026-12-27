@@ -2,6 +2,43 @@
 
 use super::difflib::get_close_matches;
 
+/// Reads a delimited value following a diagnostic marker and returns the remaining text.
+pub(crate) fn diagnostic_value<'a>(
+    output: &'a str,
+    marker: &str,
+    delimiter: char,
+) -> Option<(&'a str, &'a str)> {
+    output.split_once(marker)?.1.split_once(delimiter)
+}
+
+/// Rewrites the subcommand while retaining the original arguments and their quoting.
+pub(crate) fn replace_subcommand(script: &str, broken: &str, fixed: &str) -> Option<String> {
+    if fixed.is_empty()
+        || fixed == broken
+        || !fixed
+            .chars()
+            .all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '-' | '_' | ':'))
+    {
+        return None;
+    }
+    let (_, tail) = script.trim_start().split_once(char::is_whitespace)?;
+    let tail = tail.trim_start();
+    let prefix = &script[..script.len() - tail.len()];
+    for spelling in [
+        broken.to_string(),
+        format!("'{broken}'"),
+        format!("\"{broken}\""),
+    ] {
+        if let Some(rest) = tail.strip_prefix(&spelling)
+            && (rest.is_empty() || rest.starts_with(char::is_whitespace))
+        {
+            return Some(format!("{prefix}{fixed}{rest}"));
+        }
+    }
+    let corrected = replace_argument(script, broken, fixed);
+    (corrected != script).then_some(corrected)
+}
+
 /// Replaces one argument in a command line.
 #[must_use]
 pub fn replace_argument(script: &str, from: &str, to: &str) -> String {

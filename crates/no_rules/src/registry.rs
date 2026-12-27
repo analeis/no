@@ -10,6 +10,7 @@ static RULES: &[RuleDef] = &[
     shell::cd_cs::RULE,
     shell::cd_mkdir::RULE,
     shell::cd_parent::RULE,
+    tools::composer_not_command::RULE,
     tools::docker_login::RULE,
     tools::docker_not_command::RULE,
     shell::dry::RULE,
@@ -54,6 +55,7 @@ static RULES: &[RuleDef] = &[
     tools::omnienv_no_such_command::RULE,
     tools::open::RULE,
     tools::path_from_history::RULE,
+    tools::pip_unknown_command::RULE,
     tools::python_command::RULE,
     tools::python_execute::RULE,
     shell::remove_shell_prompt_literal::RULE,
@@ -67,6 +69,8 @@ static RULES: &[RuleDef] = &[
     tools::tsuru_not_command::RULE,
     tools::unknown_command::RULE,
     tools::vagrant_up::RULE,
+    tools::yarn_alias::RULE,
+    tools::yarn_command_replaced::RULE,
 ];
 
 /// Every compiled in rule.
