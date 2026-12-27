@@ -1,6 +1,7 @@
 //! Corrections for specific programs.
 
 pub mod apt_get_search;
+pub mod cargo_no_command;
 pub mod composer_not_command;
 pub mod docker_login;
 pub mod docker_not_command;
@@ -9,11 +10,13 @@ pub mod gradle_no_task;
 pub mod grep_arguments_order;
 pub mod grep_recursive;
 pub mod has_exists_script;
+pub mod heroku_not_command;
 pub mod ln_no_hard_link;
 pub mod ln_s_order;
 pub mod ls_lah;
 pub mod man;
 pub mod mkdir_p;
+pub mod mvn_no_command;
 pub mod npm_wrong_command;
 pub mod omnienv_no_such_command;
 pub mod open;
@@ -24,6 +27,7 @@ pub mod python_execute;
 pub mod rm_dir;
 pub mod switch_lang;
 pub mod terraform_init;
+pub mod terraform_no_command;
 pub mod touch;
 pub mod tsuru_not_command;
 pub mod unknown_command;
