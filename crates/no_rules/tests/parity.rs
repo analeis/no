@@ -32,6 +32,7 @@ fn fixtures() -> PathBuf {
 const ENVIRONMENT_DEPENDENT: &[&str] = &[
     "has_exists_script",
     "history",
+    "ln_s_order",
     "no_command",
     "path_from_history",
 ];

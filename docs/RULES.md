@@ -5,7 +5,7 @@ ported.
 
 ## Implemented
 
-50 of 169 reference rules.
+53 of 169 reference rules.
 
 ### Shell and parsing
 
@@ -51,8 +51,11 @@ ported.
 ### Files and paths
 
 * `has_exists_script`
+* `ln_no_hard_link`
+* `ln_s_order`
 * `ls_lah`
 * `mkdir_p`
+* `open`
 * `path_from_history`
 * `rm_dir`
 * `touch`
@@ -74,6 +77,6 @@ ported.
 
 ## Pending
 
-119 reference rules remain, mostly app specific corrections for package
+116 reference rules remain, mostly app specific corrections for package
 managers, cloud tools, containers and language tooling. This page is updated
 with each rule wave.
