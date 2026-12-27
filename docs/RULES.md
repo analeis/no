@@ -5,7 +5,7 @@ ported.
 
 ## Implemented
 
-56 of 169 reference rules.
+62 of 169 reference rules.
 
 ### Shell and parsing
 
@@ -22,6 +22,7 @@ ported.
 * `remove_trailing_cedilla`
 * `sl_ls`
 * `switch_lang`
+* `unknown_command`
 
 ### Git
 
@@ -71,15 +72,20 @@ ported.
 
 * `apt_get_search`
 * `docker_login`
+* `docker_not_command`
 * `go_run`
+* `gradle_no_task`
 * `grep_arguments_order`
 * `grep_recursive`
 * `man`
+* `npm_wrong_command`
+* `omnienv_no_such_command`
 * `terraform_init`
+* `tsuru_not_command`
 * `vagrant_up`
 
 ## Pending
 
-113 reference rules remain, mostly app specific corrections for package
+107 reference rules remain, mostly app specific corrections for package
 managers, cloud tools, containers and language tooling. This page is updated
 with each rule wave.

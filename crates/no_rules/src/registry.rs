@@ -11,6 +11,7 @@ static RULES: &[RuleDef] = &[
     shell::cd_mkdir::RULE,
     shell::cd_parent::RULE,
     tools::docker_login::RULE,
+    tools::docker_not_command::RULE,
     shell::dry::RULE,
     shell::fix_alt_space::RULE,
     git::git_bisect_usage::RULE,
@@ -37,6 +38,7 @@ static RULES: &[RuleDef] = &[
     git::git_rm_recursive::RULE,
     git::git_two_dashes::RULE,
     tools::go_run::RULE,
+    tools::gradle_no_task::RULE,
     tools::grep_arguments_order::RULE,
     tools::grep_recursive::RULE,
     tools::has_exists_script::RULE,
@@ -48,6 +50,8 @@ static RULES: &[RuleDef] = &[
     shell::man_no_space::RULE,
     tools::mkdir_p::RULE,
     shell::no_command::RULE,
+    tools::npm_wrong_command::RULE,
+    tools::omnienv_no_such_command::RULE,
     tools::open::RULE,
     tools::path_from_history::RULE,
     tools::python_command::RULE,
@@ -60,6 +64,8 @@ static RULES: &[RuleDef] = &[
     tools::switch_lang::RULE,
     tools::terraform_init::RULE,
     tools::touch::RULE,
+    tools::tsuru_not_command::RULE,
+    tools::unknown_command::RULE,
     tools::vagrant_up::RULE,
 ];
 

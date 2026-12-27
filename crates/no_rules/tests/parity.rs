@@ -30,10 +30,12 @@ fn fixtures() -> PathBuf {
 /// Rules whose reference tests mock the environment, so the recorded results
 /// cannot be replayed deterministically. See `docs/PARITY.md`.
 const ENVIRONMENT_DEPENDENT: &[&str] = &[
+    "gradle_no_task",
     "has_exists_script",
     "history",
     "ln_s_order",
     "no_command",
+    "omnienv_no_such_command",
     "path_from_history",
 ];
 
